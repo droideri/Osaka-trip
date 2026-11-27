@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181C" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<title>오사카 가족여행</title>
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --bg:#FFFFFF; --soft:#F4F5F7; --ink:#1F2329; --muted:#6B7280; --line:#ECEEF1;
+  --accent:#2563EB; --warn:#C8372D; --now-bg:#FFF7E0; --now-bar:#F2B300;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181C; --soft:#22252B; --ink:#E4E6EA; --muted:#9AA1AC; --line:#2A2E35;
+    --accent:#7FA8FF; --warn:#FF8A7E; --now-bg:#2B2716; --now-bar:#E3B13C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181C; --soft:#22252B; --ink:#E4E6EA; --muted:#9AA1AC; --line:#2A2E35;
+  --accent:#7FA8FF; --warn:#FF8A7E; --now-bg:#2B2716; --now-bar:#E3B13C;
+  color-scheme:dark;
+}
+html{font-size:15px;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+html[data-size="lg"]{font-size:17.5px}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-weight:400;line-height:1.6;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+svg.i{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+
+/* ================= FRAME ================= */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;max-width:600px;margin:0 auto;padding:.7rem 1.25rem .5rem}
+.top h2{margin:0;font-size:1.05rem;font-weight:700;line-height:1.3}
+.top small{display:block;color:var(--muted);font-size:.8rem}
+.size-btn{border:0;background:var(--soft);border-radius:999px;height:2.3rem;padding:0 .95rem;font-weight:600;font-size:.9rem;cursor:pointer}
+main{max-width:600px;margin:0 auto;padding:.8rem 1.1rem calc(8rem + env(safe-area-inset-bottom,0px))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:.3rem .5rem calc(.3rem + env(safe-area-inset-bottom,0px))}
+.tabs .in{display:flex;max-width:600px;margin:0 auto}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem 0;text-decoration:none;color:var(--muted);font-size:.75rem;font-weight:600}
+.tabs a svg.i{width:1.45rem;height:1.45rem}
+.tabs a[aria-current="page"]{color:var(--ink)}
+.tabs a[aria-current="page"] svg.i{color:var(--accent)}
+.sec{font-size:1.1rem;font-weight:700;margin:2.1rem 0 .4rem;line-height:1.4}
+.sec.first{margin-top:.6rem}
+.lead{margin:-.2rem 0 .2rem;color:var(--muted);font-size:.95rem}
+.tipline{margin:.75rem .1rem 0;color:var(--muted);font-size:.9rem;line-height:1.6}
+
+/* ================= LINKS ================= */
+.ac{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.1rem;margin-top:.1rem}
+.link{display:inline-flex;align-items:center;gap:.3rem;min-height:2.3rem;padding:0;border:0;background:none;color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none;cursor:pointer}
+.warn{color:var(--warn);font-weight:600;font-size:.85rem}
+.btn-solid{display:flex;justify-content:center;width:100%;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:1rem;padding:.8rem 1rem;cursor:pointer}
+
+/* ================= DAY ================= */
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;margin:0 0 .8rem}
+.seg button{position:relative;border:0;background:var(--soft);border-radius:12px;padding:.35rem 0 .4rem;cursor:pointer;color:var(--muted);line-height:1.35}
+.seg b{display:block;font-size:.92rem;color:var(--ink);font-weight:700}
+.seg span{font-size:.72rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button[aria-pressed="true"] b{color:var(--bg)}
+.seg .dot{position:absolute;top:.35rem;right:.4rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--now-bar)}
+.dhead .meta{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted)}
+.today{background:var(--now-bar);color:#1F2329;font-weight:700;font-size:.7rem;border-radius:999px;padding:.02rem .5rem}
+.dhead h1{font-size:1.1rem;font-weight:700;line-height:1.4;margin:.1rem 0 .35rem;letter-spacing:-.01em}
+.dhead .tip{margin:0;padding:.4rem .7rem;border-radius:10px;background:var(--now-bg);font-size:.78rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pin-i{flex:none;color:var(--accent);opacity:.7;display:grid;place-items:center}
+.pin-i svg.i{width:.95rem;height:.95rem}
+.rline{margin:.6rem 0 0;font-size:.76rem;line-height:1.6;color:var(--muted)}
+.rline b{color:var(--ink);margin-right:.2rem}
+.rstrip{display:flex;flex-wrap:wrap;gap:.25rem;margin:.6rem 0 0}
+.rstrip::-webkit-scrollbar{display:none}
+.rstrip span{background:var(--soft);border-radius:999px;padding:.05rem .5rem;font-size:.7rem;white-space:nowrap}
+.fimg{flex:none;width:2.6rem;height:2.6rem;border-radius:10px;object-fit:cover}
+.kd{font-weight:400;color:var(--muted);font-size:.88em}
+.nlogo{display:inline-grid;place-items:center;width:1.05rem;height:1.05rem;border-radius:4px;background:#03C75A;color:#fff;font-size:.62rem;font-weight:900}
+.near{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.3rem 0}
+.near>span{font-size:.75rem;color:var(--muted);font-weight:700;margin-right:.1rem}
+.chip{display:inline-block;background:var(--soft);border-radius:999px;padding:.2rem .7rem;font-size:.82rem;text-decoration:none;color:var(--ink)}
+.tline{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.btn-ghost{background:var(--soft);color:var(--ink)}
+.reqbtn{flex:none;margin-top:.6rem;border:0;border-radius:999px;padding:.35rem .85rem;background:rgba(37,99,235,.09);color:var(--accent);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.reqf{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.5rem;text-align:left}
+.reqf label{font-size:.78rem;color:var(--muted)}
+.reqf select,#reqtext{display:block;width:100%;margin-top:.2rem;font:inherit;font-size:.9rem;padding:.5rem .6rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#reqtext{margin:0 0 .7rem;resize:vertical}
+.whoseg{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;margin:.2rem 0 .5rem}
+.whoseg button{border:0;border-radius:12px;background:var(--soft);padding:.5rem 0;font-weight:700;font-size:.9rem;color:var(--muted);cursor:pointer}
+.whoseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.fl .who{color:var(--ink);font-weight:700}
+.addrow{display:flex;gap:.4rem;margin:.4rem 0 .6rem}
+.addrow input{flex:1;min-width:0;font:inherit;padding:.55rem .8rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.addrow button{border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;padding:0 1rem;cursor:pointer}
+.del{border:0;background:none;color:var(--muted);font-size:.82rem;cursor:pointer;padding:.3rem 0}
+.rstrip .rl{background:none;padding-left:0;font-weight:700;color:var(--muted)}
+
+/* ================= TIMELINE (한 줄 + 눌러서 펼치기) ================= */
+.part{font-size:.72rem;font-weight:700;color:var(--muted);margin:1rem 0 0 .3rem}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+.rw{display:flex;align-items:center;gap:.9rem;width:100%;min-height:2.5rem;padding:.4rem .3rem;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.rw:disabled{cursor:default;color:inherit;opacity:1}
+.rw .t{width:2.7rem;flex:none;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.82rem}
+.rw .n{flex:1;min-width:0;font-size:.92rem;line-height:1.4}
+.tl li.key .rw .n{font-weight:700}
+.tl li.key .rw .t{color:var(--ink);font-weight:700}
+.rw .chev{flex:none;color:var(--muted);font-size:1.1rem;transition:transform .15s}
+.tl li.open .rw .chev{transform:rotate(90deg)}
+.tl li.past .rw{opacity:.4}
+.tl li.now{background:var(--now-bg);border-radius:12px;border-bottom-color:transparent}
+.tl li.now .rw{padding-left:.6rem;padding-right:.6rem}
+.nowtag{display:inline-block;font-size:.68rem;font-weight:700;background:var(--now-bar);color:#1F2329;border-radius:999px;padding:0 .4rem;margin-right:.35rem;vertical-align:.12em}
+.rw .warn{display:inline-block;margin-left:.4rem;font-size:.68rem;font-weight:700;padding:0 .4rem;border-radius:999px;background:rgba(200,55,45,.12);vertical-align:.12em}
+.dt{padding:0 .3rem 1rem 4.1rem;font-size:.88rem}
+.dt p{margin:0 0 .3rem;line-height:1.65}
+.dt-btns{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin-top:.5rem}
+.go-btn{display:inline-flex;align-items:center;gap:.3rem;background:var(--accent);color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;font-size:.86rem;text-decoration:none}
+.fab{position:fixed;right:.9rem;bottom:calc(4.8rem + env(safe-area-inset-bottom,0px));z-index:7;width:3.3rem;height:3.3rem;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--ink);color:var(--bg);font-size:.62rem;font-weight:700;line-height:1.15;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.fab b{font-size:1.15rem;font-weight:400}
+.setrow{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:14px;padding:.6rem .9rem;margin-top:.2rem}
+.setrow button{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:.35rem .9rem;font-weight:700;font-size:.85rem;cursor:pointer}
+
+/* ================= TOOLS ================= */
+.phr-g{font-size:.75rem;font-weight:700;color:var(--muted);margin:1.1rem 0 0}
+.phr{list-style:none;margin:0;padding:0}
+.phr li{border-bottom:1px solid var(--line)}
+.phr li:last-child{border-bottom:0}
+.phr button{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;text-align:left;border:0;background:none;padding:.6rem .2rem;font:inherit;color:inherit;cursor:pointer}
+.phr .ko{font-size:.88rem}
+.phr .ja{color:var(--muted);font-size:.78rem;text-align:right;line-height:1.5}
+.phr .ja b{color:var(--ink);font-size:.95rem;font-weight:700}
+.jp-tip{background:var(--now-bg);border-radius:16px;padding:.85rem 1rem;line-height:1.8;margin-top:.2rem}
+.sheet .ja-big{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans KR",sans-serif;font-size:2rem;font-weight:700;line-height:1.45;margin:0 0 .7rem}
+.sheet .yomi{color:var(--muted);margin:0 0 .2rem}
+.sheet .ko-s{margin:0 0 1.2rem;font-weight:500}
+
+/* ================= MAP ================= */
+.home-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;padding:.8rem 1rem;text-decoration:none}
+.guide{list-style:none;margin:0;padding:.3rem .9rem;background:var(--soft);border-radius:14px}
+.guide li{padding:.45rem 0;border-bottom:1px solid var(--line);font-size:.88rem;line-height:1.55}
+.guide li:last-child{border-bottom:0}
+.guide b{display:inline-block;min-width:3.6rem}
+.hint{margin:.9rem 0 0;font-size:.78rem;color:var(--muted)}
+.maphint{margin:0 0 .5rem;padding:.55rem .8rem;border-radius:12px;background:var(--now-bg);font-size:.88rem}
+.mapbox{background:var(--soft);border-radius:18px;padding:.6rem;margin-top:.8rem}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox text{font-family:inherit}
+.me-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:.6rem .2rem 0}
+.me-btn{border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;padding:.5rem 1rem;cursor:pointer}
+.near-me{margin:.5rem .2rem 0;font-size:.92rem}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.plist li:last-child{border-bottom:0}
+.plist .pn{font-weight:600}
+.plist .pd{display:block;color:var(--muted);font-size:.82rem;font-weight:400}
+
+/* ================= FOOD ================= */
+.filters{display:flex;gap:.4rem;overflow-x:auto;margin:.6rem -1.25rem .4rem;padding:0 1.25rem;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{flex:none;border:0;background:var(--soft);border-radius:999px;padding:.4rem .95rem;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.decide{background:var(--soft);border-radius:18px;padding:.95rem 1.1rem;margin:.8rem 0 .4rem}
+.decide summary{display:flex;justify-content:space-between;align-items:center;gap:.8rem;list-style:none;cursor:pointer}
+.decide summary::-webkit-details-marker{display:none}
+.decide summary b{display:block;font-weight:700;line-height:1.45}
+.decide summary small{color:var(--muted);font-size:.85rem}
+.decide .chev{color:var(--muted);transition:transform .2s}
+.decide[open] .chev{transform:rotate(180deg)}
+.decide .why{color:var(--muted);font-size:.92rem;margin:.7rem 0 .2rem}
+.opt{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.opt:last-of-type{border-bottom:0}
+.opt .on{font-weight:600}
+.opt .tag{font-weight:400;color:var(--muted);font-size:.82rem;margin-left:.3rem}
+.opt .d{color:var(--muted);font-size:.9rem}
+.fl{list-style:none;margin:0;padding:0}
+.fl li{border-bottom:1px solid var(--line)}
+.frow{display:flex;gap:.6rem;align-items:center;padding:.6rem 0}
+.fx{flex:1;min-width:0;display:flex;flex-direction:column;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.fdt{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 0 .75rem}
+.pill{display:inline-flex;align-items:center;gap:.3rem;border:0;border-radius:999px;padding:.35rem .8rem;background:var(--soft);font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
+.ibs{display:flex;gap:.3rem;flex:none}
+.ib{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;border:0;background:var(--soft);color:var(--accent);font-size:.8rem;text-decoration:none;cursor:pointer}
+.ib.nv{background:#03C75A;color:#fff;font-weight:900;font-size:.72rem}
+.fl li:last-child{border-bottom:0}
+.fl .x{flex:1;min-width:0}
+.fl .fn{font-weight:600;font-size:.92rem;line-height:1.4}
+.fl .fd{color:var(--muted);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl .when{color:var(--accent)}
+.fl li.done .fx,.fl li.done .fimg{opacity:.4}
+.tick{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:#C3C9D2;font-size:.95rem;font-weight:700;cursor:pointer}
+.tick[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.empty{text-align:center;color:var(--muted);padding:2.5rem 1rem}
+
+/* ================= INFO ================= */
+.addr{font-size:1.1rem;font-weight:600;margin:.1rem 0 .8rem}
+.kv{margin:0}
+.kv div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.kv div:last-child{border-bottom:0}
+.kv dt{color:var(--muted);flex:none}
+.kv dd{margin:0;text-align:right;font-weight:500}
+.chk{list-style:none;margin:0;padding:0}
+.chk label{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk li:last-child label{border-bottom:0}
+.chk input{width:1.25rem;height:1.25rem;accent-color:var(--ink);flex:none;margin:0}
+.chk input:checked + span{color:var(--muted);text-decoration:line-through}
+.plain{margin:0;padding-left:1.1rem}
+.plain li{padding:.25rem 0}
+.tel{display:flex;justify-content:space-between;padding:.65rem 0;border-bottom:1px solid var(--line);text-decoration:none}
+.tel:last-child{border-bottom:0}
+.tel span{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ================= SHEET / TOAST ================= */
+dialog{border:0;border-radius:22px;padding:0;width:min(92vw,520px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.sheet{padding:1.5rem 1.3rem 1.3rem;text-align:center}
+.sheet .say{font-size:1.3rem;font-weight:600;margin:0 0 .8rem}
+.sheet .big-addr{font-size:1.9rem;font-weight:700;line-height:1.4;margin:0 0 1.2rem}
+.toast{position:fixed;left:50%;bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.55rem 1rem;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="숙소로 가는 길"><b>🏨</b>숙소로</a>
+<nav class="tabs" aria-label="메뉴"><div class="in" id="tabs"></div></nav>
+<dialog id="sheet"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ============================================================
+   1. DATA — 일정·장소·맛집은 여기만 고치면 화면에 반영됨
+   ============================================================ */
+const TRIP = {
+  dates: ['2026-11-27','2026-11-28','2026-11-29','2026-11-30','2026-12-01'],
+  hotel: { name:'모리하우스 도톤보리점', addr:'大阪市中央区島之内2-4-16' },
+};
+
+/* 장소: id → [표시 이름, 구글맵 검색어 또는 링크] */
+const PLACES = {
+  icn:['인천공항 T1','Incheon International Airport Terminal 1'],
+  kix:['간사이공항 T1','関西国際空港 第1ターミナル'],
+  hotel:['모리하우스 도톤보리점','大阪市中央区島之内2-4-16'],
+  dotonbori:['도톤보리','道頓堀'],
+  ebisubashi:['에비스바시','戎橋'],
+  hozenji:['호젠지 요코초','法善寺横丁'],
+  donki:['돈키호테 도톤보리점','ドン・キホーテ 道頓堀店'],
+  nippombashi:['닛폰바시역','日本橋駅 大阪'],
+  clinic:['AND미용외과 신사이바시점','大阪市中央区南船場3-6-18 ケーズビル'],
+  shinsaibashi:['신사이바시 상점가','心斎橋筋商店街'],
+  sasis:['스시 사카바 사시스','https://maps.app.goo.gl/jjbVkzw2cEAWxwGr5'],
+  nambaparks:['난바 파크스','なんばパークス'],
+  takashimaya:['다카시마야 오사카점','大阪高島屋'],
+  tsutenkaku:['츠텐카쿠','通天閣'],
+  midosuji:['미도스지 일루미네이션','御堂筋イルミネーション'],
+  matsumoto:['야키니쿠 마츠모토','https://maps.app.goo.gl/FpEtay95i7oFBPfX8'],
+  kuromon:['구로몬시장','黒門市場'],
+  osakajo:['오사카성 천수각','大阪城天守閣'],
+  hanadako:['하나다코','https://maps.app.goo.gl/dNzePzqNqoB1AWHN8'],
+  hankyu:['한큐 우메다 본점','阪急うめだ本店'],
+  lucua:['루쿠아 오사카','ルクア大阪'],
+  gfo:['그랜드 프런트 오사카','グランフロント大阪'],
+  sky:['우메다 공중정원','梅田スカイビル 空中庭園展望台'],
+  xmas:['크리스마스 마켓','ドイツ・クリスマスマーケット大阪 梅田スカイビル'],
+  unagi:['우나기노나카쇼 난바','우나기노나카쇼 난바'],
+  bus:['닛폰바시역 2번 출구','日本橋駅 2番出口'],
+  kiyomizu:['청수사(기요미즈데라)','清水寺'],
+  sannenzaka:['산넨자카·니넨자카','三年坂 京都'],
+  fushimi:['후시미이나리 신사','伏見稲荷大社'],
+  nara:['나라 사슴공원','奈良公園'],
+  namba:['난바','難波駅'],
+};
+
+/* 그림: 외부 이미지 없이 직접 그린 일러스트 (로밍 데이터 0) */
+const S = inner => '<svg viewBox="0 0 240 80" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>';
+const ART = {
+  dotonbori: S('<rect width="240" height="80" fill="#1E2547"/><rect x="0" y="12" width="44" height="50" fill="#2C3566"/><rect x="44" y="22" width="36" height="40" fill="#343E75"/><rect x="80" y="8" width="30" height="54" fill="#2C3566"/><rect x="132" y="16" width="34" height="46" fill="#343E75"/><rect x="166" y="6" width="34" height="56" fill="#2C3566"/><rect x="200" y="20" width="40" height="42" fill="#343E75"/><rect x="8" y="20" width="10" height="26" rx="2" fill="#F43F5E"/><rect x="52" y="30" width="22" height="8" rx="2" fill="#FACC15"/><rect x="86" y="16" width="18" height="10" rx="2" fill="#22D3EE"/><rect x="88" y="32" width="8" height="20" rx="2" fill="#A3E635"/><rect x="138" y="24" width="22" height="9" rx="2" fill="#F472B6"/><rect x="172" y="14" width="10" height="30" rx="2" fill="#FACC15"/><rect x="186" y="20" width="10" height="16" rx="2" fill="#F43F5E"/><rect x="208" y="28" width="24" height="8" rx="2" fill="#22D3EE"/><rect y="62" width="240" height="18" fill="#1D4E89"/><g stroke-width="2" stroke-linecap="round"><path d="M10 68h10" stroke="#F43F5E"/><path d="M56 72h14" stroke="#FACC15"/><path d="M174 70h10" stroke="#FACC15"/><path d="M210 74h16" stroke="#22D3EE"/></g><path d="M84 62Q120 44 156 62V66Q120 50 84 66Z" fill="#4A5290"/><g fill="#EF4444"><circle cx="100" cy="53" r="2"/><circle cx="120" cy="49" r="2"/><circle cx="140" cy="53" r="2"/></g>'),
+  tsutenkaku: S('<rect width="240" height="80" fill="#F4C38D"/><circle cx="40" cy="22" r="9" fill="#FCE5BE"/><path d="M104 80L114 40H126L136 80H128L122 52H118L112 80Z" fill="#6B7280"/><rect x="113" y="22" width="14" height="20" fill="#9CA3AF"/><rect x="108" y="17" width="24" height="8" rx="2" fill="#4B5563"/><rect x="115" y="28" width="10" height="9" fill="#60A5FA"/><rect x="118" y="6" width="4" height="12" fill="#6B7280"/><circle cx="120" cy="6" r="2.5" fill="#FDE68A"/><rect x="0" y="52" width="40" height="28" fill="#9A3412"/><rect x="40" y="60" width="48" height="20" fill="#B45309"/><rect x="152" y="56" width="44" height="24" fill="#9A3412"/><rect x="196" y="50" width="44" height="30" fill="#B45309"/><rect x="8" y="58" width="16" height="6" fill="#FDE047"/><rect x="50" y="65" width="20" height="6" fill="#F87171"/><rect x="160" y="62" width="18" height="6" fill="#60A5FA"/><rect x="204" y="56" width="22" height="6" fill="#FDE047"/>'),
+  illum: S('<rect width="240" height="80" fill="#14213D"/><path d="M92 80L116 36H124L148 80Z" fill="#26324F"/><path d="M120 44V80" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="4 4"/><g fill="#3A2A1A"><rect x="38" y="58" width="4" height="22"/><rect x="74" y="54" width="3" height="14"/><rect x="198" y="58" width="4" height="22"/><rect x="163" y="54" width="3" height="14"/></g><g fill="#FCD34D"><ellipse cx="40" cy="38" rx="22" ry="22"/><ellipse cx="76" cy="40" rx="14" ry="15"/><ellipse cx="100" cy="40" rx="7" ry="8"/><ellipse cx="200" cy="38" rx="22" ry="22"/><ellipse cx="164" cy="40" rx="14" ry="15"/><ellipse cx="140" cy="40" rx="7" ry="8"/></g><g fill="#fff"><circle cx="30" cy="30" r="1.3"/><circle cx="48" cy="44" r="1.3"/><circle cx="70" cy="34" r="1.2"/><circle cx="190" cy="32" r="1.3"/><circle cx="208" cy="46" r="1.3"/><circle cx="168" cy="36" r="1.2"/></g>'),
+  castle: S('<rect width="240" height="80" fill="#BFE0F2"/><circle cx="200" cy="18" r="8" fill="#FFF6D5"/><circle cx="20" cy="60" r="14" fill="#E0482A"/><circle cx="44" cy="64" r="11" fill="#F2A33A"/><circle cx="68" cy="66" r="8" fill="#E9B824"/><circle cx="172" cy="66" r="8" fill="#E0482A"/><circle cx="196" cy="62" r="12" fill="#F2A33A"/><circle cx="222" cy="60" r="14" fill="#E0482A"/><rect y="70" width="240" height="10" fill="#C98A4B"/><path d="M90 70l6-16h48l6 16z" fill="#8A8F98"/><rect x="102" y="40" width="36" height="14" fill="#fff"/><path d="M96 42h48l-6-7h-36z" fill="#2F6B5E"/><rect x="108" y="28" width="24" height="9" fill="#fff"/><path d="M102 30h36l-5-6h-26z" fill="#2F6B5E"/><rect x="113" y="17" width="14" height="8" fill="#fff"/><path d="M108 19h24l-5-7h-14z" fill="#2F6B5E"/><rect x="118" y="8" width="4" height="4" fill="#D9A520"/><g fill="#3B4250"><rect x="108" y="45" width="3" height="4"/><rect x="116" y="45" width="3" height="4"/><rect x="124" y="45" width="3" height="4"/><rect x="132" y="45" width="3" height="4"/><rect x="114" y="31" width="3" height="4"/><rect x="124" y="31" width="3" height="4"/></g>'),
+  sky: S('<rect width="240" height="80" fill="#F6B27A"/><circle cx="190" cy="56" r="14" fill="#FDE3B4"/><rect x="98" y="16" width="16" height="64" fill="#3F4A5A"/><rect x="126" y="16" width="16" height="64" fill="#3F4A5A"/><rect x="114" y="40" width="12" height="3" fill="#566273"/><g stroke="#7C8899" stroke-width="1"><path d="M98 28h16M98 38h16M98 48h16M98 58h16M98 68h16M126 28h16M126 38h16M126 48h16M126 58h16M126 68h16"/></g><rect x="96" y="10" width="48" height="9" rx="2" fill="#566273"/><circle cx="120" cy="14.5" r="5" fill="#F6B27A"/><g fill="#8A5A48"><rect x="0" y="58" width="30" height="22"/><rect x="30" y="64" width="24" height="16"/><rect x="160" y="62" width="24" height="18"/><rect x="184" y="66" width="26" height="14"/><rect x="210" y="58" width="30" height="22"/></g>'),
+  xmas: S('<rect width="240" height="80" fill="#1F2A44"/><path d="M0 10Q60 22 120 10T240 10" fill="none" stroke="#475569"/><g fill="#FCD34D"><circle cx="20" cy="13" r="1.8"/><circle cx="50" cy="16.5" r="1.8"/><circle cx="80" cy="16" r="1.8"/><circle cx="160" cy="16" r="1.8"/><circle cx="190" cy="16.5" r="1.8"/><circle cx="220" cy="13" r="1.8"/></g><path d="M120 20L100 46H108L94 66H146L132 46H140Z" fill="#2F7A4F"/><rect x="116" y="66" width="8" height="10" fill="#7A4A22"/><path d="M120 13l2 5h5l-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3h5z" fill="#FCD34D"/><g fill="#EF4444"><circle cx="114" cy="38" r="2"/><circle cx="126" cy="44" r="2"/><circle cx="108" cy="58" r="2"/><circle cx="132" cy="60" r="2"/></g><rect x="20" y="48" width="50" height="32" fill="#8B5A2B"/><path d="M14 48L28 34H62L76 48Z" fill="#DC2626"/><rect x="28" y="56" width="34" height="10" fill="#FDE68A"/><rect x="170" y="48" width="50" height="32" fill="#8B5A2B"/><path d="M164 48L178 34H212L226 48Z" fill="#F8FAFC"/><rect x="178" y="56" width="34" height="10" fill="#FDE68A"/><rect y="76" width="240" height="4" fill="#E5E7EB"/>'),
+  kiyomizu: S('<rect width="240" height="80" fill="#D6ECF7"/><path d="M0 44Q60 26 120 34T240 30V80H0Z" fill="#7FA66A"/><path d="M78 30L94 14H146L162 30Z" fill="#5A4636"/><rect x="88" y="30" width="64" height="12" fill="#F1E4C8"/><g fill="#B5452B"><rect x="96" y="32" width="6" height="10"/><rect x="117" y="32" width="6" height="10"/><rect x="138" y="32" width="6" height="10"/></g><rect x="74" y="42" width="92" height="4" fill="#7A4B2A"/><path d="M78 46V80M90 46V80M102 46V80M114 46V80M126 46V80M138 46V80M150 46V80M162 46V80" stroke="#6B3F22" stroke-width="3"/><path d="M76 58H164M76 70H164" stroke="#6B3F22" stroke-width="2"/><circle cx="20" cy="70" r="18" fill="#E0482A"/><circle cx="52" cy="74" r="14" fill="#F2A33A"/><circle cx="88" cy="78" r="12" fill="#C2410C"/><circle cx="150" cy="78" r="12" fill="#F2A33A"/><circle cx="188" cy="74" r="15" fill="#E0482A"/><circle cx="222" cy="70" r="18" fill="#E9B824"/>'),
+  torii: S('<rect width="240" height="80" fill="#2E4F36"/><path d="M0 30Q30 18 60 28T120 22T180 28T240 22V0H0Z" fill="#244030"/><path d="M88 80L114 40H126L152 80Z" fill="#C9B184"/><g fill="#E2452B"><rect x="112" y="40" width="3" height="26"/><rect x="125" y="40" width="3" height="26"/><rect x="110" y="38" width="20" height="3"/><rect x="106" y="34" width="4" height="36"/><rect x="130" y="34" width="4" height="36"/><rect x="102" y="31" width="36" height="4"/><rect x="104" y="40" width="32" height="3"/><rect x="96" y="24" width="6" height="52"/><rect x="138" y="24" width="6" height="52"/><rect x="90" y="20" width="60" height="5"/><rect x="94" y="31" width="52" height="4"/><rect x="82" y="14" width="8" height="66"/><rect x="150" y="14" width="8" height="66"/><rect x="72" y="8" width="96" height="7"/><rect x="78" y="22" width="84" height="5"/></g><g fill="#1F1F1F"><rect x="109" y="36" width="22" height="2.5"/><rect x="101" y="28.5" width="38" height="3"/><rect x="88" y="17" width="64" height="3.5"/><rect x="69" y="4" width="102" height="5"/></g>'),
+  deer: S('<rect width="240" height="80" fill="#DCEFF7"/><circle cx="30" cy="40" r="20" fill="#E9A23B"/><rect x="28" y="50" width="4" height="12" fill="#7A4A22"/><circle cx="210" cy="38" r="22" fill="#D8553A"/><rect x="208" y="50" width="4" height="12" fill="#7A4A22"/><rect y="58" width="240" height="22" fill="#9CC76F"/><path d="M98 44l-4-3" stroke="#B8763E" stroke-width="3" stroke-linecap="round"/><g fill="#B8763E"><ellipse cx="118" cy="46" rx="20" ry="10"/><rect x="102" y="50" width="4" height="18" rx="2"/><rect x="110" y="52" width="4" height="16" rx="2"/><rect x="124" y="52" width="4" height="16" rx="2"/><rect x="131" y="50" width="4" height="18" rx="2"/><path d="M132 42l8-16 6 3-6 16z"/><ellipse cx="146" cy="26" rx="8" ry="5.5"/><path d="M140 21l-4-6 5 3zM148 21l2-6 2 5z"/></g><path d="M142 21l-3-9M140 15l-4-2M146 20l2-9M147 14l4-2" stroke="#7A4A22" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="153" cy="27" r="1.5" fill="#3A2A1A"/><circle cx="148" cy="24" r="1" fill="#222"/><g fill="#fff" opacity=".75"><circle cx="112" cy="43" r="1.5"/><circle cx="120" cy="45" r="1.5"/><circle cx="126" cy="42" r="1.5"/></g>'),
+  plane: S('<rect width="240" height="80" fill="#CFE6F7"/><g fill="#fff"><ellipse cx="40" cy="58" rx="26" ry="9"/><ellipse cx="58" cy="52" rx="16" ry="9"/><ellipse cx="196" cy="24" rx="24" ry="8"/><ellipse cx="212" cy="19" rx="13" ry="8"/><ellipse cx="160" cy="66" rx="20" ry="7"/></g><g transform="translate(120 40) rotate(-12)" fill="#fff" stroke="#6B7A99" stroke-width="1.2"><path d="M-2 -3L-14 -22H-8L10 -3Z"/><path d="M-2 3L-14 22H-8L10 3Z"/><path d="M-26 -3L-32 -12H-27L-18 -3Z"/><path d="M-30 0Q-30 -4 -24 -4H22Q32 -4 34 0Q32 4 22 4H-24Q-30 4 -30 0Z"/><g fill="#6B7A99" stroke="none"><circle cx="-14" cy="-.5" r="1"/><circle cx="-8" cy="-.5" r="1"/><circle cx="-2" cy="-.5" r="1"/><circle cx="4" cy="-.5" r="1"/><circle cx="10" cy="-.5" r="1"/></g></g>'),
+};
+/* 장소id → 그림 (주요 관광지만) */
+const PLACE_ART = { dotonbori:'dotonbori', tsutenkaku:'tsutenkaku', midosuji:'illum', osakajo:'castle', sky:'sky', xmas:'xmas', kiyomizu:'kiyomizu', fushimi:'torii', nara:'deer' };
+
+/* 지도용 대략 좌표 (구글맵 확인용 개략도, 정확한 위치는 길찾기로) */
+const MAP = {
+  bounds:{ n:34.709, s:34.648, w:135.482, e:135.534 }, w:300, h:427,
+  /* st: 지하철역 */
+  points:[
+    {id:'sky', n:'우메다 공중정원', lat:34.7053, lon:135.4896, side:'r', day:'D3'},
+    {id:'umeda', n:'우메다역 · 하나다코', st:1, lat:34.7025, lon:135.4975, side:'r', day:'D3', q:'梅田駅 大阪メトロ'},
+    {id:'yodoyabashi', n:'요도야바시역', st:1, lat:34.6925, lon:135.5013, side:'r', q:'淀屋橋駅'},
+    {id:'osakajo', n:'오사카성', lat:34.6873, lon:135.5262, side:'l', day:'D3'},
+    {id:'honmachi', n:'혼마치역', st:1, lat:34.6823, lon:135.5013, side:'r', q:'本町駅 大阪メトロ'},
+    {id:'tanimachi', n:'다니마치욘초메역', st:1, lat:34.6830, lon:135.5176, side:'r', q:'谷町四丁目駅'},
+    {id:'clinic', n:'슬림클리닉', lat:34.6772, lon:135.5003, side:'l', day:'D2'},
+    {id:'shinsaibashi', n:'신사이바시역', st:1, lat:34.6750, lon:135.5009, side:'r', day:'D2', q:'心斎橋駅'},
+    {id:'hotel', n:'숙소', lat:34.6700, lon:135.5068, side:'r', home:true},
+    {id:'dotonbori', n:'도톤보리', lat:34.6687, lon:135.5013, side:'l', day:'D1·D2'},
+    {id:'nippombashi', n:'닛폰바시역 · 구로몬시장', st:1, lat:34.6664, lon:135.5066, side:'r', day:'D2·D3·D4'},
+    {id:'namba', n:'난바역 · 사시스', st:1, lat:34.6655, lon:135.5008, side:'l', day:'D2', q:'なんば駅 大阪メトロ'},
+    {id:'nambaparks', n:'난바 파크스', lat:34.6617, lon:135.5018, side:'l', day:'D2'},
+    {id:'tsutenkaku', n:'신세카이 · 츠텐카쿠', lat:34.6525, lon:135.5063, side:'r', day:'D2'},
+    {id:'dobutsuen', n:'도부츠엔마에역', st:1, lat:34.6497, lon:135.5055, side:'l', q:'動物園前駅'},
+  ],
+  /* 지하철 미도스지선 (남북 축) */
+  line:[[34.7025,135.4975],[34.6925,135.5013],[34.6823,135.5013],[34.6750,135.5009],[34.6655,135.5008],[34.6497,135.5055]],
+};
+/* 하루 동선용: 짧은 링크만 있는 장소의 대체 검색어 */
+/* 하루 동선: 일정의 장소id → 지도 점 id (같으면 생략) */
+const P2M = { sasis:'namba', takashimaya:'namba', unagi:'namba', namba:'namba', midosuji:'shinsaibashi', donki:'dotonbori', hozenji:'dotonbori',
+  kuromon:'nippombashi', bus:'nippombashi', hanadako:'umeda', hankyu:'umeda', lucua:'umeda', gfo:'umeda', xmas:'sky' };
+const daySeq = d => { const seq = [];
+  d.items.forEach(it => { const id = it.p && (P2M[it.p] || it.p); if (id && MAP.points.some(p => p.id === id) && seq[seq.length - 1] !== id && !seq.includes(id)) seq.push(id); });
+  return seq; };
+
+/* 일본어 보여주기: 상황별 [한국어, 일본어, 읽는 법] — 장음은 '요오'처럼 모음을 한 번 더 적음 */
+const PHRASES = [
+  { g:'기본', e:'🙂', items:[
+    ['(말 걸 때 먼저) 저기, 실례합니다','あの、すみません。','아노, 스미마셍'],
+    ['(끝날 때 꼭) 감사합니다','ありがとうございます。','아리가토오 고자이마스'],
+    ['네','はい','하이'],
+    ['아니요','いいえ','이이에'],
+    ['있어요','あります','아리마스'],
+    ['없어요','ありません','아리마센'],
+  ]},
+  { g:'편의점', e:'🏪', items:[
+    ['봉투는 괜찮아요 (필요 없어요)','袋、大丈夫です。','후쿠로 다이조오부데스'],
+    ['봉투 주세요','袋、お願いします。','후쿠로 오네가이시마스'],
+    ['괜찮아요 (No thank you)','大丈夫です。','다이조오부데스'],
+    ['데워 주세요','温めてください。','아타타메테 쿠다사이'],
+    ['젓가락 주세요','お箸ください。','오하시 쿠다사이'],
+    ['카드 돼요?','カードできますか？','카아도 데키마스카'],
+    ['얼마예요?','いくらですか？','이쿠라데스카'],
+  ]},
+  { g:'쇼핑', e:'🛍️', items:[
+    ['얼마예요?','いくらですか？','이쿠라데스카'],
+    ['카드 돼요?','カードできますか？','카아도 데키마스카'],
+    ['면세 되나요?','免税できますか？','멘제에 데키마스카'],
+    ['이거 필요해요? / 해야 하나요?','これ、必要ですか？','코레 히츠요오데스카'],
+    ['있어요?','ありますか？','아리마스카'],
+    ['없어요?','ないですか？','나이데스카'],
+    ['이거 주세요','これをください。','코레오 쿠다사이'],
+  ]},
+  { g:'식당', e:'🍜', items:[
+    ['3명이에요','3人です。','산닌데스'],
+    ['예약했어요','予約しています。','요야쿠 시테이마스'],
+    ['얼마나 기다려요?','どのくらい待ちますか？','도노쿠라이 마치마스카'],
+    ['영어 메뉴 있어요?','英語のメニューはありますか？','에이고노 메뉴우와 아리마스카'],
+    ['이거 주세요','これをください。','코레오 쿠다사이'],
+    ['계산해 주세요','お会計お願いします。','오카이케에 오네가이시마스'],
+    ['카드 돼요?','カードできますか？','카아도 데키마스카'],
+  ]},
+  { g:'길·장소', e:'🚉', items:[
+    ['어디 있어요?','どこにありますか？','도코니 아리마스카'],
+    ['화장실 어디 있어요?','トイレはどこにありますか？','토이레와 도코니 아리마스카'],
+    ['맞아요?','合ってますか？','앗테마스카'],
+    ['이 주소로 가 주세요 (택시)','この住所までお願いします。','코노 주우쇼마데 오네가이시마스'],
+  ]},
+  { g:'기타', e:'📷', items:[
+    ['사진 찍어 주실 수 있나요?','写真を撮っていただけますか？','샤신오 톳테 이타다케마스카'],
+    ['도와주세요','助けてください。','타스케테 쿠다사이'],
+  ]},
+];
+
+/* 일정: s 시작, e 끝, i 아이콘, t 제목, p 장소id, n 메모, f 표시(fixed/alt), key 핵심, near 근처 내 리스트(WISH id), l [이름,링크][], go 이동 */
+const DAYS = [
+  { date:'11/27', dow:'금', color:'#3B5BA5', emoji:'🛬', art:'dotonbori', title:'오사카 도착 · 도톤보리 야경',
+    tip:'첫날은 무리하지 않기. INNN은 합승이라 숙소 도착이 늦어질 수 있어요.',
+    items:[
+      {s:'14:00',e:'16:35',i:'✈️',t:'인천공항 출발 (진에어)',key:1,p:'icn'},
+      {s:'16:35',e:'16:50',i:'🛬',t:'간사이공항 제1터미널 도착',p:'kix'},
+      {s:'16:50',e:'17:50',i:'🛂',t:'입국심사 · 수하물 찾기'},
+      {s:'17:50',e:'19:00',i:'🚐',t:'INNN 픽업 차량 탑승',key:1,n:'예약확인서·QR 준비. 픽업 안내 메시지 확인',f:'fixed'},
+      {s:'19:00',e:'20:30',i:'🏨',t:'숙소 도착 · 체크인',p:'hotel'},
+      {s:'20:30',e:'21:30',i:'🍜',t:'도톤보리 저녁',key:1,near:['ichiran','fugetsu'],p:'dotonbori',n:'이치란(라멘)·후게츠(오코노미야키) 중 고르기'},
+      {s:'21:30',e:'22:00',i:'🌃',t:'에비스바시 · 호젠지 요코초 야경',p:'hozenji',n:'글리코 간판 앞 가족사진, 돈키호테 구경'},
+      {s:'22:00',i:'🛌',t:'숙소 복귀',p:'hotel'},
+    ]},
+  { date:'11/28', dow:'토', color:'#C2302A', emoji:'🏮', art:'tsutenkaku', title:'신사이바시 · 신세카이 · 와규',
+    tip:'10시 진료는 10분 전 접수. 여권 원본 필수! 맛집 대기 길면 쇼핑 시간을 줄여요.',
+    items:[
+      {s:'08:30',e:'09:00',i:'🍳',t:'아침 식사'},
+      {s:'09:00',e:'09:15',i:'💳',t:'닛폰바시역에서 ICOCA 구입',p:'nippombashi',n:'1인 2,000엔 (보증금 500엔 포함)'},
+      {s:'09:15',e:'09:45',i:'🚶',t:'신사이바시 이동 · 접수',n:'9:50까지 접수'},
+      {s:'10:00',e:'11:00',i:'🏥',t:'슬림클리닉 진료',key:1,p:'clinic',f:'fixed',n:'ケーズビル 10층 · 여권 원본·예약정보 지참',
+        l:[['가는 길','https://kr.slim-clinic.beauty/articles/clinic-shinsaibashi/']]},
+      {s:'11:00',e:'12:00',i:'🛍️',t:'신사이바시 상점가 쇼핑',near:['kyotokatsu'],p:'shinsaibashi'},
+      {s:'12:00',e:'12:20',i:'🚶',t:'난바워크 이동'},
+      {s:'12:20',e:'13:30',i:'🍣',t:'스시 사카바 사시스 점심',key:1,p:'sasis',n:'참치 뱃살 김말이·연어·새우. 1인 2,000~4,000엔, 대기 가능'},
+      {s:'13:30',e:'13:50',i:'🚶',t:'난바 파크스 이동'},
+      {s:'13:50',e:'14:20',i:'🍽️',t:'스탠다드 프로덕트 (30분)',p:'nambaparks',n:'T-terrace 1층 · 식기·머그·주방용품',
+        l:[['매장 안내','https://nambaparks.com/shopresearch/736']]},
+      {s:'14:20',e:'15:00',i:'🏬',t:'난바 파크스 · 다카시마야',p:'takashimaya'},
+      {s:'15:00',e:'15:30',i:'🚇',t:'신세카이 이동 (지하철)'},
+      {s:'15:30',e:'16:30',i:'🗼',t:'츠텐카쿠 · 신세카이',key:1,near:['daruma'],p:'tsutenkaku'},
+      {s:'16:30',e:'17:00',i:'🚇',t:'신사이바시 이동'},
+      {s:'17:00',e:'17:45',i:'✨',t:'미도스지 일루미네이션',p:'midosuji'},
+      {s:'18:00',e:'19:30',i:'🥩',t:'야키니쿠 마츠모토 저녁',key:1,p:'matsumoto',f:'alt',go:'yaki',n:'와규 모둠·등심·하라미. 1인 4,000~6,000엔'},
+      {s:'19:30',e:'21:00',i:'🛍️',t:'도톤보리 자유 쇼핑',near:['lens','ululis','refa','soap'],p:'donki'},
+      {s:'21:00',i:'🛌',t:'숙소 복귀',p:'hotel'},
+    ]},
+  { date:'11/29', dow:'일', color:'#0F7A50', emoji:'🏯', art:'castle', title:'오사카성 단풍 · 우메다 · 야경',
+    tip:'지하철 여러 번 타면 주말 1일권(620엔)도 OK. 구로몬시장은 일요일 휴무 점포가 있어요.',
+    items:[
+      {s:'08:30',e:'09:00',i:'🍳',t:'아침 식사'},
+      {s:'09:00',e:'09:40',i:'🐟',t:'구로몬시장 산책 · 먹거리',p:'kuromon'},
+      {s:'09:40',e:'10:10',i:'🚇',t:'오사카성 이동'},
+      {s:'10:10',e:'11:45',i:'🍁',t:'오사카성 공원 · 단풍',key:1,p:'osakajo',n:'천수각 입장 1,200엔 (선택)'},
+      {s:'11:45',e:'12:20',i:'🚇',t:'우메다 이동'},
+      {s:'12:20',e:'13:00',i:'🐙',t:'하나다코 타코야키 ⭐',key:1,p:'hanadako',n:'네기마요 추천 · 600~1,000엔 · 대기 가능'},
+      {s:'13:00',e:'14:00',i:'🍱',t:'우메다 식당가 점심'},
+      {s:'14:00',e:'15:30',i:'🛍️',t:'한큐 백화점 · 루쿠아',p:'hankyu'},
+      {s:'15:30',e:'16:20',i:'🏙️',t:'그랜드 프런트 오사카',p:'gfo'},
+      {s:'16:30',e:'18:00',i:'🌇',t:'우메다 공중정원 일몰 · 야경',key:1,p:'sky',n:'2,000엔 · 일몰부터 야경까지'},
+      {s:'18:00',e:'18:40',i:'🎄',t:'크리스마스 마켓',key:1,near:['xmasdrink'],p:'xmas',n:'🎅 미션: 산타 올라간 음료 마시기!',
+        l:[['산타 음료 사진','https://x.com/loveallmin7/status/2122991373653889392/photo/2']]},
+      {s:'18:40',e:'19:20',i:'🚇',t:'난바 이동'},
+      {s:'19:30',e:'20:30',i:'🍱',t:'저녁 (장어덮밥 등)',p:'unagi',n:'후보: 우나기노나카쇼 난바'},
+      {s:'21:00',i:'🛌',t:'숙소 복귀',p:'hotel'},
+    ]},
+  { date:'11/30', dow:'월', color:'#B85A12', emoji:'🦌', art:'torii', title:'교토 · 나라 버스투어',
+    tip:'전날 저녁 이메일로 집결장소·차량번호 확인! 교토는 더 추워요. 입장료·식사는 별도.',
+    items:[
+      {s:'07:00',e:'07:50',i:'⏰',t:'기상 · 아침 식사'},
+      {s:'08:00',e:'08:25',i:'🚶',t:'숙소 출발',p:'hotel'},
+      {s:'08:25',e:'08:40',i:'📍',t:'닛폰바시역 2번 출구 집결',key:1,p:'bus',f:'fixed'},
+      {s:'08:40',e:'10:00',i:'🚌',t:'관광버스 출발',l:[['와그 투어 정보','https://www.waug.com/ko/activities/151322']]},
+      {s:'10:00',e:'13:00',i:'⛩️',t:'청수사 · 니넨자카 · 산넨자카 · 기온',key:1,p:'kiyomizu',n:'말차 아이스크림·전통과자. 시간은 가이드 안내 기준'},
+      {s:'13:00',e:'14:30',i:'⛩️',t:'후시미이나리 신사',key:1,p:'fushimi',n:'붉은 도리이 터널에서 가족사진'},
+      {s:'15:30',e:'17:00',i:'🦌',t:'나라 사슴공원',key:1,p:'nara',n:'사슴 먹이 주기. 시간 남으면 도다이지'},
+      {s:'18:40',e:'19:30',i:'🚌',t:'오사카 복귀'},
+      {s:'19:30',e:'20:30',i:'🍽️',t:'난바 저녁',p:'namba'},
+      {s:'20:30',e:'21:30',i:'🎁',t:'마지막 쇼핑 · 기념품'},
+      {s:'22:00',i:'🧳',t:'숙소 복귀 · 짐 정리',p:'hotel'},
+    ]},
+  { date:'12/1', dow:'화', color:'#4E5D78', emoji:'🧳', art:'plane', title:'공항 이동 · 귀국',
+    tip:'관광 없이 공항 이동에 집중. INNN 승차장소·시간은 예약확인서 기준.',
+    items:[
+      {s:'07:00',e:'07:45',i:'🍳',t:'아침 식사'},
+      {s:'07:45',e:'08:20',i:'🛂',t:'짐 정리 · 여권 확인'},
+      {s:'08:30',e:'08:45',i:'🔑',t:'체크아웃',key:1,p:'hotel'},
+      {s:'08:45',e:'09:00',i:'📍',t:'INNN 픽업 장소에서 대기',f:'fixed'},
+      {s:'09:00',e:'10:30',i:'🚐',t:'INNN 차량 출발',key:1,f:'fixed'},
+      {s:'10:30',e:'11:30',i:'🛫',t:'간사이공항 T1 도착',p:'kix'},
+      {s:'11:30',e:'13:30',i:'🛍️',t:'진에어 체크인 · 출국 · 면세점',near:['sugarbutter'],n:'슈가버터샌드 치즈케이크맛(빨간 봉지) 잊지 말기'},
+      {s:'13:30',e:'14:10',i:'🚪',t:'탑승구 이동 · 대기'},
+      {s:'14:50',i:'✈️',t:'인천행 출발',key:1},
+    ]},
+];
+
+const RULES = [
+  {e:'🙂', t:'목소리를 높여 짜증내지 않는다', s:'짜증 내지 않기'},
+  {e:'✌️', t:'2명 이상 동의하면 따라한다', s:'2명 동의하면 따르기'},
+  {e:'⏰', t:'아침 기상시간, 나가는 시간 지키자', s:'시간 약속 지키기'},
+  {e:'👣', t:'걸음 맞춰주세요', s:'걸음 맞추기'},
+  {e:'🤫', t:'쩝쩝 금지, 공공장소에서 목소리는 작게', s:'쩝쩝 금지 · 작게 말하기'},
+];
+
+/* 사진 (용량 줄여서 페이지 안에 넣음) */
+const IMG = {
+  sugarbutter:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCAFoAQ4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDgrnSZoDh43Q/7Q4qubS4TlUJHtXfReIriXCzWlnIOh3xf/Xp4uNPuf+PnSRG3RmgcjH+eK8x1F1R9HGeIjurnnmZV5ZSMd8UPISu0gDPPNeiNoWm3cZFvcyRbuTHOmB+Y4NZl94KuDloir/7pppxezL+tpaTTRw5U0gYjua3rvw1qFqpZoJQo77Tj86z1tHEgW4BVO7KuSKqzNY1qctmVVkI9DU0Vy0ZBR2Qg5GDV06NG/Nvf2r+xfaf1pj6DqKAMsBdTyChBzSHzQZbGrzTQeVP5cgxjOOanF7Z3AjW9jJAGCcZqhNYyW8SsIpv9pZEwQaZBG80sUMCl5JTjYoOQc4xUckb3RMqFKpHVF65tI4v3ljMLmL+4D84/xplnqD28oKMwYc5HGKh1G2k065aGdAJBnofQ4/pVdZI5Wy68+tdUMQ47o4J5Upq9OR6PoHiKG4CrduFK/wAX/wBaustrqGUgxSKw9Qa8WiCodyOwPXrmuq0K8lhKNbXdszH70TvsJ/Pj8jWnNTns7M46mDxNH4o3XkeqRuCuDzVa609JfmhwrenY1nabqfnQxtNG8JYcbxw30PetWOcetEZSpvQ5ZQjNWZjSxvA22RSDTooRM2JIw4IwBitxo4rkYkAIH6VTuhFp8ck27IA4HfPpXU6sK0HCS3OR0ZU5cyZmalJFZW4s7ZQC3zPjtWQHyeeaSaYyyNJIcsxyTUTN3FdFOChFJGM5OTuTbDJIFXqaiYFThhj2qW2lEWJS43A8qfT0qu0hJ5OccCqvqTYRqiIqXrSEYIHqQB+NAiP7LLcRSLEpPGM46GnOfNla4jYw3K8uv8S//FLTiitCtu+4Sq7KyEYBycg5/T8KJk5QOyySIuDJ1yfr9MVn8TNdkR5JOWxk9dowKdSYpR0rQyGydjTrW7mtGJhbg9QehrZj0+3S2CzLvkJBbtt9qry6RHztmYE5KjGRjtWLrQejOj6vUSUkY7yHO5jlj1PrUthF9quAp4jX5nPoKpyQz8OY32scA461rQQAKunRMPOcB7gj+EdhSq1OWOgqdPmlqMuI5byabU0Aa3t12Ip7KOpFakmn/wBpRQ3VrJt+QLvHf2/St2wsYobUQBBsK4I9RXPrb6lpRe2jt3nhDExlGxxXiYpNe9Y9Wi/snJ2lhG9zFFIfldgPwJrftYtMtnmDBd1u5XyyDllzjcX7D/IqnZNbqEknYeaGBRi2ApB6Nx+vSmeJbyS4uGB8uNDhikQGGb1JHU03FNnrpuTUSaXVrFpTvOVxt5B6dv8APpip9O1OwQktcIpLZx0H056VyTBs8c/So5W29OtT7NXN/ZRkrHcz+I9Nt3Yee7lscxZIx+gqtLcaRqJJZASeheMZ/Mda4lQxORVy1EgP7v8AEdjWkW4mMsBTltuaU+maTPJ5cTxbj2bI/U1Bc6HJYLuAuoo+zxPuX9KsWmy+nFs7RpOeFLtgE+m7/H860G0vX9NXfbRyFMZKKQ35rWySmjhqKdCXLzHJy2avIXF7KWPUsef501LSdZklhvSkqcq44I/EVtXri6BM1msE4PJUbc/UVRNsuO/Ws5QW6OiliKiXvamW+k3Ox1RoJSxySG+b9afp+mXltKszW6ttIO2RNyt7VeKyp/qyX/2TV+3nktXBR3RyOnX9KizT9461W5o+6ZcLRPFJHdWcSq8hYzRg7ohnkAZ5HtVKNN+REruVBJBXIwO/FdHJDbSyfaLsugbh5QMjPqfc0mn/AGGNLiS185mMbIn75VySe464x2zTcLOxrGvpezMiDULy0hX7PdSxRvnAWT5Tj1Fa1l4z1WEKsohnUeq4J/EVi3lmzSkJEwuC2PLjAYAY9QevtUVzLdZK3JDuo8va4GVAqU2jSVKlV3imegaf46sm2/aoZoW/iK/MP8av3mpR6ywGnSLNEgztU/Nk+o615usMAtrWeaeMhn2yQxZDoPUk8ZqteSQLdMbCWUxDlDIArj8jW9LESg72uefWyqjWVoto76QMpwwIPoRTIxmRfl3DPI9a5Oz1/UYmCtcPOAMBZRv4/GtO28TRFsXVvsVgQTAefyP+Nd0cdCWj0PIrZJiIawakbdzIjldg5xy3rUGcVWOp2B24uNu7oJUKn/D9asKVcZVgw9Qc10wnCS913PMq0KtN+/Focr4NSIymPdNC8kEnAaNhkeowagIYYK4yCDg9D7VYguFKlUEMOZMzxsc7h6gHnp0x3om2RBIkuXguk3Fld93zIYyuB2yD3qHAAwBxSbwScDAzwPSlzmqirIiTu7jTUlsypcRs4yoYEg03ANKoUsATgZ5OKbBHQHD7mVgyk8EHrUUjMMnocYqvpkxj8uB4WKuSyuO/r/KrE+SrN2zXnVIcjsevRqqpG7KxOZc7gMevTNMjiigb7QoP2nIBkX+Mn1/Wo2+9WjpUfnHyyuVzk5pQlZ6hVpc0dDVtNSXYBcrtP95elaCOsihkYMp7g1l3ensg3RHcPTuKpRv5RO2ZkPfFdMqEJ6wZ56rTg7SOI1K+SS7luYxHEshLiNG3AZ5wKz2vFeTgbAeo7GsJJ3ThX/A1PHfEcSICPpXl7n1ihyqyNVkI+ZPmHr0NJHH5jYmZEJ6CXj9arRXUTfdJQ1YT96OHDD0Jo5R+0aJJVS3IEgK56Ecg/SqstxKciIjH+yeafLZHblAV+nSqvlFG+YY96LAqj7lm1dRMisdrY5B6Guk0/UdQhuYLVbicxuwQKJCCMnsa5B7gq4ywbHZhmtexvo5owjMUdeVYHlT7VOq1RpJxnHlkj0LxVNDC0EEEcU0z8sHXJK9BkdeT3FZp8Pw3KhzBJZy9WjVtyn6VW8NSre6x52qXAmkjT91I55z712Oo3dtb25lvJo0iUfeJ5/D1rZLmXMeDWbozVJb9fN+Rg2+hWaABowSB1/8Ar1Wm0AM5MXzJnnPBqOfxZZxybYEZh/CZDtBH61c03WUvZTbTzRRSv/qzG4IPt1PNQ1zSTNFCrTi7nPa1pjPC0KxSFgwK84ArJTw7M2DJPBGP9tv8K6XXZ4rTdFqN6TcDlY4oSRjsdxI/QGsC31myWTFyJiuf+WW1Pz4pSiup20q9dQ9xls6Lp9tCPLmlmkP8Sbhj6YFU5/C93cHzLSK5fPPzRk/rTr/VHO1oLRAn8LGRn/Umqf8Awk+two0cM5RD12gVUfZtWCOIxUXzNlu28NXM0P2cWx88nk+cqj8mNR33gzVLRdwhB5xgOrED8Cfeslbq6u5i0k539SSetI8sv8UjH6is5JJnbh6s6r92S9Lf8Ev23hfX4ys1naXIfnDIhGO3B/Osgm/0q7BZHt506eZHyPpkVYi1C6t2zDcSoR3U4rR03xHMLhTq7S3sORhXbcV+mePwqU4m79srtpM52SeWQlpHZiepJzSRXEkLbo5GQ+qnFdr9ps9a+1rdWenpbQIT9rSAxMg7YCnk9uQa5y/0VFtUu7O4822diqsy4IYdiKqz3Qo1oy92UbEtj4guVOyQrLngbyBg/WtOHXYGfbcRNGwONwIZfwNci9tKp+7n6GmmeZYvJLv5ec7D0z61tDE1YdTmrZbhquvL92h6BBeW1xxDMjH0zz+VTg4rzhXbGckY75q9baveW+BHcsy+j8j9a6YY7+ZHmVsi60pff/md3upQ1Zuj3/2hFbUpYraN1ykygupPo23O38akXVLF5mijukYhiAeQG9xmuqOIpz2Z5NTA4im2nG9u2pprO4C7XYFM7eenrWsrySWqNLgsy5wBjFZOnW5vJwoP7scsw6AVPc+IbPzJY442YJlY5FPBI/pWWIa2QYVOLbZMY/3m0duta2nxMkZKkgmsizu7JwhacIW6b+PzNdHEu1RjpiuQ7ZSurDfOkXhj+NQzxQznLja3cr3qy6A1WdCDVwqOOxhKClueD3DLBO8ccyTIrYEidGHqKckoIqoVnAAlgjf3Q7T+tQmcJuwSvs4wf8Kw5b7HuRrtfEawI6g1NHI4PDVkxXORwatR3IPeps0bRqRkbEGoXEQ4fI9DzVpNShIzcQ8f3lNZEcgYdahun2qdpx7UrscoR3NmSOxuv9RMoY/wuMUwWM0JDKMj25Fcs8pLZYkmnware2zkxysEH8J5FaJXOKUnGV0ztrV2wOcEdjVie9lMe2TMgHTd82Pzrm7PxOrgLdwAn+8nBrQjv7acgwzDP91+DUOHY6Y101qjStI4dRkgswmx5JAFkQ9CfY0/UINL0rUn02/upYriMArdRrleeRleo/CrXhMC48QWu5f9Xuckew/xxXLeLbj7Z4k1GYcqZiqn2Xgfyo+GNxJe2q8qelr/ADOl8Q3EWp6Tbz/aYZ7mA7HaJ8h1Pf19D+Jrkg2JPnHHpVOFmjcOjFXXkMpwRW9pdqktosk6CRixI3elK9zSOHdNWTuT6XJIUaMqHj6g9Qvt7VYnsJZx+4jZz/dTk1fj1yz0xYRe2JaBWwFt2Cnp6EYrptO8aeHL1Vjjm+wMeBHJD8x/4F90UvZ3ejOKrKtFtuBw0PhzUGk3xWEynHO7Cj9avS+FdQMJe4aKLAzy3Suyn1cE/umUIejmZTn8q5XWZp76bBvC4/hSNScf41p7C+7OeFeale1jj1jkkdlSN8qSPmUjPuM9qlSymznbk+5rXi0dycvJsXPJYEn9Kux2UFjLG886SbCD5bqRu9jnHFR7FHrRx7tZ6vyMWTSb5YI5zEwjckKRyGxWnB5s91psWpx/ZrO3+6oiO129Tn14FTSahGJXcTom7osaqAv0xnFMuNUSYKJbmabb0yScfnTVNLqKWInUWsSfxNpcVnD9ouYxBdSvmKJUC5TuWGSBjsR1rmjD9oO0R72PPyjmuh03UtCmuXi1e3csT8sxBx9CAc11Frp3huF47q2lt4mPKSLMDz7ZqJyjF6mFPFunHls2zy5dPRpCNzBe+1ckfhxSPpRMmLe4jl9P4D+Rr0u80LSpoo1W6jVWYshbKls+/Uj9Kzp/CFqSRC5uDgHCXAzz7YrPnj3OmOOi9Wmjz54bq0c8SxE8dxmmmR1HziuyutCgtRtle6t1z91yNp/AjFQTWmmNHtUAv6xoc/zxVLXY0WLpM5631B7a1Zbaa5hkc4cK/wAjL6Y60+31Bo2HmkNH1GDg/jWpceHSyrJC+EboJBhh/n6VmSaPdq+FQE+m4A/hVpyQmsLV3sdVpeoeH7tliu5JYWwPlnICH/gX+NdNYReVGH0e/WSDtGzb0/A9q8yiOqabN54hlBCbP3sG9dvpggioYtRujdl4UVJ34UwL5ZB9guKpVH1OSeWxl8D0+89mh1Erhb2BoT/fHzIfx7fjV1RFIoYEOh6FTmvMJ/EWteHrv7JqU9veN5avtDhtuRkAsPatCy8d6W4Jure4tZO/lfMG/LH8q0jUicM8DWSvFXXkclJHC4wyqfrVd9Ot5BgYUfWqQvST1qZLztmsrM9fmixsuiIcldoJ9OKpS6Rcx8o7Y9+a1lucjrTvtBA601JkOjB9DBBvLc8oWx6Ukt+roVkVkf3HWtS5uyeAAfwrLuUeQEsevY1Ss90YzjKOkWU2kVjwRTTnHrU5sXVdyHAPtVuLRpTpr3j4wCcFW9P/AK9aK3Q4ZucfiRnRnkVMbhUHzOB7ZqIWFy8RmaB2iBwXGRir2leH4L+CeeW+gtEiIBE0mC2fSqUUzCWIceh23wvmC2us6o8hMdrBtXJ4DYLH+Q/OuYaTcxZiSxOST611FtbQaN8N5o7WcSi8uMmRf4hkD/2WuRByeDWNXeyPVy1twc31LsAjY/NxXV28CQ28cY42oBXHWg3XESdiwzXSfa3z1qIo66k7Gf4iYmeKMdFUn86q6PEXvlJHCAtUV/dGa9lY9M4H4VpaAP8AWyHHZR/P/Cl9o0UlyGoQqgsDjA5rCk8Qaow2fbZjEPuoWOFHoK2dScR2MrYx8uBj34rlfLHY0NtCjCM1do3rLzLy2Es7yEknALkjFTOsFso8wwxhjgMyknP41NaReTbRIP4VH596yfEMhM0UY6Ku786HsJRTdkaMS2bZLXPy+qR7v610Og+HdK1hG2X11vXOQFUYHr3ridEHm3sYdAwXLFuc11mnzy2Uhe1k8s9SQBzStpoZVYT2TE8U+EbfRLYXp1EMGIRUkiILH2INVNGu7G0t47mXEswbCRPH8ierMe/sB+NZuuape6xIhv5mkEfEWBgAfT196qQHEhEjYHoeKd1y2e5yrC1ozvLZ9jurW8t72eSV2d49xJdhzgdB7duKXas029929/mPTn0xis3T2KWyKiBY25BC8P7571d+1fZ40/d/P6k9vT/69ZSVzpirbGvbyXKRECRig+9vbcB9c05bWG8iy8SRlgfni+X6c9P0rn5NXn6KqDjAJGcCqV54hvbVdkciq57BBxURg0yZUOY15/DV3KzSWWos33sRTgHt6isX7HrVpuhvrXfGc4KHI/Pt9apRa/qrM8r38+M5PzdTRaX10q5iupVf2c81um0tSPqs9bMabq8sR5ltcTCEHaecFG/usOx/nV201m4nIaSCKdlP3niGfzqW01ATAw3sEdw5G0FvlZx/dLd/bNU7jSw6vc6FO5VOZLdxiWL/AOKHuKqSbWhhJOLtJWLt2LTUpmn1HSmaZ+XlSQ5P5GqMui6G7fLNeQf7Jw39KqwazqFvw6JKnqFwRU//AAkAODLaq3ptP+NSubqEZVY6Rb+84pTzmnhz2qBH4pwYVrYakWkmI71N5zNwKpbqej4NKxcZsthMjJqrNKHbgY9qnSXINUZeJTihI0lK0dC9C2YuKnEkgtRbmQLGzZxj/PFUbeYJkN0NWQ6OclgTT2MXFT3OztLI29kscLxtHt5OMZ/GuS1hbET5tYxuH3sn5M+1NEzKhRXbaeqgnFN8gyDAHJq/aHLTwOr5nc6XX28jwXokGApk+faPoT/7NXJrkGuu8fgQNpdkv/LC1GR+Q/8AZa5LvWVR3kejgoctFFqwkjiuQ8rBQAcH3rWWeFhlJEbHPBFc81IwzSTsbShzMmBDlie5zW9pIMVonvljXOxtg1qQagyRqrICoHBBxxTWpMrrQu63P+4jQH7zZI+lZlmhmuok6gsM/Sm314t06FQQFXHPrU+igm5L9Qinp71LV2axlyxOlBHcc1zWpSCa9lIbIB2j8K22n2Rs+fugmuXL7mLE8k5okOk+puaBBjzpceijH5/4Vp30vlWcrDg7cD8aq6R+6soxnlvmP41Hrd1tiij4O5sn8P8A9dGyC/NMpxRF1O/k4+X0FMdGJQYw2cdKfBPERzlf901qaJai+1qyhHzK8oLH2HJ/QVmldnS3yxcn0Or8TXcGhaHpGmu21vL3EY7gc/qTXOi/jnUF3BA4B3YxUXxDvPt/ip4RIpW2RYtueQfvH+dV4sJEq4OcelbT3PLwusLv1+8uF0VS6sCe3NYlz5jyFsE+45q3fOuxRtHT2qhDkyjaWXnsahI6k2i7FABpshPUkGqNvIY5MV0CXUa6VdJLbwSltoV2BDL9CKwW8veflK+4OabQQqXvdGlHiULggEmuzl8GzsEuLO9xeoOWKfLIPf8AzzXBQMB91wfY8GtiznuJp7ePz5s71VPnPHPanFpaNHPiqU6tnCVktyxqHhy6bc62/kzjkxryj+6Ht9DWPbWUtxK8RhXdH97f8pFereIVmnizpUqi9iHmPb4+aVemV96oQ232uJZL+1Xzz954l2kn0I9qtw1PJeJlyLa72Pnzzoz96MofVen5U3eoOQ4P6GtQxxsPmAP1FRSWELdFx9KrmXU6fYzWzKgk4p6Sc80raaRzG5FRNbXMfYMPyo07gudbotIxC1DJy1RJcGM4ljZfwp7yoTlWHPvS5WV7SLQEhetAm9BUZYf3h+dJlf7w/OnymftOxcinORk4rpfDapeapZ2+M75Vz9M5NcaZFX+IfnXZfCsC58SmVjlLW3eQn0z8o/maOS5SxSjF9ybx3cfaPEt1g8RbYx+A5/UmueHWrOo3Bu724uG5MsrP+ZzVasW7u56lOPJTUeyGnrS0jdad15JpDJtNs2vtQhtUYKZWxuPYdzVx9JL+YbaYiP5jCk42ySBR8xA7Y96bo1n9pllmMkkaW0ZlYwjLnHZakur+Jop2t7+7d5cKyzICzD/eHT6VpFK2py1JT57RMgVMnYgkH1BxTAATg/h71IoxSNmyY3Nz5bRmUshGCG5/Wq+PVPyNPJxSAg0WBSsbMGo22xVyybQAAwqjqswnuBsYlVXAxyKrCkYZ702rkp2d0PjJH8X512fw2T/iaz3cvMVvCST6E9/yBrikxu2qPm/lXeaTBJYfD++nh/4+dQcxRk+h+XP0xuNKMVzBiasvYtX30OIuLttS126uzj9/K0nPoTx+lbgZ1QDcCPesOwtzHK+4DMbbSB7VqtJn6VMnqXh4rkFumLuimPIx1U061hTcecHH8QxTInUNhhketWo1HmAqeM1NzbkRYkgkksJSqjaWA3jkCudvI5o5CHBFbUq7ASuVO7qDikP79fLlwx/hLDn86rmM3TZzyTmM4Y1o2l4UYFHII56028sVUkOjIfbms4o8TfKwYfrVaMybcd9j0Hw1qay6vDcX07bh0kZuQe2TXpnmWt2is77X/vjA3D+VeCWF2UI3ZBFdDb6hGU2l2wOeCRVxlZWaOGvhFWmpRlY8/WQ0plqEHpRmlY15icTH1pTcsB61XoosJzZKswkkAkUbfbrWjpukW1/fxpKx8sgk4OCcCsdvlINX4H3R0XsxOPtItPcbe6G8uoyQaYPMjQ4y2Of8mqNzpE9scXEOw/Tiuz8My20SyLLKqTseNxxkf5zSa/qVtAGSALcORzzlR9fWtVLQ8ydOTq8kYnBNb7e1d58Po/sPhjxFqfRiggQ++P8AFhXE3bPKxbhM/wAK8Cu/EDaT8MbG3fCy38/nMM/wnkfoFocvdbLp0X7WMX3OVPWkrR0GG1m1a2W/dFtQxaUucDaATitPV9Ls57gNo1hfrbYJMhGQ3ptU84981zxg2ro9uriIU5csjmTSqexrUstCuNQuntLd0W5VA/lTZjJ9QMjnFUr6ynsLuS1uVCyxnDAMD2z1FJprcqNSE9EzQ0qFraMahJczQJvMcfkJuZyBk/QCl155Hit5PNinhmyyTCII+RwQ351c0j7S+iTx2FxDIT8skUy7SjNkfIx4yRn0rJ1GSYtHbTweR9mXYIiMEHqSfc1b0iYQXPVv2/r1KAOOCMj0qQEgcHcv8qaVpoJU5B5qEzqcbkwZW70YFQCeEnax+b/ZGalKsBlWyParMrpuyZ0a6ZYW2n2k11mWeXDvGshHyHkfjVuK30u2Nky2ySQzH53nBJA3YPfAxVeGW01K0sQtykVxEqwPFKwXcB3U/jRJYvGLk4+S3k2/N1OWI/pV+h5c5VFJptluHStHgsHmjja6LTlf3u5Cg2k44PP1rpNRsba90fTYLy2uI9OhttyiCXad7EBRk9SFBOD/AHq5GJ8W5jOQQwP4f5NaMmoyM0qlyYzICFB4wowOPpU81hylOVrsjvfD1np80P8AZ927xTRb9lwAGAyQeRx2NY2oW81jMUnRlB+6x6EdiD3FdrFcwaxd6faCL9yiBHSRQc4GSQeo/Orms+EI7vTTa2NyysrhohOdwVecrkc47jrQ4c2qN6WMdOykebLJ3zU0N2UYHPFT6v4R1jTZnU2zui5/eRHeh/Hgj8RWM9veREh42GDj5lI/UjFRynasVBq9zommjlzyASc1GQUbNYBupYwoYEEVoabdT3c8drBE08shwsajJNJxZrGvBrc2N4ZMSLuU+vUUXPhW7mtvPhhO0jOxiA2PpXd6B4ZjtEW4vlR7rGVTqsZ/qfenavdx6Tay3V4wRF7E8uewHqaxrSnTcUlucNXGq9qSuePyQzWucEgD1oi1MrlXjVsdwcVr/a4dRUmVAsjE4x6+lZd3pTlsxiuhS6M3dK/vROfRh60/NV3WZP8AWRn6gdaQS+tacp56nbctDmlxUKSqe9TjBGRSNE0xrruXFOtZhGSr/hS9qhlXHIpFPTVGgGVjnOaeQHXFZkcjL1NWI7jBHNKxammMmRonDKoJByARnNdz49/0a20XTgAvkWoJUdATgf0Nc/o1quo6nZwf35kBHtnmtTx5dfavE1yB0hCxD8Bz+pNNv3GKFNPEJ9kxnhGwjur1ppUDiBd4Q927f1pNVvde89pJhc26A/KqAhQPqOtdF8OrQeXLMyj5n28jqAP/AK9dVOts9/FaLGrO4YuEPKcZBPsea1jH3EedXrt4qb5VJLTX8Tz7Sb+bVInSVx9vtR5tvOMZyOx/r6g1zt9ePqF9PdTYV5nLEDoM16Tr9tb6ZHcTxxqsiwsd+0Z+mfrivMrYTLcR+QjPKDlQq7ske1RVVkkdOXVFJ1JRjZdvz+R1EK332OEWGpWkaSNsjjaAxszD04OcZ61zd9LcS3cr3chkm3EOxOckcf0q/wD29qMeBdASyoxaN50y8bHjIrIJJPPJ7ms5yT2O/D05RbckhwbPWrOj6TNruofZbdvLgQbp5j0Rf8fQVnyliVjiBaRzhQOpzXrPhTRE0rT47YgGQYe4Yfxyen0XpVU4X1ZzY/Fci5I7sk0rQ7TTYQmn26QDHMrLukf3JPSotZ0SO/hKzbPMP+rnCgMrds46iuhIqORAylT0IxW+mx5MXKL5k9Txm5haCR1cFJI2IPqCDW7p2uXGoQTWOp3qAuqmJpAFG4NyC2PT1qHxpAYdYZgMC4jVz/vZ2n+Vc7If3hrnb5We9GEa9NN9TudStUW+SOz2lGCIpU53HA59+TVeS3eK4ljkZdySbGYdM8/4VpWOnXMUdhdmNWhjgjmbD8qFQdR+FPj0y9uXNz5Ri8w+eTngZ5G3setU4nmXs7F/wnbn7VLcOQ3lqEUj35/l/Ouq87y13Z+Y9PYetZ2kWzWllEkmfNI3Pkd//wBWBVmTLSbV5x8orRKyMZO7LMcpY465qpf+GtL1IHz4fLlP8cJ2kH+R/KrcWEXCde7f4VPGcCna4KTjqmecav8AC6drhPsM0MsLHBZyUZB6nHX8K7Pwt4V0/wANWxS1BkuHH724k5ZvYeg9q1zL70CWkkkOdWU0kzJ8U+JrLw5ab5iJbpx+6tw2C3ufQe9eOarq+reIr1ri93HHCIp+RB6KP613Wt/D+a81U6jFfm6LvudLk4f8GHBx6YFZU2k3FlqEFtNazQwSSqrzunGCcHBHFJ+ZUU7pU9+5ylu9xat/qyT7jipzeTv97cPwrqvHnh22sbizis2cl42ySTyc1dPglo7eNj5hJ4yPmqOVM2+t1qUYu6d/0PNhJnrUUqQyfeQZ9RxTQaQ896k6mkyGSzQ8xtj2NRFZoehOPzFW8HFIcVV2Zumt0VBNJgk4qSKbfkEfWlkVSPT6UscEUow24H1Bp3RNqnQhkJVunFMecIedxPbArTu9NNlpqTB0kaToFPI/CsuNJm+/nb7itEkcU600dL8PbhpfE0LFSI4UaRifpgfqaivLsXmp3Vwf+WkrP+Zqbwqv2Sy1W+6bIdin3OT/AIVj25PIHU1E0tEdeDqS96cj1/wKqR6REScHYXOfc5/lWxbm6/tAtcwwtEy5ikhOdrAHOcjjIPv0rmdIulstO+ZWKqAuApYkAY6VY0C+iE00kF4ZoiFRY8Y2gdM56ntn0Fa7aHmxfMpTfX9RnxFn8vTmGfmk2p+uf6VxHh2YxX77UuGZ4XRWgQsyZGNwHtW34/1Bbq4ghVsYJY/yH9axdJvoLa1urW4eWLz9pE8H3lx2PqPaspv3z0cHG2Gem7/4Bo6xqSjTmtybsu0SwiO5iK4wcs+T3PpXLmtHU5WKRRrqMl3FywV1K7T+NZU7YTA5ZuABWUndndRSpUnI6TwFppu9Qk1OVMx25Cwg/wAUh6fkOfxFenwukIWEBiAcFscbqyPDWnLpemW8D4XyEG8/9NG5Y/0/Cta3VnUPIF2glgV6N7kV0pWVj5+pVdSo5HJ/EDWrmwe3hs7iSJ+XOw4zgd/z6V0emSXA0+2+1t5k3lKZG9WxzXn3i6RtW8SQWcXOWVCc5wWP9BXpSRbVCr90DArhxFSafus61FWVzlfF+iXWpvBNZIrNFuDKWwSCcjH61w6abctqsVjNDJFLLKqBXGDycV7Ey+1RRxwyyxPJGjvE25CwyVPqKxWId/eOuhiHTjy20OA8c3Hm+JHtYXZIrOBYBsbHbJ/nj8K54C5EAgS6lEQwfL3nbkdDj1rpPFOlRWPiUvPeH7PeMJpHbG6PcxB47gH+dYnlDyJbiOaIxK2FVpAHYZ67c5rs5m9UbUlT5EmWNL1nWtPO6HUpnRSAI5GLL+RzW9beMtXs4lN2trcSNyeNpVfTj+I/pXKpKioAQWbsO1XrDS7zUX3JC7KP7q9KpOQp0aW7O10zx7BNhb3TZ4fVomEij+RrftPE+iXTBI9Qijc/wTZjP/j1edPYNbExMArelZt2djlZUVht6MM1XM0ZfVYS+FntQZZF3RsGU9GU5BpRXhcNzPavvsbma1b/AKZOQPyrq/CHi/Ujq0VlrM4mt5vkSUqMo3bJHY9OfWmppmFTCzgr7npW4igScYPIPUVXvpntrSaaOFpmjUt5anBbHYe9cva/EDRpgDKtzCf9pAcfkapswjCUtkdLqOl2eptE90jb4jlHRsEc5x7itBbhIUVDIVCjGK5+18U6Jc4EepQqT2kyn86madJXZopUkUnqjBh+lCsY14uyutjwYNTuDVVXI6EEe1So49axaPWjNMmpjAmlBz0p4HHNBZCVyKWMBadJwKjB9KANSwlg+0RG4XMYOT3rY1S106eAzCaJeM7gRn8u9cvG2COatZEgwcZqoysc9fDKrJSvY0mAtfB8hU/8fNxgHGMgH/7GsrSYvNu4Vx1cZ+g5rqPGVktnpGi2EfLCHzJPqQP6k1meGrFnveBnYpP4k4qt5WIa9nhpSXn/AJHUztLb2HmRAMUXeynuO/41FZTtHY+c6eW5yCnTkcdO3SreoIQvkA7HO0nJxhARk5qpqbZdV7Yya0WrPNk+Smcdrty0uovk52KF/r/Wn2uoXNtCsbQxtCeQJoQQc+5FUrgNcXbsvJkk4/E8VqRWt5DIBb6gkgEmzYXK7iOoGRis3qz1ItQpxi+wzXL0z3MSeR5KwwrGE27QD1PH40eF7Zb/AMSWqOMxQkyuD6Lz+pwKzL+5e4uZJJMbnYscdq3PAQIku7g9XKwqfxyf5CpjG8rjxVRww6ij1WONzCgV8ORvbB5JPt9KsSJ5Vk+QAdhzgY5NZFvdxSzJ82WznBHbj/Cp/EOpR2+jzuWwdhxz/nvitZPQ8qlDU4bwnbHUPFkt0B+6iZ5jnnJyQv8AP9K9J2YHFcb8M4G+x3tyQNssgUHuSMk/hzXa15FeSc3c72iMr1qnIjRTbl6GtAimlAclugFYp6hY4T4lW3221sbtRvMDmNwRyA3T9R+tc9pujPKD5UrRn0wGBH0NehahaC7spYfPykgIUE5wc8fhuxXO28G+BT909CAehr0FNuOh34anFt8xsaV4Y0aEQvbXFjeXRXczXjNEgPoFHB/E12ti1zHpUv8ApFpuT5UhtFXDflXmD2nP8j/Q1Y0u5utLukngcqVOcdjXRGtbdCq5e5axl95c1vRbkO8hV+pyWGMGuL1hisih2ydn9a9Sm8RSajaGN0TzG+98tcD4s0cSTrIIyMqcFT+NVKUWjOlSrxdmcwJRUsMgzndVZ9MuEP7qY/RxQkN7zGtq0xUZbyucCs0k9jepUlTV5qx7J4L1r+2tM2ytm8t8LID1Ydm/x9xXIeKPCFxDqsr6fZzSQTfvF8pchCeo/Oue8Na1c6Hq0N2IZQFO2WNhjeh6j+v1Fe5ieO404XtkpuEeLzIlU4MnGQB6GtLXVmed7VU53hqmeJnw5q6KMafdHHrCapXVpd2sm2SOSF+4OVNdtcfE2Mh1j0iRSOCJJsEfpXN6v4iXW5UaaJYRGuFA5/WoaS2OqnUlOVpLQzn8MIbfKTsZgM9MA/SsV9NuE5icOPQ8Gus1bV7W03Q2r+ZOQQcHiP8A+vXN+cR0z9c1nBzV+Yyowco3kQxQTr/r0KCkWVWJXdVk3BYYfJX0qCdInGUXB9K03NLSh1uJIMcHpVd89jTWMhYKNxA7VJHG0j7PLZeM5JqlEmdW3QhDENwfrWpoqNd6la2/P72ZEx9SKypHCSFCDkHGQK634bWf2vxTZkrlYt0pP0HH64quW5g8QktGbfj2US+IZI1+5BEkYH4Z/rV3wBYrNJNKwz8wXP0Gf8K53X7k3Wr3c2fvzNj6ZwP0Fdz8PohHpoc9X3N+uP5CphrNs1xvuYWMO9v8w121s7m9EEjSpOTsT0HQ/dHVW6E+3aszxTafZYJZ/wC7ET+NdvFEZ9QleRRshVVibHcg7sH6YFcz8SWSHTRGOGkZV/XJ/lWt7Js89x9pKFPzR5XZwzzXSLFHI5HOIzg8e5rSltvshYxXEqywwmbZKoYAtx1HU1Ha6ddXSTvaxsyxJulYNgKvuT/Ko7o3wtEgnMwgYBkDqQGHbHqKwU9D2qmHbno0Yz8KSfSuz8JQGHSoGx8zb5T75OB/IVx9zGVjNej6XbvaWkcez5kijjAPHOOaqnscOYO0lEs2ZZGYFQpX0z/ntWR40v2FiYQeWwv9f6VuxEspLLtYHBFcN4oke4v4IFJ3OTx7k4H8qcmc1JHZeC5DaaJApJzKTKR9f/rYrqIbwN1NctAnkQxxJ0jQKPwFWEmdTwa8qajJtm6bOrSVGHBpLxwtlKQMkjaB6k8Vz0N8VPJpmrat5cMKbhkvuwRnOOP5msHFrY2pLmmkWxNO0ZdNr4/dkZwwAxn+VctJI1tdXMZJ/wBaxGffn+tb1te7ZPlYgkFMkc4P/wCuue17C6iZFzslQEZ68Ej+grehO8rM9WmkpB9tJbk4FSC9YHa2MelZRbPBPXoakUsy4/iHSuyxvdGxFfmMhlPHoatajqdncW0J6SLkMvp0xXOCTAyahecNwBTXYzlZali6u7UsNkZZvSn6duMxeI+Vcj7pUYBB7EVBFbL99gPY+lKA0Uobp70PTYpJTj7xu6Ks2pambTVFimjMbFcxgEEc9Rz61oeEvEC6Lql/od9LstUlZrZ8Z2c8r9DwfzrM0++dZUlik8q4T7sg/LmrWhaZHeavcteOGmlXcu7qxzk4/StKc7tI8nHYVQjKaVlb8bmL4oit5ddu57ZB9nmfcvGMnufzya52eS3tJ/LZSCVzlRmvS59LNssk1zGhhjBZyw4AFeaXcf2q5kmkiClmJwBwB6VUtHqceFhKprF6IydoViGXBHUHg1KF9K66W2trtdtxEr+h6EfjWdcaBty1pNx/ck/xqnE1hWtuYRQ/SjaR/wDWq3Pa3FucTRFfft+dRY9RU2OhO5XJIfP9K2dJ1BLeOZZIRIXXCk9qzQgZqniiwRRYcuWS5WXLfw0JovtEzGNn5XjIrrvAOntpJ1K+m27YbY7WB49f6Vk2GqmO2EM0XmbRhGBwa2be6kXwTqly4CGeXykA7Dgf1NaJ6Hm+ym6nvLdnGuS5LHqea9W0OKPT/D4kdmAjhXcVxkcds/WvLbRBLdQoejSKp/E16JPq+myRzaReS+XhhvG7bnocZPFTS2bOvMpXnCNtFdv8jR8PcmaSPUftKNyE4yuWY5PA65/nXJ/EW5eW8hizlUDMf0H9DXVaRDYafbzNYSMwkwQGwcY9CPrXA+L7lX1eZc5KKqAfhk/zqp6Q1OfCyjUxacdUtf0JdCEj6RdQRW0F9lxK1v5hVwV6H/aHPTNUtb1M3scUDLNujdnkac/NvOMgD+FRjgVp6I0rWog0w6fLKyASI8bBzznkng8/SsXW7i6utQlkv9hmHyEx4wMccYrGWkdD1aHvVm2v69DMEAnubaH/AJ6TKv5nFexSWarC7qqkmY4BHXFeV6Om7XtKB5Bu4/8A0IV7NEHa1QREhyzdOnXvV0djzM1f75W7GJcaftt2kCFPlJ2ntXmccJvvFcYU7lik/ROv6ivZNWZYNKklkyMLlt3tyf5V534CsftWp3l6SMCPlcd3Of6Gory5YtmdFe7c08HpQR/kVtz6cDkgVnTWcidBkV5nMmalWsLWZnOoBFAIjQEcZI65Nb7KQcEYrk9cwurylg33V5Hpiqgrs3w/xl+3ucAHzAPl5JOSDnH4c4qprVzGPIkRyzliHOeORnGPwFVjOhWMA4RBgAcf5+tNvybmJoiyg8FRnGDV04WmmehKTS0BZww4ORU6Tb1wD8w6H1rDh+0BmGzlThgWHBqb7SUPzZU+9dziTHELqa0h8wZHBPUev0pEjHHfFUo7sMOo5qzHMDgg/WpaaNlOMjSinQrtC49jSE490PUVUVgW44zzUolwOaEi+e25Mq85iP4HrV2G53ARz546HuprEe8aFwQuRUz3izpuQ4ZRyO9JwYvbQejNjULi+uLfyZryaWD0LHB+tYVxayK3ynIqeDUWQ8nI7g96vrc2s4yx8s+h6VLuXCEErJaGPDexyrgSmN+26kOo3ls+2e1MidpI+QaL3Q7y0AZ7YlD0eNg6n8RmqsNxJbnClgB1U12aPY+Z5WnqXDqttJ/rFkTPUMpxWddtbNLm2f5SMkY4Bq2+oNINvTP+z0qnNZbgJI7hGL9VPBH1qZXN6KipX2IOB/jTlcj1x6io2SWHiRDt/vDkCmLIAcE8UrHS5IvxTHrnI9q6vVpPK8DafEDgzzFz/wCPH/CuHLYORx9K6rxHPjw/ocZzjyy36D/GhqyZKalUivMzdAt4LrVoYb2YRQtnLl9uDg45+uK19Zs47i6MVzcpBeoo/fH/AFc69myOlcsTkcEGnLK68K7Dpxnjrms1Kys0dNWg6klOMrNHTaPaDS7gXFzfI+B8kFu5YyH6DrWJL5uoamTgb7iboexJq9oviKXSlkCWdtI0mcylcPk+/wDSsuCZopFkRsOhDK3oRTck0kiKNGcJynLVtWudpe218lmLKa1ie3TPNjIYS31BADdPeuOV85A6ehrcn8XXU1lJA0KCR1K+YCeM8E4/OudB9Khtvc1wsJRT5i5p37vWtNdTwLqMkf8AAhXs0UbSQKqsRh2zg49a8QZ9jwTA8xyBvyOa9ysnDxsQcgtkH2PP9a2pbHl5ir1tTnvH90bTw60Ofmk+T16n/DNVvh3ZfZtDacx7TdSFxk5yg4H9a1/E+hLrcUaM7jYcjY2MH15607TrC+03ToLVFgnWFNo+Yox+vBGawxUJyXuomm4qNi+yA+lQSW6t2qEavapN9nuSbeZsbUlx8wPQgjIq6pDqChDDsRyK8uUWnqtTSxlXFgrHpXC+M7QW+pQkDBMIORjPU16gV5w3H1ryXxhqq6jrk5tnV4Y8JGc8HAwT+ea1opuRvQ0lcx9+Wb+Hb1J6kUPLlxgjpjnrUCyHcMbgPrUbMRkjGD69TXbGBvKoXoNryAuqE8KcelW3sI+i5Aqlp0TmUSOCFGMA9619x6Vo1Y1pK61MyXSwTwB+HFQG0uYW+VmI/PNbG+hm3DjrRdjdNGQlxcphWiDMOhBxmpDcTDBaFse3NWZ5CvHQ+tPtmDDLpnP3gapPyInTk/tEBJwC8Mqg/wB5DUR+U7og2fTaa66PV54rVEhjhbau3eyk7h7jPWr/AIntY7XSbO9S1tnM+3cduCMrntV3i9jgl9YhZO2pwI3Scxgqe6n+ldToR0xLFHGqvYXWSJmkjV89MALzkdSG4x0PWtbwxpcRjF8mFkdArIQSMHBP+HvVyx0y1tby5meGFmdsKm3Kovt7k80+RNnLUx1SMdWebW9/cWx/cSug9AeD+FWW1XzcLcwI4H8QGDWco2rgjketKozwOPpWVz0+SMtTXjGl3C9Xik9xxRLpe8ZgcOMZ/wAmszAjzlc54606G4kjOYXZCOhUkGqTZDp9hs9vcQHILfj/AI1TeWQH99bqw+laq6lP/wAtlEgHfGDTHuLKfIcGM+oFWpGUqfcyiYW6BkPuMitfVdRS803Toofna2jKOB+HP6VSm09iDJbypKnfB5H4VU8hwNzL09DzTdmiIJwkpIkSUA/d/CgyBjkjFNwzW7yY+6cY601SwQGRCPwqHTfQ6o4yP2tCdX/EVo6Os0lz/o05ikxhW2Fs57HA4qglpI9v9oRW8rON54FaWilIY3LXM8LtKihoXAUDnlv8KlR11NalaLg3FmhqLywabPDc29uZZJlX7RAFwduSQcd8+1YOO4rR1q4d47f95E0Ll5FKR7CzZwWYepxWbuBFTPc0w+kL9wb5kZR1PavXPBepLf6JaylhvCCGT2deP1GDXkg55rS0DWLnRLppIF82CTiaAnAb3HoR61VOVnqc+Pw7qRU47o9rBqhrGow6dZSzztiNB82OpPZR7muai8c2Lw7gt5ux/q2jUHPpuz+tcprut3OrzgzARwpny4VPC+59T71pKaWxxYfCVKr95WRQ1O+n1G/lvZGIkc5wD90dgPoK0PCPn3uvWdsXYxM2ZFB6qBkg1juu08dK6/4bwKt7fai4+W2g6+55P6LXOo80j267jCg9NloY/irxBdx6jqGk2NxJHYJKYwitzgfeGeuM54zXLqhYjCMxxgZNQOk15qElwHYGR2d8HuTn+taUENykbouxt3d15GPQ9q0cIrY86m18LQltZyO437UB49TV2KzhjOcbm9W5p8OEtwklvJ5xcMJg2QFxyNvepLpo4Jisbs6HlWdChP4Uk+x2QVNPb7yWKIYzTmjqKKYEHmrIYMuaWpu3HoVGyDzxQDUsoG3NQUCtca6bic80wqYyCOVqYHHNOYBk96EQ9CW1m2EqRkGtu7vZdSs7WzYIEiIAI6ntk1z8WNp3HDDpU0bsuDnB9qd7GU4KVm90ekxW62tsiJHwo6jrWaHJOc9eay9K127MLRNcRgoMKZcZ56d+1XLO4W4t0lU8MP1rog0z5vFUJ0klJnmn26KS3ZpIZGmdstOx4H4UiyDquKqQXyZwx2knkEYqaRIzG0sJC45K54P0rFxPZpzS0Jmctyx59zSbh61VSTPepA1RY6lZj5ZW4Ac49M1Hv3dQD9aHAIqJVy2BTuJxRYVNqFlG0njhsVZt0lZccPnsetIsJ2ooJ9cVs6XCEkViM/WhyY6dFPUwxEpOGjZTnmtOOTzIvLZkkXGMFRkVZ1FN05AHWtDwtoYvtctI5Vyit5jj2Xn/AAFOM29CauHgo8z6DvGMcOneGtM0iNBuP7yQEfif1P6VxUHnW7f6LKyDcCVPIOPWux+ItzDeeJ5/s0gkjjVUDKMDIHOPxzXKlCp3AflSlO8iqOHtSV1vqNeO5uQrGMLsGGZRwcn0FQ4eP7ynHqvNdNpi7LVcjlvmqlrMcMjIqqA3UkcGnZNXBNxdkZcU2egDfSpFYHkHkdqSDTJJnbYchRn0NNngkt/9ZuGP73FLlZaqpblpHyMipQQwrMS42ng5+tWY7hT14NSaplkjHXkV19hnSvh1qF0vEl25RT7Ehf5bq5BJA3fmuy8aD7F4W0bTRxuG9x64X/FqumtbnNjJ+6o92cloyKkUjbEJkOPmUHgVrwQoCA6rjvgYNQaLplzeuIbNN7om4qTjj/JrTubK9sABe2k0II4LqcfnUzua0YUZNRb1/EY8Fq4wAV+lMfTreZMb8+xph55U01ZCprJOx38itoQNoe1swtjPoaZ9gu4geN2Par3nMp4NWYrljjnNWpMxnRiznpfNXcGjYfrVUS56GurlmTBMkan6ipLfwxLqKebJaJbIwyrTZXd9B1pSqKKuzKUVTV3KxyAmcNzjb34q2ilwcDir914eezvPs9yWjHDHYdwZPVc0z+y5mvorLTbn7SZCQo2FO2e9VFqSumZufLvqt7lTBUYpNxHc0aglxp14bW9hkjlGOCM9fpQoYjJUkH0rTlZl7em9mMXZvBkztzycZwK6WynWzgU+VMLdwCu4Atn1wOx6/nXPgAggfiDVmwvYY18m9814VH7tFYgKc88Aj1pxdmYYmnGrCz2OMNqD9/8AKnx24XIRiAeo7Gl35PNSwuM81N2NxT3Gm3IGQPypBhThsitSLYy80PFEw5xS5u5ahb4WU40V+ATV6z0mSSVcA8+1Nt7KMSBkbB9q37Oae3AYqHTsRwRVJJic5LcLbQ5WIYgge4q5/Zxj4B5p412UDGFAHYtiqc+ozytlFH/fQocBxxcI9SVtOc3CO3KHrXQeGiNO0fV9bl4IQxRfX0/MrXPw3E11+7d1jc9Du6mtrxcp0Xwrpui5/fSfvZvr1P6n9KOXkVw+sKvJUl1/I4S8BbEpOW7mo7dPtE8cY4LHB+lS7hnDdDS2jraXYkZNwwQMHpXOtz1XsdA0S7QCoAAwPauWvHd7qR1OVzgD2rdm1KFraQKxEhGFBFYaQO8iIpJ3EAVrKRzRp7tmnpSlbfewwznP4VHrDqyLCcHdyRWwsKhAgHAGBXM6kTJdyEfMoOB+FU5JIyVJyZFbaak820HaAMnuKLzTWt0ZwDtHdeRWnpEZWEyHOXPGfSl1WcJGsfdjk49KeltTNxkpWRk6W6Pe28cmVVpVBPbGa67xxLNe6nE8bK0EUIVQD0JJJ/pXNWdtFdTqD0HJxwav3NvLCN6yb1UdH6gfWnGy2Ma0ZSkr9DrvhxES9xK6kFisYz+Z/pXqDBHQoyhlPBVhkGvEvC3iyDTpljvEMY3liwGea9Q0zX7S+jD286SL6qc1omrWPPnSqKpKcluLqHhHSL0lhAbeQ/xQHb+nSuY1HwJfQ5axmjuV/un5G/Xj9a72O5VwMGpgwNTKEZHRSxlans/vPGL2xurF9l5bywt/tqQD9D0NaOg6Dfasd0MeyAHmaThfw9fwr1aRI5kKSoroeqsMg/hQqKihEUKqjAUDAAqFRVzqlmcnCyjqYmleGrDTtsmzz5xz5sozg+w6CrGsJDHAbq4uI4EjHzPKcLj/ABp+u31zp2nSXNnYyXsqjiKM9Pc98fSvFdb1jVNdut99Kx2nAiA2pH9B6/rRUjFx5WclOnPESvJml4l16LU9UgWw3eRApQORguSeTj0rW8KvDHrlnPdMkarklnOADtOK5iwgjjIYLk+prZYZjBxisIJQSS6Hsqhak6d91Y257CLxB4ymljIeGMjkcg4GB+tbWteELVoPMt4gdowQBz9Qaz/BF1aWbzrdsIjKRskbp9M9q3fEmtR2Vk8dpMjXMylV2NnaPX/CulNctzwsRTqPEqklpol/meP60fI1Ix2jbo4Wwd3Rj3qPVbQrHDdIcRSjt61NewFZDtIBJ6f/AF61NJgcQS2WpRFfLffHu6EHg4P+etCdzSvSVGx58etPiO1xnp70SDEnFSbQRg1mdTZeiwFypyPSnCJ5DwDUGnbluUHVM9DXq2kaDpmtWiNDGIblRggdGPrVRhcTqcqOEsLMqAzj6A1sW8ZMZBFbV7oMlm5WROlVfs2zpmpd0dVPlauZTQ+WzMY0cEYKuMimWGgS30EjwXAV0OPLPNbD228EGqLw3FpL5tu7Iw6FaqM2jHEYWNVXjoxfDnh6/m8R2kF5CwgV/MdxypC84/Hj86s+NtQg1TxBcJKSqwfuo5V56dcj0zmt7w5e3NtoOpa5fvl1UxwAjHT/ABYj8q88kJkYsxyxOSfU1NWWiROX4dqUpS6aEd1ZyxruUB0/vryKrqC6lG6joasq7p91iPoati/LWskL28DMw4lKDev41joeo3JGTlZFKscMKLeZ1YNGxEi8jHeo5Rg7h3rdstEhk0aG6JfzJnJafd8luqkdR1ZjzgU0myak4wWvUrpq8pjIdFY44dePzFZQRtwGep69q09W0wW9zst38zKK5BXacMMg47fSs8iWLh1Zfeh36hBxavHqdLHAggRAAQqgAjvXN6vlr5tpyqDbT4bmWHmNyv8Aun+lMeMPl93XkntTctAVNXuy3o0WInlI5Y4H0FSaxMUtgg5Ln9BVuzuLUW8cZO3aMZI4z9azNVIkuyqEMiDANXze6Y+zbncoKA/DDOfWuj8C6ObvW/MErxw28TSykMQMDoDj/PFc9GhB5BzXcWT/ANh/DjUtQPy3Got9nh9cdP8A4qlDWQ8X7lF93oY9p8SNQs72VZbdZ7TzD5eDtcLnjnoeK7XRPiJo9/tR7g20p/gnGP16V5VaWm2IeeN2expJtPiDEBcA9O9aqojzZYGpy3R9EWl/FOoaORWB7g5q2GzyK+cLO81PSnzY3csYH8IbI/I11Wk/E3U7MqmoW63Cd2Q4P5GtFJM450aseh7PWJrvhnTdZVmni8q4PSeLhvx9fxrM0n4h6HqSKomMM/eOUYrYOuWfGZVAboex/Gh2ZMZTg+ZaHCah4R1DTCXjT7XCOjxDkD3Xr/OqKMHQKSBg/NntXpyX0UozHIrfQ1n6rZ2F2M3Fsju3/LQfK35is5Ur7Ho0sx5V+8RwEtxuG2IHaKjBY9fyFaXiDTxpkS3EMhaAsFIfqpPT61jLdp3IJrFxadmenSrU6seaBFe2ocE44NXfDk73Mc9pdtu8kgox645qMnzlwD9Kz4ZZbG9dk4LJg5+tVTetjkzGlz0rpao452yQakQ7qlmtGH3T+fNRRxup+6T9K0VmccuaO6NOwi5Bxmu/8NXSwRblLq6ckr6V5/aTBCM/keK6HTb9YvmDFex4o1RrBwktWeoWur217GIrgfQtjJqC6sbMAsHH0zXDrqW3lWwM561ZGrvKQNxyBV3b3DljB+6zfaG3DHDAmoZrSMkAgHd0xWbFc4ILEgfXrV/w7K2pa9DEozHEDK59h0H54pcgniFHqP8AHbQ2GjWGjpgZ/eSAd8f/AFyfyrz6UxKflJ961vGeqNqHiC7kRsxq3lIf9leP55rNXQ9TmsVv4bOWS2bOHQbunXgc1zy96Wh6GHSpUlzPV/myq0iHuKPOUAqoySOtVyrehpuCDmoOnclaMPIqltquevpXQX8FlpEyQmzvEiTDR3sUpO8464+768VR0KwXUZZQ6u6wxGbykOGkI/hHpmr95PjSLg2bS2ZikFvPbtIXRgQehPfg1cVZXOKvLmmoL5mAlxI920zyO7MSSzHk/WiS9kL9ivTaRkGpIbQeWSJELHsDVWWF4zh1IqDqSiP8uGbmNhE391un4GmMjwtiQFT6j/PNMxU0DylliT59xwEPIJNIuzQikg5BA/2l/qKlWESEbQFc9uzfSurfwdbRTw2814YLmWIMMr8isTgqevvWhL4NsWtrqOwnf7XC6jNxIqxtknI6cHg1fs5HNHG0E9ziIYGklSFUzI7BQPcnFdf8QI47eTSNDiP7qxt/McD++eB/In8a1dO8PWGm+IbRJJbi4milXGVXG7AIz7DP6VLqfh6y1LUJLu6uLyC6vCWAKAqoBKqCDyOAKqMWk+5hXxVKpVh/KtTz11jwAOuelRyxAMAOasQRCVfNXgcgZoeMjkjj1qD0LXVyk0YYcjmoXt1ftWgyjGR1qDBDcimmyXCMt0Z1zp+xsYBPXK1NaX2pWQ2wzu8Y6o/NXJDuIz2oRth3YU9sEZqlM554aL2LVn4kwcXEbRN/eRsfy/wrbj8RXCRgx3DSJ2DgMPzFc3JHBc8JGI8Dkk559qoNFJHIQjMpHGVOKtVH3OGpgU+h0Ot6tfatEkMiokKNuwuRk+9YpilRuHIqOOa7i6ASL/3yauJdthQ8Yy3QPj+dNu5Eafs9FdAs93bMFJQ56ZYVNdXDTIhmh57MjAmo3ljLgTwOp9+n6U2aN+DGI9nbY3+NHKDxFRO17ooZ3CnxKAegqOFSRV23jAO5ug7etTsdCVx6QoVzIi89BiiOMQkqoIHbDEYqTcWbJpWwcGmpNFzowmrSRuW1heNoJ1HzI2hRiDG6Anrjg/jVa1e58szPYbo1ONwi4H1xTIdRuZrCPSU2iNpAQe/Xp9M16dpFvDp2npEE3ED5ia0jJs8fEwVF2fVv7jgItSikXBgjXPGQBXR6QV0rwzqOrBQsso8uI4xnsP1P6VyHiYW76uw0VSUdgpHYsT/D7V0vjSZdP07S9DRsmOMPJ7kDH89xpyn7tyqFCcq0YyRwrIS2ACSf1NdpczfZ9Jt7LVb5rOFYwq2lr94j1Y9T/Ks7wxp32nV4nK5SIbz9e361seIPCD3dxJcpNIsr9cjev+IrKnB8t0deNxMHWjTk7JatpX/4Yxjp1rNGLzT7j7ZDCymW3lXD7FHQHg9M1T8Z6dpdlcWv9kl9s0Qlbc+QFPT+tX/D2g6tp2tozqJIHVld0PGMcZz71zWowK155MMr3ErNtjUdAM8AUpr3dtS8HNe1ajPmile/r0foa/hixlkjmnjS5t2Vd0V7GCfbaF/iFZmqwahayHTbggiAmXCHht38R9T9a3v7KTybSB57yxupiyIiyiVPlHJODx+dczBb3d7cubcvK69Xz1Hrk0pKysdFCXPUcyt5TKob5kB6Ejg/jSLNKh25z7GphcSW8pVlVQDiRCOD68Ve0HQ5/Ed5Itu5g02JsSXBHJ9FHqazjFt2R01cRCjHmmZckgf5WVVYfgasaP5a6tZNOypEJ0LOegAIzXptl4L0W2g2JpSTnH+suXJc/T0rjfGPh1NHmjubMOLSYldjHJjcfw59PSrlTcVc58Nj6eIl7O1m9jf1LT7mPVLu4bhUcTI/OCpYYxx702eafzWeYnEuJGUrjdnkHH+etY/hvxMLKOe31ZZ7u1kVQE8z7hU54zXaT6cuoagkqxyR2n2NZFPts4GfWhe9sclajKg7S27lBbs/bpLnzAziLKMezYA7fjViz1FlvoLm5DymNQCM5JxnFZ1vbXEpkUKp8qIuSf7oGetT2MRLA7tpMe77uaLsxsjYsfD1hrVrNNcIY3Mh2SRAKfxHQ1T1XwheyWqReckkNpE/ksqfO3OdpH9a6/Sbf7Np0ERGG25b6nmrlbezTWpMcZVg9HoeXX1hpN1K5mkWzjtoBEiRRHzJpAPvN6DP41yUkDKeRXu9xZW1ySZoI3YjG4qM4rk9b8GB902mEA9TCxx+RrKVOS2O/DY6m9JaHlzRtyQDU1jpl5qk4gsrd5X746L7k9BXoWjeCpJSs2p5hUHiJT8x+p7V2FrYWtnAILWBIox2QY//AF0Rpt7l4jMIQ0hq/wADgNO8EwadEs+pMLmc/wDLNc+Wv9TWL40s7DT/ALLcQRrG8zlGReAeOuK7fxb4n0/RIzCQLq8P3YFP3fdj2/nXlGovf6ze/btSfgfcjXoo9AKxlRcavNfQ5qEq9WancUSZKlAOR6VYNoNrbwoIweB+lVoo2LDaDgdq1SksuPlAHoBVXPWlFPcqJDIh3RkPEeqN0P8AgaRkWU/uSFYdUcgH/wCvWnBanO2VdqHrzg0jWsSNiRom44yatTaOWphqcnoc5BFgdqtOmyNDS7MKOOKkmx5KetWzOBADTs5GPWmkYAIpQFVh5ucelSa8yHx5U8HkdMVo/wBqX0kRhuLq4MZGNu81DCbYLuC5HsakFxbE4yfoaNQahLc1PBVkL3X4Wdcpbgytn26frisrxLqTalrt1cg5Tfsj/wB1eB/j+NdTpEsOk+E9R1aP5XmHlxn36DH4n9K8+WWSRkt4zkuwAHuTx/OiT0SFRSlUlU6LT/M9J+H9uxtTcP8A8tGyPoOB+ua6GczzalCFAWGEkswbJJK9COw5qLS4YtN0YbgdkaBTt9BwT/M1JpVtBHPcS200jxs2x0kYsVdeOp7Y7fSuhKySPn+f2kpVX1/r8jH8aag+n2E8iOwfYEQA924rzXTLO91Fn+xxgmBOWZwuAenJPWup+Jt+st1DZwnlcyNj8h/Ws7w5DeJpUrvpst1bySq6MsiqWZD055I+lZTfNO3Y9HBQ9lhnU6yf4bGfNe6vpdq1jOstvG+R86kZz1wf8KhstWa1hmjESkSoEypwRVzxRqouXW1WGZQkjSyLcDDb27Y9AOlc7NOqIWMa56DHFYy3tc9Kml7PnkrdSzp1jPreqRafbnG45lkI4RR1J/z1r2rRNMt9PsoYLaPZDEMRqevux9zXO+AfD66XpoluRtubgCSff1Reqp/U12LyokLSggqBmumEOVHz2IruvV8kSCuc8dW6y6BdllDbAsoHuCAf0NQ+GfFra1qV1am2VY4QWEqEkYzgZ9zV/wAWlW0G+IOR9nf+VJzjJNJl0uaFWL80eOSLsAdDlD+ldN4Gvr6fVVtEnmaLyZCIt5xkIccfU1zIZPs7qzDOcj3rp/ArDTbHV9flHFrCUiz3Y8//ABI/GuaCvJH0mKnahK519rHcwNPHNayLLdIbdPMIGTtZvx+6KtadpEiXUKyyiPkDyt+GK+pB7cV5bYPqGpLEb25nkijbzMNIcAn0962IpCLhpXc78bQSeQPStHJI8yOEm+p7VikxXlVr4j1C0YLBeSYH8LHcP1rdtPGt0mPtMEUw9V+U/wCFWq0ephPLqq+HU7eiuetfGWly4E4lgP8AtLuH5ita21Gyu8fZruGTPYOM/lWimnszlnRqQ+KJZrN1+31O6054tIuo7a4b+N1J49Aex98VqDp0pDVGadnc8W1DQbvTWYahbSrIx/15bcHPruoW0jeJT5hUAc5717PIiSoySKrowwVYZB/CuT1rwDpt6WlsJJLGY84Qkxn/AIDnj8MVhKk+jPUpZjFK0o/ccCZI7YfIqsfU1XfUi5I3Y+laOpeEb/TGJvreaWAf8t7aXcv4gjIqLSNH0/UjIkEt4GjXcwMYOB68VHI0dH1yFuaxQW4JYEv+P9aWO7WYF1PU8Z7DoKtS6dpKwugvZnJ4LjHT06VjT2truxF5zW/8LM+C59QMDinyGEswj0M6LUjHw4IFWjqULBec4HSsY+/Io2A8g1d09zJOpHZms9+rLxUYvc5WTJB79xWaFI5BIqRZJVGFaq90zlUrdi2biSNsruI7ECoTfTSyhFjy7HC84yagaeZeu7Fa/gPT11PxXZ5B2Qt5zg8jC9P1xVKKMJYiotzs/G7f2domk6HGQNieZLjuQMfzLGsTwhaG61uJtgKwgufr0H6mk8Xakb/xDdODlI28pD7Lx/PNdJ8N7IiKS6ccyPx/ur/9c/pWcVzVDurydDBW6y/U7K/lms7VPJtluIwNsiFsHHr0xjrnNSWghtNMUwxeSCu4KTk5Pqe9UL6O9fV7f7NJmDhp1J+7zjj6jdxVTxfqn2TS7kxnGxNo/wB48D8s1t5nkS0jGEd2ec65drqWr3Mo5BfavH8I4H+fetFr+x1G1tYbmeezubWPyVkiG5SM55HWufsvP80PbK/mRfMHRSdvufat+18QTNBcy31rHJPHEUinEPzB2GOWHtmuWLu3c+hqU+SMYxW2n6HN3DS3Fy7NKZmzjzGPUDgda1vB2npqGuKGAkgtB5sx7E/wr+J/ka5+5cxI36fWvTvhzpf2DQ45pE/e3H+kScc46IPy5/GnSjeVzDM6/s6Spx6nXLiERrICxY7mYf3veszxdeJpvh+58wjLqehxyeMCtOzVmmeRhtPQ4PB/wrgPidfPLfW9gDujPzMg6segH55repKyPFw8OaVzQ+GFmE0i4ux/y3lwmRzhRj+ZNdk9usqFJArIwwQeQRVDQrEaZpFpZgf6qIBiO7dT+ua0Y/mNeHUknJyOzqYF74I0W43OluYGPeI4H5dKp6t4b8jwq2m2cuYlmM85YYZ1HOP0H5V2oXK4qC8thLbSoVDBkIxnHWtaFSbkkma+2m0lJ6HkRvYo41S3AWPqoFVWuCWznrVTS7VppjDPOqKgxuXkk+mK1l0eJhlbxvTmP/69d1merGtCxUSYg81ZS6OMZp0iLpAlDiK6W4iaMEphoyRwwqxFYw2kN5a3ghkvpDGluwlwqZG4sTxxgjrS5SvbJEP2gMMGpUdXXaSR6H0qrqtvDY3CxW95HdrsBaSMcBu4qsk5BqXE3jNSVzoLPWtW05wIb2Xb/dZtwP4GvTPD+pLq2mR3HHmD5ZQOzCvHorsEbZORXVeCdUFhqYhZ829zhCf7rfwn+n41pTm07M4sbhoTpuUVqjq7/wAV6bpmoyWOoGaB0wQ5TcrA9Dkc/pV+y1jTdQANje282eyyDP5da5v4jaRNdxW19Z2zzzRHy5EjXLFDyDj2P864oab+6BnsLmJx1JiZT/KtZTcXqjzqOGhWjdOzPYJSd2DkCuP1S/s/DfiiO4jVEF1bN5qLgYO4YOPfH6Vzdne39qpSy1O4GONjOWx+BzVGWymur1rq7aa4mbq8ppSqpoqll841HzS91l+w0aTVLW+nshbGRZSyqy7uvOPQda5ue1uRO66grxyKcbG4NdJZSXenvvtJjATwdnf65pmsSPqzI14sbMnRggBNQpqxVbAVHVcoWszzQH0pMc5BwaKKYB5jL97keopyz+hFFFMCVbjHUCuo8NXselabfakAFlK7E/z9SPyoopoietl5nOw3LyN13MT37mva/DsUen6MpwSIo+dvU4GTj8c0UVVJWuTmMnKVOL21/QvwsqLeXKyK7OQRj+EbRtH65/GvP/Ht3iO3sw3LEyv/ACH9aKKub9xnLhYqWOin0RmaJpOrNape6bcxxPIxCR+bteQL1I7YqbXNRvH0+Gwv4THdhzNKxQDzB0Xkde/NFFYzVoXR61KftMQ1JbHOQWjanrNpYj/lvKA3sD1P5Zr3C3iKWo8j92vUY7KOAPyooqqWx5mYtyr2ZejOyDe+M43Ma8zs1XWfiE7y4MduS4B7lP8A65oorPEtqAUErM9GUZAFTRoS2FGaKK8du6SNNi3EvFVJriIyldz70YZTpkf1ooopycXoXTim2eHSabDDq94sTBSsrjG48fMasHUHspAkuxwBwQvNFFevGTbOuVKKo863LQ1PTL+1NtOxhfO/zHHf0HoMVJHDYyq1xPcPLJvCoFfIcDvz26UUVbRnTnK9rlya1sblflRYpFAw4HB+oFZF2q2UgS5tyAfuukmQ30ooqWjppyfNYhWS3c/LIyf7wz/KrEMz25DqQy+qniiioaudSbPXvDGsLq2kxT7syL8knsw/x61mf8J5aieaB7C4WSJyjqzqMEHFFFbObUEzyY4eEq8ovYwfEGqf2peQzwW3kKikMSwJfnviq8V5n5ZAGH60UVg227s9SlSjTjyrYmIifoRn3qN7Uk/KM/SiigbbR//Z',
+};
+
+/* 맛집·쇼핑 위시리스트: c = meal/cafe/shop, star = 지수 필수, when = 일정 연결 */
+const WISH = [
+  {id:'sasis', k:'스시', nq:'스시사카바 사시스 난바', c:'meal', n:'스시 사카바 사시스', d:'참치. 난바워크 지하상가 B1', when:'D2 점심', q:PLACES.sasis[1]},
+  {id:'tomita', k:'규카츠', c:'meal', star:1, n:'규카츠 토미타', d:'규카츠', q:'규카츠 토미타 오사카'},
+  {id:'hanadako', k:'타코야키', nq:'하나다코 우메다', c:'meal', star:1, n:'하나다코 (우메다역)', d:'네기마요 타코야키', when:'D3 12:20', q:PLACES.hanadako[1]},
+  {id:'kyotokatsu', k:'규카츠', c:'meal', n:'교토카츠규 신사이바시점', d:'규카츠 (살치)', q:'京都勝牛 心斎橋'},
+  {id:'ichiran', k:'라멘', nq:'이치란 도톤보리', c:'meal', n:'이치란', d:'돈코츠 라멘', q:'一蘭 道頓堀'},
+  {id:'kiou', k:'라멘', c:'meal', n:'규슈라멘 키오', d:'치즈토마토라멘', q:'九州ラーメン亀王 難波'},
+  {id:'mensuke', k:'라멘', c:'meal', n:'무기토 멘스케', d:'라멘', q:'麦と麺助'},
+  {id:'udon', k:'우동', c:'meal', n:'우동야키스케', d:'우동', q:'우동야키스케 오사카'},
+  {id:'fugetsu', k:'오코노미야키', c:'meal', n:'츠루하시 후게츠 신사이바시점', d:'오코노미야키', q:'鶴橋風月 心斎橋'},
+  {id:'yakizen', k:'오코노미야키', c:'meal', n:'야키젠', d:'오코노미야키', q:'야키젠 오코노미야키 오사카'},
+  {id:'mohe', k:'몬자야키', c:'meal', n:'모헤지', d:'명란 몬자야키', q:'もへじ 大阪'},
+  {id:'daruma', k:'쿠시카츠', c:'meal', n:'쿠시카츠 다루마', d:'꼬치튀김. 신세카이 갈 때 딱', when:'D2 신세카이', q:'串かつだるま 新世界総本店'},
+  {id:'unagi', k:'장어덮밥', c:'meal', n:'우나기노나카쇼 난바', d:'장어덮밥', when:'D3 저녁 후보', q:PLACES.unagi[1]},
+  {id:'jinta', k:'장어', c:'meal', n:'우나기 진타 (텐마)', d:'장어', q:'Unagi Jinta 天満'},
+  {id:'harukoma', k:'초밥', c:'meal', n:'하루코마 본점 (텐마)', d:'초밥', q:'春駒 本店 天満'},
+  {id:'hama', k:'회전초밥', c:'meal', n:'하마스시', d:'스시로보다 맛있다는 회전초밥', q:'はま寿司 大阪 なんば'},
+  {id:'redrock', k:'스테이크동', c:'meal', n:'레드락', d:'스테이크동', q:'レッドロック 大阪'},
+  {id:'matsumoto', k:'야키니쿠', c:'meal', n:'야키니쿠 마츠모토', d:'와규. 노포라 좌석 고민 중', when:'D2 저녁', q:PLACES.matsumoto[1]},
+  {id:'gorichan', k:'야키니쿠', c:'meal', n:'야키니쿠 고리짱', d:'리뷰가 안 좋아서 보류', q:'야키니쿠 고리짱 오사카'},
+  {id:'isshindo', k:'과일모찌', c:'cafe', star:1, n:'잇신도 과일모찌', d:'과일 찹쌀떡', q:'一心堂 フルーツ大福 大阪'},
+  {id:'komeda', k:'카페', c:'cafe', n:'코메다커피', d:'카페', q:'コメダ珈琲店 なんば'},
+  {id:'harbs', k:'케이크', c:'cafe', n:'하브스', d:'크레이프 케이크', q:'HARBS 大阪'},
+  {id:'yuion', k:'찻집', c:'cafe', n:'유이온차호', d:'차', q:'유이온차호 오사카'},
+  {id:'xmasdrink', k:'음료', nq:'우메다 스카이빌딩 크리스마스마켓 음료', c:'cafe', n:'산타 음료 (크리스마스 마켓)', d:'우메다 스카이빌딩 크리스마스 마켓', when:'D3 18:00', q:PLACES.xmas[1],
+    link:['사진 보기','https://x.com/loveallmin7/status/2122991373653889392/photo/2']},
+  {id:'sugarbutter', k:'과자', s:'シュガーバターサンドの木 ベイクドチーズケーキ風', c:'shop', n:'슈가버터샌드 치즈케이크맛', d:'빨간 봉지 · ベイクドチーズケーキ風 · 간사이공항', when:'D5 공항', q:'シュガーバターの木 関西国際空港', img:IMG.sugarbutter},
+  {id:'sugarbasic', k:'과자', c:'shop', n:'슈가버터샌드 기본맛', d:'편의점에도 있다고 함', q:'コンビニ', ql:'가까운 편의점', s:'シュガーバターサンドの木'},
+  {id:'brulee', k:'아이스크림', c:'cafe', star:1, n:'브륄레 아이스크림', d:'편의점에서 꼭 먹기 · ブリュレ', q:'コンビニ', ql:'가까운 편의점', nq:'일본 편의점 브륄레 아이스크림', s:'ブリュレ アイス コンビニ'},
+  {id:'imokenpi', k:'과자', s:'芋けんぴ', c:'shop', n:'이모켄피', d:'고구마 과자'},
+  {id:'iphone7', k:'메모', s:'아이폰7', c:'shop', star:1, n:'아이폰7', d:'메모'},
+  {id:'lens', k:'렌즈', c:'shop', n:'렌즈', d:'돈키호테 도톤보리점', q:PLACES.donki[1]},
+  {id:'ululis', k:'헤어케어', s:'ululis ブラック', c:'shop', n:'우루리스 블랙', d:'헤어케어. 돈키호테·드럭스토어'},
+  {id:'soap', k:'비누', s:'일본 엉덩이 비누', c:'shop', n:'엉덩이 비누', d:'기념품'},
+  {id:'refa', k:'빗', s:'ReFa ブラシ', c:'shop', n:'리파 빗', d:'ReFa 브러시'},
+];
+
+/* 살 것 주인: WISH의 쇼핑 항목은 기본 지수 */
+const WHO = { mom:'엄마', dad:'아빠', me:'지수' };
+const whoOf = w => WHO[w.who] ? w.who : 'me';
+
+/* 야키니쿠 고민 */
+const YAKI = {
+  q:'D2(토) 18:00 야키니쿠, 어디로 갈까?',
+  why:'마츠모토는 노포 감성이라 셋이 앉기 좁을 수 있어요. 토요일 저녁이라 예약 가능한 곳이 안전해요.',
+  opts:[
+    {n:'야키니쿠 마츠모토', tag:'현재 일정', pro:'맛 기대 높음, 와규 모둠·하라미', con:'좁은 좌석, 대기 가능', q:PLACES.matsumoto[1]},
+    {n:'조조엔 叙々苑', tag:'편안함 우선', pro:'고급 체인, 좌석 간격 넉넉, 예약 쉬움', con:'가격이 높은 편', q:'叙々苑 大阪 なんば'},
+    {n:'하쿠운다이 白雲台', tag:'와규 체인', pro:'칸막이·룸 있는 지점이 많음', con:'지점마다 분위기 차이', q:'白雲台 心斎橋'},
+    {n:'지수가 찾은 후보', tag:'후보', pro:'직접 찾은 곳', con:'좌석 사진 확인 필요', q:'https://maps.app.goo.gl/mT5xNayNSXY3ESB87?g_st=akt'},
+  ],
+  foot:'좌석·가격은 대략 정보예요. 구글맵 ‘사진’ 탭에서 좌석을 보고, 최근 리뷰 확인 후 예약하세요.',
+};
+
+const INFO = {
+  flights:[['출국','11/27(금) 인천 14:00 → 간사이 16:35'],['귀국','12/1(화) 간사이 14:50 → 인천'],['항공사','진에어']],
+  innn:[['도착일','17:50 이후 픽업 안내 확인'],['귀국일','08:45 대기 · 09:00 출발'],['준비','예약확인서·QR코드']],
+  icoca:[['구입','11/28 닛폰바시역'],['금액','1인 2,000엔'],['사용 가능','1,500엔 (보증금 500엔)'],['충전','지하철역 기계']],
+  budget:[['오사카 시내 지하철','1,500~2,000엔'],['오사카성 천수각','1,200엔'],['우메다 공중정원','2,000엔'],['식사·간식','20,000~35,000엔'],['기타','3,000~5,000엔']],
+  pack:['여권','항공권(진에어)','숙소 예약정보','INNN 예약확인서·QR','해외결제 카드','엔화 현금','eSIM·로밍','110V 변환 플러그','보조배터리','편한 운동화','경량패딩·목도리','우산·우비','클리닉 예약정보','버스투어 바우처'],
+  notes:['진료·버스투어·공항 픽업은 시간 꼭 지키기','맛집 대기 길면 쇼핑 시간을 줄이기','걷는 구간이 많으니 편한 신발','교토는 더 추우니 따뜻한 외투','진료 후 받은 약은 병원 안내대로 보관'],
+  tel:[['경찰','110'],['구급차·소방','119'],['영사콜센터 (24시간)','+82-2-3210-0404']],
+};
+
+/* ============================================================
+   2. UTIL
+   ============================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mapUrl = q => /^https?:/.test(q) ? q : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const toMin = hm => { const [h,m] = hm.split(':').map(Number); return h*60 + m; };
+
+function jstNow(){
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { date:`${p.year}-${p.month}-${p.day}`, min:(+p.hour)*60 + (+p.minute) };
+}
+function dayDiff(a, b){ const f = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y,m-1,d); }; return Math.round((f(b)-f(a))/864e5); }
+
+/* 여행 중 어디쯤인지 */
+function tripStatus(){
+  const now = jstNow(); const idx = TRIP.dates.indexOf(now.date);
+  if (idx >= 0) return { mode:'during', idx, min:now.min };
+  if (now.date < TRIP.dates[0]) return { mode:'before', idx:0, min:now.min, left:dayDiff(now.date, TRIP.dates[0]) };
+  return { mode:'after', idx:DAYS.length-1, min:now.min };
+}
+/* 각 일정에 시간(분)과 상태(past/now) 붙이기 */
+function withStatus(dayIdx, st){
+  const items = DAYS[dayIdx].items;
+  return items.map((it, k) => {
+    const s = toMin(it.s);
+    const e = it.e ? toMin(it.e) : (items[k+1] ? toMin(items[k+1].s) : s + 30);
+    let state = '';
+    if (st.mode === 'after' || (st.mode === 'during' && dayIdx < st.idx)) state = 'past';
+    else if (st.mode === 'during' && dayIdx === st.idx) state = st.min >= e ? 'past' : (st.min >= s ? 'now' : '');
+    return { ...it, _s:s, _e:e, state };
+  });
+}
+
+/* ============================================================
+   3. STORE — 기기별 저장 (체크리스트, 가봤어요, 글자 크기)
+   ============================================================ */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('osaka26:' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('osaka26:' + k, JSON.stringify(v)); } catch(e){} },
+};
+const state = {
+  view:'today',
+  day: tripStatus().idx,
+  food:'all',
+  yakiOpen:false,
+  done: new Set(store.get('done', [])),
+  packed: new Set(store.get('packed', [])),
+  big: store.get('big', false),
+};
+
+/* ============================================================
+   4. COMPONENTS — HTML 조각을 돌려주는 함수
+   ============================================================ */
+const ICON = {
+  plan:'<svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+  map:'<svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>',
+  food:'<svg class="i" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"/></svg>',
+  tools:'<svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 10h8"/></svg>',
+  info:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  pin:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
+  link:'<svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+};
+const TABS = [['plan','일정'],['map','지도'],['food','맛집'],['tools','일본어'],['info','정보']];
+const isMove = it => (it.i === '🚶' || it.i === '🚇') && !it.p && !it.f && !it.n;
+const isUrl = q => /^https?:/.test(q);
+/* 현재 위치 → 목적지, 대중교통 기준 */
+const dirUrl = q => 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=' + encodeURIComponent(q);
+const navUrl = q => isUrl(q) ? q : dirUrl(q);
+const partOf = m => m < 720 ? '오전' : m < 1020 ? '오후' : '저녁';
+/* 네이버 블로그: 2026년 글, 최신순, '내돈내산'(광고 아닌 후기)으로 검색 */
+const naverUrl = w => 'https://search.naver.com/search.naver?where=blog&sm=tab_opt&nso=' + encodeURIComponent('so:dd,p:from20260101to20261231')
+  + '&query=' + encodeURIComponent((w.nq || w.n + ' 오사카') + ' 내돈내산');
+const label = w => `${w.n}${w.k ? ' (' + w.k + ')' : ''}`;
+const fmt = n => Math.round(n).toLocaleString('ko-KR');
+
+const C = {
+  art: (k, cls) => ART[k] ? `<div class="${cls}" aria-hidden="true">${ART[k]}</div>` : '',
+  map: (q, label='지도') => q ? `<a class="link" href="${esc(mapUrl(q))}" target="_blank" rel="noopener">${ICON.pin}${esc(label)}</a>` : '',
+  route: q => q ? `<a class="link" href="${esc(navUrl(q))}" target="_blank" rel="noopener">${ICON.pin}${isUrl(q) ? '구글맵 보기' : '구글맵 길찾기'}</a>` : '',
+  naver: w => `<a class="link" href="${esc(naverUrl(w))}" target="_blank" rel="noopener"><b class="nlogo">N</b>2026 최신 후기</a>`,
+  search: q => `<a class="link" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}" target="_blank" rel="noopener">🔍 사진 검색</a>`,
+  ext: ([label, url]) => `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">${ICON.link}${esc(label)}</a>`,
+  warn: f => f === 'fixed' ? '<span class="warn">시간 엄수</span>' : f === 'alt' ? '<span class="warn">다른 곳 고민 중</span>' : '',
+  /* 일정 한 줄: 장소가 있으면 카드 전체가 길찾기 */
+  /* 일정 한 줄: 누르면 메모·근처 맛집·길찾기가 펼쳐짐 */
+  row(it){
+    const key = `${state.day}-${it._i}`, open = state.open === key;
+    const pl = it.p && PLACES[it.p];
+    const near = (it.near || []).map(id => WISH.find(w => w.id === id)).filter(Boolean)
+      .map(w => w.q ? `<a class="chip" href="${esc(mapUrl(w.q))}" target="_blank" rel="noopener">📍 ${esc(label(w))}</a>` : `<span class="chip">${esc(label(w))}</span>`).join('');
+    const links = [...(it.l || []).map(C.ext), it.go ? '<button class="link" data-act="go">다른 야키니쿠 비교</button>' : ''].join('');
+    const more = it.n || pl || near || links;
+    const detail = open ? `<div class="dt">
+        ${it.e ? `<p class="muted">${it.s} ~ ${it.e}</p>` : ''}
+        ${it.n ? `<p>${esc(it.n)}</p>` : ''}
+        ${near ? `<div class="near"><span>근처 내 리스트</span>${near}</div>` : ''}
+        <div class="dt-btns">${pl ? `<a class="go-btn" href="${esc(navUrl(pl[1]))}" target="_blank" rel="noopener">${ICON.pin}${isUrl(pl[1]) ? '지도 보기' : '길찾기'}</a>` : ''}${links}</div>
+      </div>` : '';
+    return `<li class="${it.state} ${it.key ? 'key' : ''} ${open ? 'open' : ''}">
+      <button class="rw" ${more ? `data-act="open" data-k="${key}" aria-expanded="${open}"` : 'disabled'}>
+        <span class="t">${it.s}</span>
+        <span class="n">${it.state === 'now' ? '<span class="nowtag">지금</span>' : ''}${esc(it.t)}${it.f === 'fixed' ? '<span class="warn">시간 엄수</span>' : ''}</span>
+        ${pl ? `<span class="pin-i" aria-label="길찾기 가능">${ICON.pin}</span>` : more ? '<span class="chev" aria-hidden="true">›</span>' : ''}
+      </button>${detail}</li>`;
+  },
+  /* 오전·오후·저녁 묶음 (단순 이동 줄은 숨김) */
+  list(items){
+    const groups = [];
+    items.map((it, i) => ({ ...it, _i:i })).filter(it => !isMove(it)).forEach(it => {
+      const p = partOf(toMin(it.s)); const g = groups[groups.length - 1];
+      g && g.p === p ? g.items.push(it) : groups.push({ p, items:[it] });
+    });
+    return groups.map(g => `<p class="part">${g.p}</p><ol class="tl">${g.items.map(C.row).join('')}</ol>`).join('');
+  },
+  kv: rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`,
+};
+
+/* ============================================================
+   5. VIEWS
+   ============================================================ */
+/* 일정: 오늘 날짜가 기본. 한 줄 목록, 굵은 줄 = 그날 핵심 */
+function viewPlan(){
+  const st = tripStatus(); const i = state.day; const d = DAYS[i];
+  const todayIdx = st.mode === 'during' ? st.idx : -1;
+  const seg = DAYS.map((x, k) => `<button data-act="day" data-i="${k}" aria-pressed="${k === i}">${k === todayIdx ? '<i class="dot"></i>' : ''}<b>D${k + 1}</b><span>${x.date.split('/')[1]}일 ${x.dow}</span></button>`).join('');
+  const label = i === todayIdx ? '<span class="today">오늘</span>' : st.mode === 'before' && i === 0 ? `<span>출발 D-${st.left}</span>` : '';
+  return `
+    <div class="seg" role="group" aria-label="날짜 선택">${seg}</div>
+    <section class="dhead">
+      <div class="meta"><span>${d.date} ${d.dow}요일</span>${label}</div>
+      <h1>${esc(d.title)}</h1>
+      <p class="tip">💡 ${esc(d.tip)}</p>
+    </section>
+    <p class="rline"><b>🤝 우리 약속</b> ${RULES.map(r => esc(r.s)).join(' · ')}</p>
+    ${C.list(withStatus(i, st))}`;
+}
+
+/* ---------- 지도 (개략도 + 내 위치) ---------- */
+const proj = (lat, lon) => { const b = MAP.bounds; return [(lon - b.w) / (b.e - b.w) * MAP.w, (b.n - lat) / (b.n - b.s) * MAP.h]; };
+const inMap = (lat, lon) => { const b = MAP.bounds; return lat <= b.n && lat >= b.s && lon >= b.w && lon <= b.e; };
+const distM = (a, b) => { const R = 6371e3, r = x => x * Math.PI / 180;
+  const h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lon - a.lon) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h)); };
+const pointQuery = p => p.q || (PLACES[p.id] && PLACES[p.id][1]) || p.n;
+
+function mapSvg(){
+  const f = n => n.toFixed(1), RED = '#D93A2F';
+  const line = MAP.line.map(([a, b]) => proj(a, b).map(f).join(',')).join(' ');
+  const [lx, ly] = proj(34.6785, 135.5011);
+  const seq = state.mapDay != null ? daySeq(DAYS[state.mapDay]) : null;
+  const route = seq && seq.length > 1 ? `<polyline points="${seq.map(id => { const q = MAP.points.find(p => p.id === id); return proj(q.lat, q.lon).map(f).join(','); }).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>` : '';
+  const pts = MAP.points.map(p => {
+    const [x, y] = proj(p.lat, p.lon); const r = p.side === 'r';
+    const no = seq ? seq.indexOf(p.id) + 1 : 0;
+    const dim = seq && !no ? (p.st ? ' opacity=".6"' : ' opacity=".25"') : '';
+    const mark = no ? `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="var(--accent)" stroke="#fff" stroke-width="2"/><text x="${f(x)}" y="${f(y + 3.8)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${no}</text>`
+      : p.st ? `<circle cx="${f(x)}" cy="${f(y)}" r="5.5" fill="#fff" stroke="${RED}" stroke-width="3"/>`
+      : p.home ? `<rect x="${f(x - 6)}" y="${f(y - 6)}" width="12" height="12" rx="3" fill="var(--ink)" stroke="var(--soft)" stroke-width="2"/>`
+      : `<circle cx="${f(x)}" cy="${f(y)}" r="4.5" fill="var(--ink)" stroke="var(--soft)" stroke-width="2"/>`;
+    return `<a href="${esc(mapUrl(pointQuery(p)))}" target="_blank" rel="noopener"${dim}>${mark}
+      <text x="${f(r ? x + (no ? 13 : 10) : x - (no ? 13 : 10))}" y="${f(y + 4)}" text-anchor="${r ? 'start' : 'end'}" font-size="${p.st ? 10.5 : 11.5}" font-weight="700" fill="${p.st ? RED : 'var(--ink)'}" stroke="var(--soft)" stroke-width="3" paint-order="stroke">${esc(p.home ? '🏨 ' + p.n : p.n)}</text></a>`;
+  }).join('');
+  let me = '';
+  if (state.me && inMap(state.me.lat, state.me.lon)) {
+    const [x, y] = proj(state.me.lat, state.me.lon);
+    me = `<circle cx="${f(x)}" cy="${f(y)}" r="14" fill="var(--accent)" opacity=".18"/><circle cx="${f(x)}" cy="${f(y)}" r="6.5" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/>`;
+  }
+  const km = MAP.w / ((MAP.bounds.e - MAP.bounds.w) * 91.6);
+  return `<svg viewBox="0 0 ${MAP.w} ${MAP.h}" role="img" aria-label="오사카 주요 장소와 지하철역 개략도">
+    <polyline points="${line}" fill="none" stroke="${RED}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
+    <text x="${f(lx + 8)}" y="${f(ly)}" font-size="9.5" fill="${RED}" font-weight="700">미도스지선</text>
+    <g font-size="10" font-weight="700">
+      <circle cx="12" cy="12" r="4" fill="#fff" stroke="${RED}" stroke-width="2.5"/><text x="21" y="15.5" fill="${RED}">지하철역</text>
+      <circle cx="78" cy="12" r="3.5" fill="var(--ink)"/><text x="86" y="15.5" fill="var(--ink)">장소</text>
+    </g>
+    <text x="${MAP.w - 6}" y="16" text-anchor="end" font-size="11" fill="var(--muted)" font-weight="700">↑ 북쪽</text>
+    <line x1="${f(MAP.w - 10 - km)}" y1="${MAP.h - 10}" x2="${MAP.w - 10}" y2="${MAP.h - 10}" stroke="var(--muted)" stroke-width="2"/>
+    <text x="${MAP.w - 10}" y="${MAP.h - 16}" text-anchor="end" font-size="10" fill="var(--muted)">1km</text>
+    ${route}${pts}${me}</svg>`;
+}
+
+function viewMap(){
+  let near = '';
+  if (state.me) {
+    if (inMap(state.me.lat, state.me.lon)) {
+      const n = MAP.points.map(p => ({ p, d:distM(state.me, p) })).sort((a, b) => a.d - b.d)[0];
+      near = `<p class="near-me">가장 가까운 곳: <b>${esc(n.p.n)}</b> · 약 ${n.d < 1000 ? Math.round(n.d / 10) * 10 + 'm' : (n.d / 1000).toFixed(1) + 'km'}</p>`;
+    } else near = '<p class="near-me muted">지금은 이 지도 범위 밖이에요. 구글맵에서 확인해 주세요.</p>';
+  }
+  return `
+    <div class="seg" role="group" aria-label="동선 고르기" style="grid-template-columns:repeat(6,1fr)">
+      <button data-act="mapset" data-i="" aria-pressed="${state.mapDay == null}"><b>전체</b><span>장소</span></button>
+      ${DAYS.map((x, k) => `<button data-act="mapset" data-i="${k}" aria-pressed="${state.mapDay === k}"><b>D${k + 1}</b><span>동선</span></button>`).join('')}
+    </div>
+    ${state.mapDay == null
+      ? ''
+      : `<p class="lead" style="margin:0 0 .8rem"><b style="color:var(--ink)">D${state.mapDay + 1} ${esc(DAYS[state.mapDay].title)}</b>${state.mapDay === 3 ? ' · 교토·나라는 지도 밖' : ''}</p>`}
+    <p class="hint" style="margin:.1rem 0 -.3rem">👆 점·번호 누르면 구글맵</p>
+    <div class="mapbox">${mapSvg()}</div>
+    <div class="me-row">
+      <button class="me-btn" data-act="locate">📍 내 위치 표시</button>
+      <a class="link" href="https://www.google.com/maps/@?api=1&map_action=map" target="_blank" rel="noopener">구글맵에서 내 위치 보기</a>
+    </div>
+    ${near}
+    <h2 class="sec">${state.mapDay == null ? '장소별 길찾기' : '순서대로 길찾기'}</h2>
+    <ul class="plist">${(state.mapDay == null ? MAP.points.filter(p => p.day || p.home) : daySeq(DAYS[state.mapDay]).map(id => MAP.points.find(p => p.id === id))).map((p, k) => state.mapDay != null ? `<li><span class="pn">${k + 1}. ${esc(p.n)}</span>${C.route(pointQuery(p))}</li>` : `<li><span class="pn">${esc(p.n)}<span class="pd">${p.home ? '우리 숙소' : p.day + ' 일정'}</span></span>${C.route(pointQuery(p))}</li>`).join('')}</ul>
+    <h2 class="sec">교토 · 나라 (D4)</h2>
+    <ul class="plist">${[['kiyomizu','교토'],['fushimi','교토'],['nara','나라']].map(([k, a]) => `<li><span class="pn">${esc(PLACES[k][0])}<span class="pd">${a}</span></span>${C.map(PLACES[k][1])}</li>`).join('')}</ul>`;
+}
+
+function locate(){
+  if (!navigator.geolocation) return toast('이 기기에서는 위치를 가져올 수 없어요');
+  toast('위치 확인 중…');
+  navigator.geolocation.getCurrentPosition(
+    p => { state.me = { lat:p.coords.latitude, lon:p.coords.longitude }; render(); },
+    () => toast('위치 권한이 없어요. 구글맵에서 확인해 주세요'),
+    { enableHighAccuracy:true, timeout:10000, maximumAge:60000 });
+}
+
+function viewFood(){
+  const F = [['all','전체'],['star','⭐ 필수'],['meal','식사'],['cafe','카페·간식'],['shop','살 것 ＋'],['todo','남은 것']];
+  const all = [...WISH, ...(state.sharedItems || []), ...(state.custom || []), ...(state.reqs || [])];
+  const list = all.filter(w =>
+    state.food === 'all' ? true : state.food === 'star' ? w.star : state.food === 'todo' ? !state.done.has(w.id) : w.c === state.food)
+    .filter(w => state.food !== 'shop' || state.who === 'all' || whoOf(w) === state.who)
+    .sort((a, b) => state.done.has(a.id) - state.done.has(b.id));
+  const showYaki = state.food === 'all' || state.food === 'meal';
+  const yaki = `<details class="decide" id="yaki"${state.yakiOpen ? ' open' : ''}>
+      <summary><span><b>${esc(YAKI.q)}</b><small>마츠모토 포함 ${YAKI.opts.length}곳 비교</small></span><span class="chev" aria-hidden="true">▾</span></summary>
+      <p class="why">${esc(YAKI.why)}</p>
+      ${YAKI.opts.map(o => `<div class="opt">
+        <div class="on">${esc(o.n)}<span class="tag">${esc(o.tag)}</span></div>
+        <div class="d">좋은 점: ${esc(o.pro)}</div><div class="d">아쉬운 점: ${esc(o.con)}</div>
+        <div class="ac">${C.map(o.q, '사진·리뷰 보기')}</div></div>`).join('')}
+      <p class="small muted" style="margin:.4rem 0 0">${esc(YAKI.foot)}</p></details>`;
+  const rows = list.map(w => {
+    const done = state.done.has(w.id), open = state.fopen === w.id;
+    const T = 'target="_blank" rel="noopener"';
+    const pills = [w.q ? `<a class="pill" href="${esc(mapUrl(w.q))}" ${T}>📍 ${esc(w.ql || '구글맵')}</a>` : '',
+      w.c !== 'shop' && !w.custom ? `<a class="pill" href="${esc(naverUrl(w))}" ${T}><b class="nlogo">N</b> 2026 최신 후기</a>` : '',
+      w.s ? `<a class="pill" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(w.s)}" ${T}>🔍 사진</a>` : '',
+      w.link ? `<a class="pill" href="${esc(w.link[1])}" ${T}>🔗 ${esc(w.link[0])}</a>` : '',
+      w.custom ? `<button class="pill" data-act="del" data-id="${w.id}">✕ 지우기</button>` : ''].join('');
+    const sub = [w.c === 'shop' ? `<b class="who">${WHO[whoOf(w)]}</b>` : '', w.d && w.d !== w.k ? esc(w.d) : '',
+      w.when ? `<span class="when">${esc(w.when)}</span>` : ''].filter(Boolean).join(' · ');
+    return `<li class="${done ? 'done' : ''}">
+      <div class="frow">
+        ${w.img ? `<img class="fimg" src="${w.img}" alt="">` : ''}
+        <button class="fx" data-act="fopen" data-id="${w.id}" aria-expanded="${open}">
+          <span class="fn">${w.star ? '⭐ ' : ''}${esc(w.n)}${w.k ? ` <span class="kd">(${esc(w.k)})</span>` : ''}</span>
+          ${sub ? `<span class="fd">${sub}</span>` : ''}
+        </button>
+        <button class="tick" data-act="done" data-id="${w.id}" aria-pressed="${done}" aria-label="${done ? '체크 취소' : (w.c === 'shop' ? '샀어요' : '다녀왔어요')}">✓</button>
+      </div>
+      ${open && pills ? `<div class="fdt">${pills}</div>` : ''}
+    </li>`;
+  }).join('');
+  return `
+    <div class="tline"><h2 class="sec first">맛집 · 살 것</h2><button class="reqbtn" data-act="req">＋ 추가 요청</button></div>
+    <div class="filters" role="group" aria-label="필터">${F.map(([k, l]) => `<button class="fchip" data-act="food" data-f="${k}" aria-pressed="${state.food === k}">${l}</button>`).join('')}</div>
+    ${state.food === 'shop' ? `<div class="whoseg" role="group" aria-label="누구 거">${[['all','전체'],['mom','엄마'],['dad','아빠'],['me','지수']].map(([k, l]) => `<button data-act="who" data-w="${k}" aria-pressed="${state.who === k}">${l}</button>`).join('')}</div>
+      ${state.who === 'all' ? ''
+      : `<div class="addrow"><input id="newitem" placeholder="${WHO[state.who]}가 살 것 추가" maxlength="60" enterkeyhint="done"><button data-act="add">추가</button></div>
+      `}` : ''}
+    ${showYaki ? yaki : ''}
+    ${rows ? `<ul class="fl">${rows}</ul>` : '<p class="empty">전부 체크했어요!</p>'}`;
+}
+
+/* 간단 일본어 + 네이버 환율 링크 */
+function viewTools(){
+  return `
+    <h2 class="sec first">간단 일본어</h2>
+    <div class="filters" role="group" aria-label="상황">${PHRASES.map((g, gi) => `<button class="fchip" data-act="phg" data-i="${gi}" aria-pressed="${state.phg === gi}">${g.e} ${esc(g.g)}</button>`).join('')}</div>
+    <p class="hint" style="margin:.2rem 0 0">누르면 크게 보여요 · ‘요오’는 길게</p>
+    ${PHRASES.map((g, gi) => [g, gi]).filter(([g, gi]) => gi === state.phg).map(([g, gi]) => `<ul class="phr" style="margin-top:.4rem">${g.items.map(([ko, ja, yomi], k) =>
+      `<li><button data-act="phrase" data-i="${gi}-${k}"><span class="ko">${esc(ko)}</span><span class="ja"><b>${esc(yomi)}</b><br>${esc(ja)}</span></button></li>`).join('')}</ul>`).join('')}
+    <h2 class="sec">엔 → 원 환율</h2>
+    <a class="home-btn" href="https://search.naver.com/search.naver?query=%EC%97%94%ED%99%94+%ED%99%98%EC%9C%A8" target="_blank" rel="noopener">네이버 환율 계산기 열기</a>
+`;
+}
+function viewInfo(){
+  const total = INFO.pack.length, got = INFO.pack.filter(p => state.packed.has(p)).length;
+  return `
+    <h2 class="sec first">이 앱 사용법</h2>
+    <ul class="guide">
+      <li><b>일정</b> 날짜(D1~D5) 고르기 · 일정 누르면 구글맵 길찾기 · ‘이날 동선 지도로 보기’</li>
+      <li><b>지도</b> 번호·점 누르면 구글맵 · 📍내 위치 표시</li>
+      <li><b>맛집</b> ○ 체크 · N 2026 최신 후기 · ‘살 것’에서 물건 추가</li>
+      <li><b>일본어</b> 문장 누르면 크게 → 직원에게 보여주기 · 네이버 환율</li>
+      <li><b>🏨 숙소로</b> 오른쪽 아래 동그라미 = 숙소까지 길찾기</li>
+      <li><b>택시</b> 아래 ‘택시 기사님께 주소 보여주기’</li>
+    </ul>
+    <div class="setrow" style="margin-top:.8rem"><span>글자 크기</span><button data-act="size">${state.big ? '보통으로' : '크게 보기'}</button></div>
+    <h2 class="sec">숙소</h2>
+    <div>${esc(TRIP.hotel.name)}</div>
+    <p class="addr">${esc(TRIP.hotel.addr)}</p>
+    <button class="btn-solid" data-act="taxi">택시 기사님께 주소 보여주기</button>
+    <div class="ac" style="margin-top:.3rem"><button class="link" data-act="copy" data-text="${esc(TRIP.hotel.addr)}">주소 복사</button>${C.route(TRIP.hotel.addr)}</div>
+
+    <h2 class="sec">항공</h2>${C.kv(INFO.flights)}
+    <h2 class="sec">INNN 공항 왕복</h2>${C.kv(INFO.innn)}
+    <h2 class="sec">교토·나라 버스투어 (11/30)</h2>
+    ${C.kv([['집결','08:25 닛폰바시역 2번 출구'],['출발','08:40'],['확인','전날 저녁 이메일']])}
+    <div class="ac">${C.route(PLACES.bus[1])}${C.ext(['투어 정보','https://www.waug.com/ko/activities/151322'])}</div>
+    <h2 class="sec">ICOCA 교통카드 (1인 1장)</h2>${C.kv(INFO.icoca)}
+
+    <h2 class="sec">준비물 <span class="muted small">${got}/${total}</span></h2>
+    <ul class="chk">${INFO.pack.map(p => `<li><label><input type="checkbox" data-act="pack" data-p="${esc(p)}" ${state.packed.has(p) ? 'checked' : ''}><span>${esc(p)}</span></label></li>`).join('')}</ul>
+
+    <h2 class="sec">예상 경비 (성인 1인)</h2>${C.kv(INFO.budget)}
+    <p class="small muted">항공·숙박·INNN·쇼핑·버스투어·진료비 제외</p>
+    <h2 class="sec">유의할 점</h2>
+    <ul class="plain">${INFO.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+    <h2 class="sec">긴급 연락처</h2>
+    ${INFO.tel.map(([k, v]) => `<a class="tel" href="tel:${v.replace(/[^+\d]/g, '')}">${esc(k)}<span>${esc(v)}</span></a>`).join('')}`;
+}
+
+const VIEWS = { plan:viewPlan, map:viewMap, food:viewFood, tools:viewTools, info:viewInfo };
+
+/* ============================================================
+   6. RENDER · ROUTER · EVENTS
+   ============================================================ */
+state.view = '';
+state.phg = 0;   /* 일본어 상황: 0 기본 */
+
+function render(){
+  $('#app').innerHTML = VIEWS[state.view]();
+  $('#tabs').innerHTML = TABS.map(([k, l]) => `<a href="#${k}" ${k === state.view ? 'aria-current="page"' : ''}>${ICON[k]}${l}</a>`).join('');
+}
+function route(){
+  const v = location.hash.slice(1);
+  const next = VIEWS[v] ? v : 'plan';
+  const changed = next !== state.view;
+  state.view = next;
+  render();
+  if (changed) window.scrollTo(0, 0);
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 1800); }
+function applySize(){ document.documentElement.dataset.size = state.big ? 'lg' : ''; }
+async function copy(text, msg){
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){ const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(_){} ta.remove(); }
+  toast(msg || '주소를 복사했어요');
+}
+function openSheet(html){
+  const s = $('#sheet');
+  s.innerHTML = `<div class="sheet">${html}<button class="btn-solid btn-ghost" data-act="close">닫기</button></div>`;
+  if (s.showModal) s.showModal(); else s.setAttribute('open', '');
+}
+const openTaxi = () => openSheet(`<p class="say">この住所までお願いします。</p><p class="big-addr">${esc(TRIP.hotel.addr)}</p>`);
+function openPhrase(key){
+  const [g, k] = key.split('-').map(Number); const [ko, ja, yomi] = PHRASES[g].items[k];
+  openSheet(`<p class="ja-big">${esc(ja)}</p><p class="yomi">${esc(yomi)}</p><p class="ko-s">${esc(ko)}</p>`);
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act;
+  if (a === 'req') openReq();
+  else if (a === 'reqsend') sendReq();
+  else if (a === 'phg'){ state.phg = +el.dataset.i; render(); }
+  else if (a === 'fopen'){ state.fopen = state.fopen === el.dataset.id ? '' : el.dataset.id; render(); }
+  else if (a === 'mapday'){ state.mapDay = state.day; location.hash = 'map'; }
+  else if (a === 'mapset'){ state.mapDay = el.dataset.i === '' ? null : +el.dataset.i; render(); }
+  else if (a === 'who'){ state.who = el.dataset.w; store.set('who', state.who); render(); }
+  else if (a === 'add'){ const inp = $('#newitem'); if (inp){ addItem(inp.value); inp.value = ''; } }
+  else if (a === 'del') removeItem(el.dataset.id);
+  else if (a === 'open'){ state.open = state.open === el.dataset.k ? '' : el.dataset.k; render(); }
+  else if (a === 'day'){ state.day = +el.dataset.i; render(); window.scrollTo(0, 0); }
+  else if (a === 'food'){ state.food = el.dataset.f; render(); }
+  else if (a === 'done'){
+    const id = el.dataset.id, val = !state.done.has(id); val ? state.done.add(id) : state.done.delete(id);
+    render(); saveCheck(id, val);
+  }
+  else if (a === 'go'){
+    state.food = 'meal'; state.yakiOpen = true;
+    if (location.hash === '#food') render(); else location.hash = 'food';
+    requestAnimationFrame(() => { const y = $('#yaki'); if (y) y.scrollIntoView({ block:'start' }); });
+  }
+  else if (a === 'locate') locate();
+  else if (a === 'phrase') openPhrase(el.dataset.i);
+  else if (a === 'size'){ state.big = !state.big; store.set('big', state.big); applySize(); render(); }
+  else if (a === 'copy') copy(el.dataset.text);
+  else if (a === 'taxi') openTaxi();
+  else if (a === 'close'){ const s = $('#sheet'); s.close ? s.close() : s.removeAttribute('open'); }
+});
+document.addEventListener('change', e => {
+  const el = e.target; if (el.dataset.act !== 'pack') return;
+  const p = el.dataset.p; el.checked ? state.packed.add(p) : state.packed.delete(p);
+  store.set('packed', [...state.packed]); render();
+});
+document.addEventListener('toggle', e => { if (e.target.id === 'yaki') state.yakiOpen = e.target.open; }, true);
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') e.target.close(); });
+window.addEventListener('hashchange', route);
+const refresh = () => { if (state.view === 'plan' && !document.hidden && state.day === tripStatus().idx) render(); };
+document.addEventListener('visibilitychange', refresh);
+setInterval(refresh, 60000);
+
+$('#fab').href = dirUrl(TRIP.hotel.addr);
+applySize();
+/* ============================================================
+   7. 함께 쓰는 '살 것' 목록 (claude.ai 공유 저장소, 안 되면 이 폰에 저장)
+   ============================================================ */
+const sync = { db:null, write:false };
+state.custom = store.get('custom', []);   /* 이 폰에만 저장된 추가 항목 */
+state.sharedItems = [];                   /* 함께 저장된 추가 항목 */
+state.who = store.get('who', 'all');      /* 살 것: 전체/엄마/아빠/지수 */
+async function initSync(){
+  if (!(window.claude && window.claude.use)) return;
+  const db = await window.claude.use('db'); if (!db) return;
+  const u = await window.claude.use('user');
+  let w = null; try { w = u ? await u.can('data.write') : null; } catch(e){}
+  sync.db = db; sync.write = w !== false;
+  db.collection('shop').orderBy('t').onSnapshot(snap => {
+    state.sharedItems = snap.docs.map(d => { const x = d.data() || {}; return { id:'s_' + d.id, dbid:d.id, n:String(x.n || ''), who:String(x.who || 'me'), d:'추가한 것', c:'shop', custom:'db' }; }).filter(x => x.n);
+    if (state.view === 'food') render();
+  }, () => {});
+  db.doc('lists/checks').onSnapshot(snap => {
+    if (!sync.write) return;
+    const m = (snap.exists && snap.data().done) || {};
+    state.done = new Set(Object.keys(m).filter(k => m[k]));
+    store.set('done', [...state.done]);
+    if (state.view === 'food') render();
+  }, () => {});
+}
+async function saveCheck(id, val){
+  store.set('done', [...state.done]);
+  if (!(sync.db && sync.write)) return;
+  const ref = sync.db.doc('lists/checks');
+  try { await ref.update({ done:{ [id]:val } }); }
+  catch(e){ try { await ref.set({ done:Object.fromEntries([...state.done].map(k => [k, true])) }); } catch(_){ sync.write = false; } }
+}
+async function addItem(name){
+  name = name.trim().slice(0, 60); if (!name) return;
+  if (sync.db && sync.write) {
+    try { await sync.db.collection('shop').add({ n:name, who:state.who, t:Date.now() }); toast('함께 보는 목록에 추가했어요'); return; }
+    catch(e){ sync.write = false; }
+  }
+  state.custom.push({ id:'l_' + Date.now(), n:name, who:state.who, d:'이 폰에 추가한 것', c:'shop', custom:'local' });
+  store.set('custom', state.custom); render(); toast('이 폰에 추가했어요');
+}
+async function removeItem(id){
+  if (id.startsWith('r_')) return removeReq(id);
+  if (id.startsWith('s_')) {
+    try { await sync.db.collection('shop').doc(id.slice(2)).delete(); } catch(e){ toast('지울 수 없어요'); }
+  } else { state.custom = state.custom.filter(x => x.id !== id); store.set('custom', state.custom); render(); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'newitem'){ addItem(e.target.value); e.target.value = ''; } });
+/* ============================================================
+   8. 추가 요청: 링크·이름을 지수에게 보내면 Claude가 템플릿대로 채워 앱에 넣음
+   ============================================================ */
+state.reqs = store.get('reqs', []);   /* 이 폰에서 보낸 요청 (반영 전까지 표시) */
+function openReq(){
+  const who = state.who && state.who !== 'all' ? state.who : 'mom';
+  openSheet(`<p class="say" style="font-size:1.1rem">추가 요청</p>
+    <p class="small muted" style="margin:-.4rem 0 .8rem">블로그·구글맵 링크나 이름을 붙여넣으면 지수가 앱에 넣어줘요. 넣고 나면 가족 모두에게 똑같이 보여요.</p>
+    <div class="reqf">
+      <label>누가<select id="reqwho">${Object.entries(WHO).map(([k, v]) => `<option value="${k}"${k === who ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label>종류<select id="reqtype"><option value="meal">맛집·장소</option><option value="shop"${state.food === 'shop' ? ' selected' : ''}>살 것</option></select></label>
+    </div>
+    <textarea id="reqtext" rows="4" placeholder="링크나 가게·물건 이름 붙여넣기"></textarea>
+    <button class="btn-solid" data-act="reqsend" style="margin-bottom:.5rem">지수에게 보내기</button>`);
+}
+async function sendReq(){
+  const text = ($('#reqtext') || {}).value?.trim(); if (!text) return toast('링크나 이름을 넣어주세요');
+  const who = $('#reqwho').value, type = $('#reqtype').value;
+  const url = (text.match(/https?:\/\/\S+/) || [])[0];
+  const name = text.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 40) || '추가 요청한 곳';
+  state.reqs.push({ id:'r_' + Date.now(), n:name, who, c:type, d:'요청함 · 곧 추가돼요', custom:'req', link:url ? ['링크', url] : null });
+  store.set('reqs', state.reqs);
+  const msg = `[오사카 앱 추가 요청]\n누가: ${WHO[who]}\n종류: ${type === 'shop' ? '살 것' : '맛집·장소'}\n${text}`;
+  const s = $('#sheet'); s.close ? s.close() : s.removeAttribute('open');
+  render();
+  try { if (navigator.share) { await navigator.share({ text:msg }); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
+  copy(msg, '복사했어요. 카톡으로 지수에게 붙여넣어 보내주세요');
+}
+function removeReq(id){ state.reqs = state.reqs.filter(x => x.id !== id); store.set('reqs', state.reqs); render(); }
+route();
+initSync();
+</script>
+</body>
+</html>

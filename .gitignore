@@ -1,0 +1,8 @@
+# 비밀 정보는 절대 커밋하지 않음
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.token
+secrets/

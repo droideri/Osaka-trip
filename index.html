@@ -270,6 +270,7 @@ const PLACES = {
   clinic:['AND미용외과 신사이바시점','大阪市中央区南船場3-6-18 ケーズビル'],
   shinsaibashi:['신사이바시 상점가','心斎橋筋商店街'],
   sasis:['스시 사카바 사시스','https://maps.app.goo.gl/jjbVkzw2cEAWxwGr5'],
+  ponpoko:['퐁포코테이','https://maps.app.goo.gl/3rGVuiBedmUaCXQJ7'],
   nambaparks:['난바 파크스','なんばパークス'],
   takashimaya:['다카시마야 오사카점','大阪高島屋'],
   tsutenkaku:['츠텐카쿠','通天閣'],
@@ -400,7 +401,7 @@ const DAYS = [
       {s:'16:50',e:'17:50',i:'🛂',t:'입국심사 · 수하물 찾기'},
       {s:'17:50',e:'19:00',i:'🚐',t:'INNN 픽업 차량 탑승',key:1,n:'예약확인서·QR 준비. 픽업 안내 메시지 확인',f:'fixed'},
       {s:'19:00',e:'20:30',i:'🏨',t:'숙소 도착 · 체크인',p:'hotel'},
-      {s:'20:30',e:'21:30',i:'🍜',t:'도톤보리 저녁',key:1,near:['ichiran','fugetsu'],p:'dotonbori',n:'이치란(라멘)·후게츠(오코노미야키) 중 고르기'},
+      {s:'20:30',e:'21:30',i:'🍜',t:'퐁포코테이 저녁',key:1,p:'ponpoko',n:'첫날 저녁 먹은 곳'},
       {s:'21:30',e:'22:00',i:'🌃',t:'에비스바시 · 호젠지 요코초 야경',p:'hozenji',n:'글리코 간판 앞 가족사진, 돈키호테 구경'},
       {s:'22:00',i:'🛌',t:'숙소 복귀',p:'hotel'},
     ]},
@@ -491,6 +492,7 @@ const IMG = {
 
 /* 맛집·쇼핑 위시리스트: c = meal/cafe/shop, star = 지수 필수, when = 일정 연결 */
 const WISH = [
+  {id:'ponpoko', c:'meal', n:'퐁포코테이', d:'첫날 저녁 먹은 곳', when:'D1 저녁', q:'https://maps.app.goo.gl/3rGVuiBedmUaCXQJ7', nq:'퐁포코테이 오사카'},
   {id:'sasis', k:'스시', nq:'스시사카바 사시스 난바', c:'meal', n:'스시 사카바 사시스', d:'참치. 난바워크 지하상가 B1', when:'D2 점심', q:PLACES.sasis[1]},
   {id:'tomita', k:'규카츠', c:'meal', star:1, n:'규카츠 토미타', d:'규카츠', q:'규카츠 토미타 오사카'},
   {id:'hanadako', k:'타코야키', nq:'하나다코 우메다', c:'meal', star:1, n:'하나다코 (우메다역)', d:'네기마요 타코야키', when:'D3 12:20', q:PLACES.hanadako[1]},

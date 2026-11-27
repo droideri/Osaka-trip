@@ -201,6 +201,9 @@ main{max-width:600px;margin:0 auto;padding:.8rem 1.1rem calc(8rem + env(safe-are
 .fdt{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 0 .75rem}
 .pill{display:inline-flex;align-items:center;gap:.3rem;border:0;border-radius:999px;padding:.35rem .8rem;background:var(--soft);font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
 .ibs{display:flex;gap:.3rem;flex:none}
+.rwrap{display:flex;align-items:center;gap:.4rem}
+.rwrap .rw{flex:1;min-width:0}
+.tl li.now .rwrap{padding-right:.5rem}
 .ib{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;border:0;background:var(--soft);color:var(--accent);font-size:.8rem;text-decoration:none;cursor:pointer}
 .ib.nv{background:#03C75A;color:#fff;font-weight:900;font-size:.72rem}
 .fl li:last-child{border-bottom:0}
@@ -406,7 +409,7 @@ const DAYS = [
       {s:'16:50',e:'17:50',i:'🛂',t:'입국심사 · 수하물 찾기'},
       {s:'17:50',e:'19:00',i:'🚐',t:'INNN 픽업 차량 탑승',key:1,n:'예약확인서·QR 준비. 픽업 안내 메시지 확인',f:'fixed'},
       {s:'19:00',e:'20:30',i:'🏨',t:'숙소 도착 · 체크인',p:'hotel'},
-      {s:'20:30',e:'21:30',i:'🍜',t:'퐁포코테이 저녁',key:1,p:'ponpoko',n:'첫날 저녁 먹은 곳'},
+      {s:'20:30',e:'21:30',i:'🍜',t:'퐁포코테이 저녁',w:'ponpoko',key:1,p:'ponpoko',n:'첫날 저녁 먹은 곳'},
       {s:'21:30',e:'22:00',i:'🌃',t:'식사 후 주변 산책 (엄마 픽)',p:'hozenji',n:'엄마가 정한 코스로 · 에비스바시·호젠지 요코초도 가까우면 같이'},
       {s:'22:00',i:'🛌',t:'숙소 복귀',p:'hotel'},
     ]},
@@ -414,7 +417,7 @@ const DAYS = [
     tip:'아침은 코메다 신사이바시점 → 걸어서 클리닉. 9:50 접수, 여권 원본 필수!',
     items:[
       {s:'08:20',e:'08:30',i:'🚶',t:'숙소 → 코메다 커피 (걸어서 7~8분)'},
-      {s:'08:30',e:'09:35',i:'☕',t:'코메다 커피 신사이바시점 아침',key:1,p:'komeda_ss',n:'7시 오픈 · 11시 전 음료 주문하면 토스트·달걀 무료(모닝 서비스)'},
+      {s:'08:30',e:'09:35',i:'☕',t:'코메다 커피 신사이바시점 아침',w:'komeda',key:1,p:'komeda_ss',n:'7시 오픈 · 11시 전 음료 주문하면 토스트·달걀 무료(모닝 서비스)'},
       {s:'09:35',e:'09:45',i:'🚶',t:'클리닉까지 걷기 (약 10분)',n:'9:50까지 접수'},
       {s:'10:00',e:'11:00',i:'🏥',t:'슬림클리닉 진료',key:1,p:'clinic',f:'fixed',n:'ケーズビル 10층 · 여권 원본·예약정보 지참',
         l:[['가는 길','https://kr.slim-clinic.beauty/articles/clinic-shinsaibashi/']]},
@@ -423,14 +426,14 @@ const DAYS = [
         l:[['매장 안내','https://nambaparks.com/shopresearch/736']]},
       {s:'11:45',e:'12:05',i:'🏨',t:'숙소 들러 약 냉장고에 넣기',key:1,p:'hotel',n:'난바 파크스에서 걸어서 약 15분 · 택시면 5분'},
       {s:'12:05',e:'12:20',i:'🚶',t:'사시스까지 걷기 (약 7분)',n:'숙소 → 난바워크 3번가'},
-      {s:'12:20',e:'13:30',i:'🍣',t:'스시 사카바 사시스 점심',key:1,p:'sasis',n:'참치 뱃살 김말이·연어·새우. 1인 2,000~4,000엔, 대기 가능'},
+      {s:'12:20',e:'13:30',i:'🍣',t:'스시 사카바 사시스 점심',w:'sasis',key:1,p:'sasis',n:'참치 뱃살 김말이·연어·새우. 1인 2,000~4,000엔, 대기 가능'},
       {s:'13:30',e:'14:30',i:'🛍️',t:'신사이바시 상점가 쇼핑',near:['kyotokatsu'],p:'shinsaibashi'},
       {s:'14:30',e:'15:00',i:'🏬',t:'다카시마야 (난바)',p:'takashimaya'},
       {s:'15:00',e:'15:30',i:'🚇',t:'신세카이 이동 (지하철)',n:'ICOCA 아직 없으면 난바역에서 먼저 구입'},
       {s:'15:30',e:'16:30',i:'🗼',t:'츠텐카쿠 · 신세카이',key:1,near:['daruma'],p:'tsutenkaku'},
       {s:'16:30',e:'17:00',i:'🚇',t:'신사이바시 이동'},
       {s:'17:00',e:'17:45',i:'✨',t:'미도스지 일루미네이션',p:'midosuji'},
-      {s:'18:00',e:'19:30',i:'🥩',t:'야키니쿠 마츠모토 저녁',key:1,p:'matsumoto',f:'alt',go:'yaki',n:'와규 모둠·등심·하라미. 1인 4,000~6,000엔'},
+      {s:'18:00',e:'19:30',i:'🥩',t:'야키니쿠 마츠모토 저녁',w:'matsumoto',key:1,p:'matsumoto',f:'alt',go:'yaki',n:'와규 모둠·등심·하라미. 1인 4,000~6,000엔'},
       {s:'19:30',e:'21:00',i:'🛍️',t:'도톤보리 자유 쇼핑',near:['lens','ululis','refa','soap'],p:'donki'},
       {s:'21:00',i:'🛌',t:'숙소 복귀',p:'hotel'},
     ]},
@@ -442,7 +445,7 @@ const DAYS = [
       {s:'09:40',e:'10:10',i:'🚇',t:'오사카성 이동'},
       {s:'10:10',e:'11:45',i:'🍁',t:'오사카성 공원 · 단풍',key:1,p:'osakajo',n:'천수각 입장 1,200엔 (선택)'},
       {s:'11:45',e:'12:20',i:'🚇',t:'우메다 이동'},
-      {s:'12:20',e:'13:00',i:'🐙',t:'하나다코 타코야키 ⭐',key:1,p:'hanadako',n:'네기마요 추천 · 600~1,000엔 · 대기 가능'},
+      {s:'12:20',e:'13:00',i:'🐙',t:'하나다코 타코야키 ⭐',w:'hanadako',key:1,p:'hanadako',n:'네기마요 추천 · 600~1,000엔 · 대기 가능'},
       {s:'13:00',e:'14:00',i:'🍱',t:'우메다 식당가 점심'},
       {s:'14:00',e:'15:30',i:'🛍️',t:'한큐 백화점 · 루쿠아',p:'hankyu'},
       {s:'15:30',e:'16:20',i:'🏙️',t:'그랜드 프런트 오사카',p:'gfo'},
@@ -450,7 +453,7 @@ const DAYS = [
       {s:'18:00',e:'18:40',i:'🎄',t:'크리스마스 마켓',key:1,near:['xmasdrink'],p:'xmas',n:'🎅 미션: 산타 올라간 음료 마시기!',
         l:[['산타 음료 사진','https://x.com/loveallmin7/status/2122991373653889392/photo/2']]},
       {s:'18:40',e:'19:20',i:'🚇',t:'난바 이동'},
-      {s:'19:30',e:'20:30',i:'🍱',t:'저녁 (장어덮밥 등)',p:'unagi',n:'후보: 우나기노나카쇼 난바'},
+      {s:'19:30',e:'20:30',i:'🍱',t:'저녁 (장어덮밥 등)',w:'unagi',p:'unagi',n:'후보: 우나기노나카쇼 난바'},
       {s:'21:00',i:'🛌',t:'숙소 복귀',p:'hotel'},
     ]},
   { date:'11/30', dow:'월', color:'#B85A12', emoji:'🦌', art:'torii', title:'교토 · 나라 버스투어',
@@ -663,12 +666,15 @@ const C = {
         ${near ? `<div class="near"><span>근처 내 리스트</span>${near}</div>` : ''}
         <div class="dt-btns">${pl ? `<a class="go-btn" href="${esc(navUrl(pl[1]))}" target="_blank" rel="noopener">${ICON.pin}${isUrl(pl[1]) ? '지도 보기' : '길찾기'}</a>` : ''}${links}</div>
       </div>` : '';
+    const fw = it.w && WISH.find(x => x.id === it.w);
+    const T = 'target="_blank" rel="noopener"';
+    const quick = fw ? `<div class="ibs">${pl ? `<a class="ib" href="${esc(navUrl(pl[1]))}" ${T} aria-label="구글맵">${ICON.pin}</a>` : ''}<a class="ib nv" href="${esc(naverUrl(fw))}" ${T} aria-label="네이버 2026 최신 후기">N</a></div>` : '';
     return `<li class="${it.state} ${it.key ? 'key' : ''} ${open ? 'open' : ''}">
-      <button class="rw" ${more ? `data-act="open" data-k="${key}" aria-expanded="${open}"` : 'disabled'}>
+      <div class="rwrap"><button class="rw" ${more ? `data-act="open" data-k="${key}" aria-expanded="${open}"` : 'disabled'}>
         <span class="t">${it.s}</span>
         <span class="n">${it.state === 'now' ? '<span class="nowtag">지금</span>' : ''}${esc(it.t)}${it.f === 'fixed' ? '<span class="warn">시간 엄수</span>' : ''}</span>
-        ${pl ? `<span class="pin-i" aria-label="길찾기 가능">${ICON.pin}</span>` : more ? '<span class="chev" aria-hidden="true">›</span>' : ''}
-      </button>${detail}</li>`;
+        ${fw ? '' : pl ? `<span class="pin-i" aria-label="길찾기 가능">${ICON.pin}</span>` : more ? '<span class="chev" aria-hidden="true">›</span>' : ''}
+      </button>${quick}</div>${detail}</li>`;
   },
   /* 오전·오후·저녁 묶음 (단순 이동 줄은 숨김) */
   list(items){

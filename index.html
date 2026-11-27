@@ -313,21 +313,26 @@ const PLACE_ART = { dotonbori:'dotonbori', tsutenkaku:'tsutenkaku', midosuji:'il
 /* 지도용 대략 좌표 (구글맵 확인용 개략도, 정확한 위치는 길찾기로) */
 const MAP = {
   bounds:{ n:34.709, s:34.648, w:135.482, e:135.534 }, w:300, h:427,
-  /* st: 지하철역 */
+  /* 난바·도톤보리 확대 지도 범위 */
+  zoom:{ bounds:{ n:34.6725, s:34.6600, w:135.4985, e:135.5100 }, w:300, h:397 },
+  /* st: 지하철역 · zone: 확대 지도에서 이름 표시 · side/zside: 이름 위치 · dy: 이름 위아래 보정 */
   points:[
     {id:'sky', n:'우메다 공중정원', lat:34.7053, lon:135.4896, side:'r', day:'D3'},
-    {id:'umeda', n:'우메다역 · 하나다코', st:1, lat:34.7025, lon:135.4975, side:'r', day:'D3', q:'梅田駅 大阪メトロ'},
+    {id:'umeda', n:'우메다역', st:1, lat:34.7025, lon:135.4975, side:'l', q:'梅田駅 大阪メトロ'},
+    {id:'hanadako', n:'하나다코 (타코야키)', lat:34.70316, lon:135.49798, side:'r', day:'D3'},
     {id:'yodoyabashi', n:'요도야바시역', st:1, lat:34.6925, lon:135.5013, side:'r', q:'淀屋橋駅'},
     {id:'osakajo', n:'오사카성', lat:34.6873, lon:135.5262, side:'l', day:'D3'},
     {id:'honmachi', n:'혼마치역', st:1, lat:34.6823, lon:135.5013, side:'r', q:'本町駅 大阪メトロ'},
     {id:'tanimachi', n:'다니마치욘초메역', st:1, lat:34.6830, lon:135.5176, side:'r', q:'谷町四丁目駅'},
     {id:'clinic', n:'슬림클리닉', lat:34.6772, lon:135.5003, side:'l', day:'D2'},
-    {id:'shinsaibashi', n:'신사이바시역', st:1, lat:34.6750, lon:135.5009, side:'r', day:'D2', q:'心斎橋駅'},
-    {id:'hotel', n:'숙소', lat:34.6700, lon:135.5068, side:'r', home:true},
-    {id:'dotonbori', n:'도톤보리', lat:34.6687, lon:135.5013, side:'l', day:'D1·D2'},
-    {id:'nippombashi', n:'닛폰바시역 · 구로몬시장', st:1, lat:34.6664, lon:135.5066, side:'r', day:'D2·D3·D4'},
-    {id:'namba', n:'난바역 · 사시스', st:1, lat:34.6655, lon:135.5008, side:'l', day:'D2', q:'なんば駅 大阪メトロ'},
-    {id:'nambaparks', n:'난바 파크스', lat:34.6617, lon:135.5018, side:'l', day:'D2'},
+    {id:'shinsaibashi', n:'신사이바시역', st:1, lat:34.6750, lon:135.5009, side:'r', q:'心斎橋駅'},
+    {id:'hotel', n:'숙소', lat:34.6700, lon:135.5068, side:'r', zside:'r', home:true, zone:1},
+    {id:'dotonbori', n:'도톤보리', lat:34.6687, lon:135.5013, zside:'r', day:'D1·D2', zone:1},
+    {id:'sasis', n:'스시 사카바 사시스 (스시)', lat:34.66696, lon:135.50514, zside:'l', day:'D2', zone:1},
+    {id:'nippombashi', n:'닛폰바시역', st:1, lat:34.6664, lon:135.5066, zside:'r', q:'日本橋駅 大阪', zone:1},
+    {id:'kuromon', n:'구로몬시장', lat:34.66535, lon:135.50624, zside:'l', day:'D3', zone:1},
+    {id:'namba', n:'난바역', st:1, lat:34.6655, lon:135.5008, zside:'r', q:'なんば駅 大阪メトロ', zone:1},
+    {id:'nambaparks', n:'난바 파크스', lat:34.6617, lon:135.5018, zside:'r', day:'D2', zone:1},
     {id:'tsutenkaku', n:'신세카이 · 츠텐카쿠', lat:34.6525, lon:135.5063, side:'r', day:'D2'},
     {id:'dobutsuen', n:'도부츠엔마에역', st:1, lat:34.6497, lon:135.5055, side:'l', q:'動物園前駅'},
   ],
@@ -336,8 +341,7 @@ const MAP = {
 };
 /* 하루 동선용: 짧은 링크만 있는 장소의 대체 검색어 */
 /* 하루 동선: 일정의 장소id → 지도 점 id (같으면 생략) */
-const P2M = { sasis:'namba', takashimaya:'namba', unagi:'namba', namba:'namba', midosuji:'shinsaibashi', donki:'dotonbori', hozenji:'dotonbori',
-  kuromon:'nippombashi', bus:'nippombashi', hanadako:'umeda', hankyu:'umeda', lucua:'umeda', gfo:'umeda', xmas:'sky' };
+const P2M = { midosuji:'shinsaibashi', donki:'dotonbori', hozenji:'dotonbori', bus:'nippombashi', hankyu:'umeda', lucua:'umeda', gfo:'umeda', xmas:'sky' };
 const daySeq = d => { const seq = [];
   d.items.forEach(it => { const id = it.p && (P2M[it.p] || it.p); if (id && MAP.points.some(p => p.id === id) && seq[seq.length - 1] !== id && !seq.includes(id)) seq.push(id); });
   return seq; };
@@ -703,39 +707,55 @@ const distM = (a, b) => { const R = 6371e3, r = x => x * Math.PI / 180;
   return 2 * R * Math.asin(Math.sqrt(h)); };
 const pointQuery = p => p.q || (PLACES[p.id] && PLACES[p.id][1]) || p.n;
 
-function mapSvg(){
+/* 지도 그리기: V = 전체 지도(MAP) 또는 확대 지도(MAP.zoom) */
+function mapSvg(isZoom){
+  const V = isZoom ? MAP.zoom : MAP, B = V.bounds;
+  const P = (lat, lon) => [(lon - B.w) / (B.e - B.w) * V.w, (B.n - lat) / (B.n - B.s) * V.h];
+  const inV = p => p.lat <= B.n && p.lat >= B.s && p.lon >= B.w && p.lon <= B.e;
   const f = n => n.toFixed(1), RED = '#D93A2F';
-  const line = MAP.line.map(([a, b]) => proj(a, b).map(f).join(',')).join(' ');
-  const [lx, ly] = proj(34.6785, 135.5011);
   const seq = state.mapDay != null ? daySeq(DAYS[state.mapDay]) : null;
-  const route = seq && seq.length > 1 ? `<polyline points="${seq.map(id => { const q = MAP.points.find(p => p.id === id); return proj(q.lat, q.lon).map(f).join(','); }).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>` : '';
-  const pts = MAP.points.map(p => {
-    const [x, y] = proj(p.lat, p.lon); const r = p.side === 'r';
+  const byId = id => MAP.points.find(p => p.id === id);
+  const route = seq && seq.length > 1 ? `<polyline points="${seq.map(id => P(byId(id).lat, byId(id).lon).map(f).join(',')).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>` : '';
+  const line = MAP.line.map(([a, b]) => P(a, b).map(f).join(',')).join(' ');
+  const pts = MAP.points.filter(p => !isZoom || inV(p)).sort((a, b) => (b.st || 0) - (a.st || 0)).map(p => {
+    const [x, y] = P(p.lat, p.lon);
     const no = seq ? seq.indexOf(p.id) + 1 : 0;
+    const showLabel = isZoom || !p.zone || p.home;
+    const side = (isZoom ? p.zside : p.side) || 'r', r = side === 'r';
     const dim = seq && !no ? (p.st ? ' opacity=".6"' : ' opacity=".25"') : '';
-    const mark = no ? `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="var(--accent)" stroke="#fff" stroke-width="2"/><text x="${f(x)}" y="${f(y + 3.8)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${no}</text>`
+    const mark = no && (isZoom || !p.zone) ? `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="var(--accent)" stroke="#fff" stroke-width="2"/><text x="${f(x)}" y="${f(y + 3.8)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${no}</text>`
       : p.st ? `<circle cx="${f(x)}" cy="${f(y)}" r="5.5" fill="#fff" stroke="${RED}" stroke-width="3"/>`
       : p.home ? `<rect x="${f(x - 6)}" y="${f(y - 6)}" width="12" height="12" rx="3" fill="var(--ink)" stroke="var(--soft)" stroke-width="2"/>`
       : `<circle cx="${f(x)}" cy="${f(y)}" r="4.5" fill="var(--ink)" stroke="var(--soft)" stroke-width="2"/>`;
-    return `<a href="${esc(mapUrl(pointQuery(p)))}" target="_blank" rel="noopener"${dim}>${mark}
-      <text x="${f(r ? x + (no ? 13 : 10) : x - (no ? 13 : 10))}" y="${f(y + 4)}" text-anchor="${r ? 'start' : 'end'}" font-size="${p.st ? 10.5 : 11.5}" font-weight="700" fill="${p.st ? RED : 'var(--ink)'}" stroke="var(--soft)" stroke-width="3" paint-order="stroke">${esc(p.home ? '🏨 ' + p.n : p.n)}</text></a>`;
+    const gap = no ? 13 : 10, dy = (p.dy || 0) + 4;
+    const label = showLabel ? `<text x="${f(r ? x + gap : x - gap)}" y="${f(y + dy)}" text-anchor="${r ? 'start' : 'end'}" font-size="${p.st ? 10.5 : 11.5}" font-weight="700" fill="${p.st ? RED : 'var(--ink)'}" stroke="var(--soft)" stroke-width="3" paint-order="stroke">${esc(p.home ? '🏨 ' + p.n : p.n)}</text>` : '';
+    return `<a href="${esc(mapUrl(pointQuery(p)))}" target="_blank" rel="noopener"${dim}>${mark}${label}</a>`;
   }).join('');
   let me = '';
-  if (state.me && inMap(state.me.lat, state.me.lon)) {
-    const [x, y] = proj(state.me.lat, state.me.lon);
+  if (state.me && state.me.lat <= B.n && state.me.lat >= B.s && state.me.lon >= B.w && state.me.lon <= B.e) {
+    const [x, y] = P(state.me.lat, state.me.lon);
     me = `<circle cx="${f(x)}" cy="${f(y)}" r="14" fill="var(--accent)" opacity=".18"/><circle cx="${f(x)}" cy="${f(y)}" r="6.5" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/>`;
   }
-  const km = MAP.w / ((MAP.bounds.e - MAP.bounds.w) * 91.6);
-  return `<svg viewBox="0 0 ${MAP.w} ${MAP.h}" role="img" aria-label="오사카 주요 장소와 지하철역 개략도">
+  /* 전체 지도에는 확대 범위를 점선 상자로 표시 */
+  let box = '';
+  if (!isZoom) {
+    const [x1, y1] = P(MAP.zoom.bounds.n, MAP.zoom.bounds.w), [x2, y2] = P(MAP.zoom.bounds.s, MAP.zoom.bounds.e);
+    box = `<rect x="${f(x1)}" y="${f(y1)}" width="${f(x2 - x1)}" height="${f(y2 - y1)}" rx="8" fill="var(--accent)" fill-opacity=".05" stroke="var(--accent)" stroke-opacity=".5" stroke-dasharray="4 3"/>
+      <text x="${f(x2 + 6)}" y="${f(y2 - 6)}" font-size="10.5" font-weight="700" fill="var(--accent)">난바·도톤보리 ↓ 확대</text>`;
+  }
+  const kmPx = V.w / ((B.e - B.w) * 91.6), bar = isZoom ? kmPx / 5 : kmPx, barLabel = isZoom ? '200m' : '1km';
+  const [lx, ly] = P(34.6785, 135.5011);
+  return `<svg viewBox="0 0 ${V.w} ${V.h}" role="img" aria-label="${isZoom ? '난바·도톤보리 확대 지도' : '오사카 주요 장소와 지하철역 개략도'}">
+    ${box}
     <polyline points="${line}" fill="none" stroke="${RED}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
-    <text x="${f(lx + 8)}" y="${f(ly)}" font-size="9.5" fill="${RED}" font-weight="700">미도스지선</text>
+    ${isZoom ? '' : `<text x="${f(lx + 8)}" y="${f(ly)}" font-size="9.5" fill="${RED}" font-weight="700">미도스지선</text>`}
     <g font-size="10" font-weight="700">
       <circle cx="12" cy="12" r="4" fill="#fff" stroke="${RED}" stroke-width="2.5"/><text x="21" y="15.5" fill="${RED}">지하철역</text>
       <circle cx="78" cy="12" r="3.5" fill="var(--ink)"/><text x="86" y="15.5" fill="var(--ink)">장소</text>
     </g>
-    <text x="${MAP.w - 6}" y="16" text-anchor="end" font-size="11" fill="var(--muted)" font-weight="700">↑ 북쪽</text>
-    <line x1="${f(MAP.w - 10 - km)}" y1="${MAP.h - 10}" x2="${MAP.w - 10}" y2="${MAP.h - 10}" stroke="var(--muted)" stroke-width="2"/>
-    <text x="${MAP.w - 10}" y="${MAP.h - 16}" text-anchor="end" font-size="10" fill="var(--muted)">1km</text>
+    <text x="${V.w - 6}" y="16" text-anchor="end" font-size="11" fill="var(--muted)" font-weight="700">↑ 북쪽</text>
+    <line x1="${f(V.w - 10 - bar)}" y1="${V.h - 10}" x2="${V.w - 10}" y2="${V.h - 10}" stroke="var(--muted)" stroke-width="2"/>
+    <text x="${V.w - 10}" y="${V.h - 16}" text-anchor="end" font-size="10" fill="var(--muted)">${barLabel}</text>
     ${route}${pts}${me}</svg>`;
 }
 
@@ -756,7 +776,9 @@ function viewMap(){
       ? ''
       : `<p class="lead" style="margin:0 0 .8rem"><b style="color:var(--ink)">D${state.mapDay + 1} ${esc(DAYS[state.mapDay].title)}</b>${state.mapDay === 3 ? ' · 교토·나라는 지도 밖' : ''}</p>`}
     <p class="hint" style="margin:.1rem 0 -.3rem">👆 점·번호 누르면 구글맵</p>
-    <div class="mapbox">${mapSvg()}</div>
+    <div class="mapbox">${mapSvg(false)}</div>
+    <h2 class="sec">난바·도톤보리 확대</h2>
+    <div class="mapbox" style="margin-top:.4rem">${mapSvg(true)}</div>
     <div class="me-row">
       <button class="me-btn" data-act="locate">📍 내 위치 표시</button>
       <a class="link" href="https://www.google.com/maps/@?api=1&map_action=map" target="_blank" rel="noopener">구글맵에서 내 위치 보기</a>

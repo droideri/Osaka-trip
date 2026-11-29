@@ -105,6 +105,7 @@ main{max-width:600px;margin:0 auto;padding:.8rem 1.1rem calc(8rem + env(safe-are
 .reqf label{font-size:.78rem;color:var(--muted)}
 .reqf select,#reqtext{display:block;width:100%;margin-top:.2rem;font:inherit;font-size:.9rem;padding:.5rem .6rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 #reqtext{margin:0 0 .7rem;resize:vertical}
+.rw .warn.flex{background:rgba(37,99,235,.1);color:var(--accent)}
 .must{display:inline-block;font-size:.68rem;font-weight:800;color:#fff;background:var(--warn);border-radius:999px;padding:0 .42rem;vertical-align:.12em}
 .whoseg{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;margin:.2rem 0 .5rem}
 .whoseg button{border:0;border-radius:12px;background:var(--soft);padding:.5rem 0;font-weight:700;font-size:.9rem;color:var(--muted);cursor:pointer}
@@ -274,6 +275,11 @@ const PLACES = {
   clinic:['AND미용외과 신사이바시점','大阪市中央区南船場3-6-18 ケーズビル'],
   shinsaibashi:['신사이바시 상점가','心斎橋筋商店街'],
   sasis:['스시 사카바 사시스','https://maps.app.goo.gl/jjbVkzw2cEAWxwGr5'],
+  embankment:['엠뱅크먼트 커피','https://www.google.com/maps/search/?api=1&query=Embankment%20Coffee%20Kitahama&query_place_id=ChIJbwTvdd7mAGAR04Hp5yxfLAQ'],
+  harukoma:['하루코마 본점','https://www.google.com/maps/search/?api=1&query=Harukoma%20Main%20Store&query_place_id=ChIJW7SUt7jmAGARQ_B9JgrRYVw'],
+  daruma_d:['쿠시카츠 다루마 도톤보리점','https://www.google.com/maps/search/?api=1&query=Kushikatsu%20Daruma%20Dotonbori&query_place_id=ChIJ2YfF7RTnAGARvwILJIgrP7c'],
+  panepane:['pane pane','https://www.google.com/maps/search/?api=1&query=pane%20pane%20Nipponbashi&query_place_id=ChIJG2jncmrnAGARdz0gnCR1wG4'],
+  tomita:['규카츠 토미타','https://www.google.com/maps/search/?api=1&query=Gyukatsu%20Tomita&query_place_id=ChIJxwgCUhPnAGARoz8_83liVEk'],
   hifumi:['야키니쿠 히후미','https://www.google.com/maps/search/?api=1&query=Yakiniku%20Hifumi%20Nipponbashi&query_place_id=ChIJKXENpEHnAGARUwZkQ2yn6uM'],
   shinpachi:['신파치 식당','https://www.google.com/maps/search/?api=1&query=Shinpachi%20Shokudo%20Nipponbashi&query_place_id=ChIJ3elKRcnnAGARHeolPxz56zY'],
   isshin:['잇신도 한큐 우메다','https://www.google.com/maps/search/?api=1&query=Isshindo%20Hankyu%20Umeda&query_place_id=ChIJb1on8ZLmAGARjfrrHZK5tyo'],
@@ -453,12 +459,12 @@ const DAYS = [
       {s:'11:20',e:'11:30',i:'🚶',t:'사시스까지 걷기 (약 7분)',n:'숙소 → 난바워크 3번가'},
       {s:'11:30',e:'12:40',i:'🍣',t:'스시 사카바 사시스 점심',w:'sasis',key:1,p:'sasis',n:'참치 뱃살 김말이·연어·새우. 1인 2,000~4,000엔, 일찍 가면 대기 짧음'},
       {s:'15:20',e:'15:40',i:'🚇',t:'닛폰바시역 → 기타하마역 (사카이스지선 3정거장)',n:'사시스 바로 옆 닛폰바시역에서 타기'},
-      {s:'15:45',e:'16:00',i:'☕',t:'브루클린 로스팅 컴퍼니 커피 테이크아웃',key:1,p:'brc',w:'brc',n:'커피 들고 산책 · 옆집 만푸쿠 빵도 포장 가능',near:['spectacle','moto','manpuku','gokan','northshore']},
-      {s:'16:00',e:'17:00',i:'🌳',t:'나카노시마 공원 해 질 녘 산책 · 중앙공회당',key:1,p:'nakanoshima',n:'일몰 16:50쯤 · 강변 노을 사진'},
-      {s:'17:00',e:'17:15',i:'🚇',t:'요도야바시역 → 신사이바시역 (미도스지선 2정거장)'},
-      {s:'17:15',e:'17:45',i:'✨',t:'미도스지 일루미네이션',p:'midosuji'},
+      {s:'15:45',e:'16:50',i:'🌳',t:'나카노시마 공원 해 질 녘 산책 · 중앙공회당',key:1,p:'nakanoshima',n:'강변 노을 산책'},
+      {s:'16:50',e:'17:30',i:'☕',t:'엠뱅크먼트 커피',key:1,p:'embankment',w:'embankment',n:'1912년 목조 건물 · 강 뷰 · 9~18시'},
+      {s:'17:30',e:'17:45',i:'🚇',t:'요도야바시역 → 닛폰바시 쪽으로'},
+      {s:'17:45',e:'18:00',i:'✨',t:'미도스지 일루미네이션',p:'midosuji'},
       {s:'18:00',e:'19:30',i:'🥩',t:'야키니쿠 히후미 (닛폰바시 1호점)',key:1,p:'hifumi',w:'hifumi',n:'18시 오픈 · 7석뿐이라 오픈 직후 도착 · 신사이바시에서 걸어서 약 15분'},
-      {s:'19:30',e:'21:00',i:'🛍️',t:'도톤보리 자유 쇼핑 · 멜론빵 · GU 벨트',near:['melonbread','gu_belt','lens','ululis','refa','soap'],p:'donki'},
+      {s:'19:30',e:'21:00',i:'🛍️',t:'쇼핑 (엄마 다이소 · 지수 GU)',n:'GU 벨트는 이번엔 안 삼',near:['melonbread','lens','ululis','refa','soap'],p:'donki'},
       {s:'21:00',i:'🛌',t:'숙소 복귀',p:'hotel'},
     ]},
   { date:'11/29', dow:'일', color:'#0F7A50', emoji:'🏯', art:'castle', title:'오사카성 단풍 · 우메다 · 야경',
@@ -467,24 +473,25 @@ const DAYS = [
       {s:'08:30',e:'09:00',i:'🍳',t:'신파치 식당 아침',key:1,p:'shinpachi',w:'shinpachi',n:'생선구이 정식 · 7시 오픈 · 숙소 코앞'},
       {s:'09:00',e:'09:40',i:'🐟',t:'구로몬시장 산책 · 먹거리',nv:'구로몬시장 먹거리',p:'kuromon'},
       {s:'09:40',e:'10:10',i:'🚇',t:'오사카성 이동'},
-      {s:'10:10',e:'11:45',i:'🍁',t:'오사카성 공원 · 단풍',key:1,p:'osakajo',n:'천수각 입장 1,200엔 (선택)'},
-      {s:'11:45',e:'12:20',i:'🚇',t:'우메다 이동'},
-      {s:'12:20',e:'13:00',i:'🐙',t:'하나다코 타코야키 꼭',w:'hanadako',key:1,p:'hanadako',n:'네기마요 추천 · 600~1,000엔 · 대기 가능'},
-      {s:'13:00',e:'14:00',i:'🍱',t:'점심 (메뉴 미정)',menus:[['규카츠','우메다 규카츠'],['라멘','우메다 라멘'],['오코노미야키','우메다 오코노미야키'],['쿠시카츠','우메다 쿠시카츠']]},
-      {s:'14:00',e:'14:20',i:'🍓',t:'잇신도 과일모찌 (한큐 B1) 꼭',key:1,p:'isshin',w:'isshindo',n:'10~20시 · 딸기·멜론크림치즈 인기'},
-      {s:'14:20',e:'15:30',i:'🛍️',t:'한큐 백화점 · 루쿠아',p:'hankyu',n:'에스트 2층 스탠다드 프로덕트(보냉백)'},
-      {s:'15:30',e:'16:20',i:'🏙️',t:'그랜드 프런트 오사카 · 이모켄피 꼭',key:1,p:'kinjiro',near:['imokenpi'],n:'B1 이모야 킨지로 · 10~21시'},
-      {s:'16:30',e:'18:00',i:'🌇',t:'우메다 스카이빌딩 · 공중정원 전망대',key:1,p:'sky',n:'꼭대기 전망대(2,000엔) · 일몰부터 야경까지'},
-      {s:'18:00',e:'18:40',i:'🎄',t:'크리스마스 마켓',key:1,near:['xmasdrink'],p:'xmas',n:'🎅 미션: 산타 올라간 음료 마시기!',
+      {s:'10:10',e:'13:00',i:'🍁',t:'오사카성 공원 · 단풍',key:1,p:'osakajo',n:'천수각 입장 1,200엔 (선택)'},
+      {s:'13:00',e:'13:15',i:'🚃',t:'JR 오사카조코엔역 → 텐마역 (순환선)',n:'오사카역 방향 · 약 10분'},
+      {s:'13:15',e:'14:15',i:'🍣',t:'하루코마 본점 점심 (초밥)',key:1,f:'flex',p:'harukoma',w:'harukoma',n:'줄 30분 넘으면 → 우메다 신우메다 식당가 (라멘·오코노미야키)',menus:[['라멘','우메다 라멘'],['오코노미야키','우메다 오코노미야키']]},
+      {s:'14:15',e:'14:30',i:'🚃',t:'텐마역 → 오사카역 (JR 1정거장)'},
+      {s:'14:30',e:'15:30',i:'🐙',t:'하나다코 타코야키',key:1,f:'flex',p:'hanadako',w:'hanadako',n:'대기 보고 결정 · 길면 패스하고 전망대 뒤에 다시'},
+      {s:'15:40',e:'16:00',i:'🚶',t:'스카이빌딩까지 걷기 (10~15분)'},
+      {s:'16:00',e:'17:30',i:'🌇',t:'우메다 스카이빌딩 · 공중정원 전망대',key:1,f:'fixed',p:'sky',n:'16시까지 도착 · 일몰 16:50쯤'},
+      {s:'17:30',e:'18:10',i:'🎄',t:'크리스마스 마켓',key:1,near:['xmasdrink'],p:'xmas',n:'🎅 미션: 산타 올라간 음료 마시기!',
         l:[['산타 음료 사진','https://x.com/loveallmin7/status/2122991373653889392/photo/2']]},
-      {s:'18:40',e:'19:20',i:'🚇',t:'난바 이동'},
-      {s:'19:30',e:'20:30',i:'🍱',t:'저녁 (메뉴 미정)',menus:[['규카츠 (토미타 꼭)','규카츠 토미타'],['쿠시카츠 (엄마 픽)','난바 쿠시카츠'],['장어덮밥','난바 장어덮밥'],['회전초밥 (하마스시)','난바 하마스시']]},
+      {s:'18:10',e:'18:40',i:'🍠',t:'이모켄피 (그랜드 프런트 B1 이모야 킨지로)',key:1,p:'kinjiro',n:'21시까지'},
+      {s:'18:40',e:'19:00',i:'🍓',t:'잇신도 과일모찌 (한큐 B1)',key:1,p:'isshin',w:'isshindo',n:'20시까지 · 에스트 2층 스탠다드 프로덕트(보냉백)도 근처'},
+      {s:'19:00',e:'19:30',i:'🚇',t:'우메다 → 난바 (미도스지선)'},
+      {s:'19:30',e:'20:30',i:'🥩',t:'규카츠 토미타 저녁',key:1,p:'tomita',w:'tomita',n:'21시까지 · 현금만 · 줄 있음'},
       {s:'21:00',i:'🛌',t:'숙소 복귀',p:'hotel'},
     ]},
   { date:'11/30', dow:'월', color:'#B85A12', emoji:'🦌', art:'torii', title:'교토 · 나라 버스투어',
     tip:'전날 저녁 이메일로 집결장소·차량번호 확인! 교토는 더 추워요. 입장료·식사는 별도.',
     items:[
-      {s:'07:00',e:'07:50',i:'⏰',t:'기상 · 아침 (메뉴 미정)',menus:[['빵 (pane pane)','pane pane 닛폰바시'],['편의점','일본 편의점 아침'],['오니기리','난바 오니기리']]},
+      {s:'07:00',e:'07:50',i:'🥐',t:'pane pane 빵 아침 (포장)',p:'panepane',w:'panepane',n:'숙소 근처 · 현금만 · 오픈 시간 확인'},
       {s:'08:00',e:'08:25',i:'🚶',t:'숙소 출발',p:'hotel'},
       {s:'08:25',e:'08:40',i:'📍',t:'닛폰바시역 2번 출구 집결',key:1,p:'bus',f:'fixed'},
       {s:'08:40',e:'10:00',i:'🚌',t:'관광버스 출발',l:[['와그 투어 정보','https://www.waug.com/ko/activities/151322']]},
@@ -493,7 +500,7 @@ const DAYS = [
       {s:'13:00',e:'14:30',i:'⛩️',t:'후시미이나리 신사',key:1,p:'fushimi',n:'붉은 도리이 터널에서 가족사진'},
       {s:'15:30',e:'17:00',i:'🦌',t:'나라 사슴공원',key:1,p:'nara',n:'사슴 먹이 주기. 시간 남으면 도다이지'},
       {s:'18:40',e:'19:30',i:'🚌',t:'오사카 복귀'},
-      {s:'19:30',e:'20:30',i:'🍽️',t:'저녁 (메뉴 미정)',menus:[['쿠시카츠 (다루마 · 엄마 픽)','쿠시카츠 다루마 도톤보리'],['규카츠 (토미타 꼭)','규카츠 토미타'],['오코노미야키','난바 오코노미야키'],['회전초밥 (하마스시)','난바 하마스시']]},
+      {s:'19:30',e:'20:30',i:'🍢',t:'쿠시카츠 다루마 저녁 (엄마 픽)',key:1,p:'daruma_d',w:'daruma',n:'도톤보리점 · 22:30까지'},
       {s:'20:30',e:'21:30',i:'🎁',t:'마지막 쇼핑 · 기념품'},
       {s:'22:00',i:'🧳',t:'숙소 복귀 · 짐 정리',p:'hotel'},
     ]},
@@ -529,8 +536,8 @@ const IMG = {
 const WISH = [
   {id:'ponpoko', c:'meal', n:'퐁포코테이', d:'첫날 저녁 먹은 곳', when:'D1 저녁', q:'https://maps.app.goo.gl/3rGVuiBedmUaCXQJ7', nq:'퐁포코테이 오사카'},
   {id:'sasis', k:'스시', nq:'스시사카바 사시스 난바', c:'meal', n:'스시 사카바 사시스', d:'참치. 난바워크 지하상가 B1', when:'D2 점심', q:PLACES.sasis[1]},
-  {id:'tomita', k:'규카츠', c:'meal', must:1, n:'규카츠 토미타', d:'난바 · 11~21시 · 현금만 · 줄 있음', q:'https://www.google.com/maps/search/?api=1&query=Gyukatsu%20Tomita&query_place_id=ChIJxwgCUhPnAGARoz8_83liVEk', nq:'규카츠 토미타 난바'},
-  {id:'hanadako', k:'타코야키', nq:'하나다코 우메다', c:'meal', must:1, n:'하나다코 (우메다역)', d:'네기마요 타코야키', when:'D3 12:20', q:PLACES.hanadako[1]},
+  {id:'tomita', k:'규카츠', c:'meal', must:1, n:'규카츠 토미타', d:'난바 · 11~21시 · 현금만 · 줄 있음', when:'D3 저녁', q:'https://www.google.com/maps/search/?api=1&query=Gyukatsu%20Tomita&query_place_id=ChIJxwgCUhPnAGARoz8_83liVEk', nq:'규카츠 토미타 난바'},
+  {id:'hanadako', k:'타코야키', nq:'하나다코 우메다', c:'meal', must:1, n:'하나다코 (우메다역)', d:'네기마요 타코야키', when:'D3 14:30', q:PLACES.hanadako[1]},
   {id:'kyotokatsu', k:'규카츠', c:'meal', n:'교토카츠규 신사이바시점', d:'규카츠 (살치)', q:'京都勝牛 心斎橋'},
   {id:'kiou', k:'라멘', c:'meal', n:'규슈라멘 키오', d:'치즈토마토라멘', q:'九州ラーメン亀王 難波'},
   {id:'mensuke', k:'라멘', c:'meal', n:'무기토 멘스케', d:'라멘', q:'麦と麺助'},
@@ -538,14 +545,15 @@ const WISH = [
   {id:'fugetsu', k:'오코노미야키', c:'meal', n:'츠루하시 후게츠 신사이바시점', d:'오코노미야키', q:'鶴橋風月 心斎橋'},
   {id:'yakizen', k:'오코노미야키', c:'meal', n:'야키젠', d:'오코노미야키', q:'야키젠 오코노미야키 오사카'},
   {id:'mohe', k:'몬자야키', c:'meal', n:'모헤지', d:'명란 몬자야키', q:'もへじ 大阪'},
-  {id:'daruma', k:'쿠시카츠', c:'meal', star:1, n:'쿠시카츠 다루마', d:'꼬치튀김 · 엄마 픽 · 도톤보리에도 지점', when:'D4 저녁 후보', q:'串かつだるま 新世界総本店'},
+  {id:'daruma', k:'쿠시카츠', c:'meal', star:1, n:'쿠시카츠 다루마', d:'꼬치튀김 · 엄마 픽 · 도톤보리점', when:'D4 저녁', q:'https://www.google.com/maps/search/?api=1&query=Kushikatsu%20Daruma%20Dotonbori&query_place_id=ChIJ2YfF7RTnAGARvwILJIgrP7c'},
   {id:'unagi', k:'장어덮밥', c:'meal', n:'우나기노나카쇼 난바', d:'장어덮밥', when:'D3 저녁 후보', q:PLACES.unagi[1]},
   {id:'jinta', k:'장어', c:'meal', n:'우나기 진타 (텐마)', d:'장어', q:'Unagi Jinta 天満'},
-  {id:'harukoma', k:'초밥', c:'meal', star:1, n:'하루코마 본점 (텐마)', d:'초밥', q:'春駒 本店 天満'},
+  {id:'harukoma', k:'초밥', c:'meal', star:1, n:'하루코마 본점 (텐마)', d:'줄 길기로 유명 · 화 휴무', when:'D3 점심', q:'https://www.google.com/maps/search/?api=1&query=Harukoma%20Main%20Store&query_place_id=ChIJW7SUt7jmAGARQ_B9JgrRYVw', nq:'하루코마 본점 텐마'},
   {id:'hama', k:'회전초밥', c:'meal', star:1, n:'하마스시', d:'스시로보다 맛있다는 회전초밥', q:'はま寿司 大阪 なんば'},
   {id:'matsumoto', k:'야키니쿠', c:'meal', n:'야키니쿠 마츠모토', d:'와규 노포 (이번엔 히후미로)', q:PLACES.matsumoto[1]},
-  {id:'isshindo', k:'과일모찌', c:'cafe', must:1, n:'잇신도 과일모찌', d:'한큐 우메다 B1 · 10~20시', when:'D3 14:00', q:'https://www.google.com/maps/search/?api=1&query=Isshindo%20Hankyu%20Umeda&query_place_id=ChIJb1on8ZLmAGARjfrrHZK5tyo', nq:'잇신도 과일모찌'},
+  {id:'isshindo', k:'과일모찌', c:'cafe', must:1, n:'잇신도 과일모찌', d:'한큐 우메다 B1 · 10~20시', when:'D3 18:40', q:'https://www.google.com/maps/search/?api=1&query=Isshindo%20Hankyu%20Umeda&query_place_id=ChIJb1on8ZLmAGARjfrrHZK5tyo', nq:'잇신도 과일모찌'},
   {id:'komeda', k:'카페', c:'cafe', n:'코메다커피 신사이바시점', d:'모닝 서비스 · 7시 오픈', when:'D2 아침', q:PLACES.komeda_ss[1], nq:'코메다 커피 오사카 모닝'},
+  {id:'embankment', k:'카페', c:'cafe', n:'엠뱅크먼트 커피', d:'1912년 목조 건물 · 강 뷰 · 9~18시', when:'D2 다녀옴', q:'https://www.google.com/maps/search/?api=1&query=Embankment%20Coffee%20Kitahama&query_place_id=ChIJbwTvdd7mAGAR04Hp5yxfLAQ', nq:'엠뱅크먼트 커피 기타하마'},
   {id:'hifumi', k:'야키니쿠', c:'meal', n:'야키니쿠 히후미 닛폰바시 1호점', d:'7석 · 18시 오픈 · 평점 4.8', when:'D2 저녁', q:'https://www.google.com/maps/search/?api=1&query=Yakiniku%20Hifumi%20Nipponbashi&query_place_id=ChIJKXENpEHnAGARUwZkQ2yn6uM', nq:'야키니쿠 히후미 닛폰바시'},
   {id:'shinpachi', k:'일본식 아침', c:'meal', n:'신파치 식당 닛폰바시', d:'생선구이 정식 · 7시 오픈', when:'D3 아침', q:'https://www.google.com/maps/search/?api=1&query=Shinpachi%20Shokudo%20Nipponbashi&query_place_id=ChIJ3elKRcnnAGARHeolPxz56zY', nq:'신파치 식당 닛폰바시'},
   {id:'panepane', k:'빵집', c:'cafe', n:'pane pane', d:'숙소 근처 · 바삭 멜론빵 · 현금만 · 수 휴무', q:'https://www.google.com/maps/search/?api=1&query=pane%20pane%20Nipponbashi&query_place_id=ChIJG2jncmrnAGARdz0gnCR1wG4', nq:'pane pane 닛폰바시 빵'},
@@ -556,7 +564,7 @@ const WISH = [
   {id:'northshore', k:'브런치 카페', c:'cafe', n:'노스쇼어 기타하마', d:'강변 테라스 · 팬케이크 · 카드만 · 8~18', when:'D2 카페 후보', q:'https://www.google.com/maps/search/?api=1&query=NORTHSHORE%20Kitahama&query_place_id=ChIJf4_q5t3mAGARn1x_dddQnlQ', nq:'노스쇼어 기타하마'},
   {id:'moto', k:'카페', c:'cafe', n:'MOTO COFFEE', d:'강변 테라스 · 현금만 · 11~18', when:'D2 카페 후보', q:'https://www.google.com/maps/search/?api=1&query=MOTO%20COFFEE&query_place_id=ChIJAzzg9N3mAGARH2ZW0c4HEXs', nq:'모토커피 기타하마'},
   {id:'melonbread', k:'멜론빵', c:'cafe', n:'Melon Bread 도톤보리', d:'갓 구운 멜론빵+아이스크림', when:'D2 저녁', q:'https://www.google.com/maps/search/?api=1&query=Melon%20Bread%20Dotonbori&query_place_id=ChIJ7ZgLTbPnAGAREvWQCeis3uw', nq:'도톤보리 멜론빵'},
-  {id:'gu_belt', k:'벨트', c:'shop', n:'갈색 하토메 벨트 (GU 신사이바시)', d:'없으면 아메무라 구제샵 · 3만원 이하', when:'D2 저녁', q:'https://www.google.com/maps/search/?api=1&query=GU%20Shinsaibashi&query_place_id=ChIJYTX-LBXnAGARE11FS31viRQ', s:'ハトメベルト ブラウン'},
+  {id:'gu_belt', k:'벨트', c:'shop', n:'갈색 하토메 벨트', d:'GU에선 안 삼 · 아메무라 구제샵 or 한국 온라인', q:'https://www.google.com/maps/search/?api=1&query=GU%20Shinsaibashi&query_place_id=ChIJYTX-LBXnAGARE11FS31viRQ', s:'ハトメベルト ブラウン'},
   {id:'eikokuya', k:'카페', c:'cafe', n:'카페 에이코쿠야(英國屋) 난바워크점', d:'레트로 다방 · 모닝·디저트 · 사시스와 같은 난바워크 3번가 · 8~22시', q:'https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%95%E3%82%A7%E8%8B%B1%E5%9C%8B%E5%B1%8B%20%E3%81%AA%E3%82%93%E3%81%B0%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF3%E7%95%AA%E8%A1%97%E5%8D%97%E9%80%9A%E3%82%8A%E5%BA%97&query_place_id=ChIJFaYjM67nAGAR7TIG2TPSh6Q', nq:'에이코쿠야 카페 난바'},
   {id:'harbs', k:'케이크', c:'cafe', n:'하브스', d:'크레이프 케이크', q:'HARBS 大阪'},
   {id:'yuion', k:'찻집', c:'cafe', star:1, n:'유이온차호', d:'차', q:'유이온차호 오사카'},
@@ -566,7 +574,7 @@ const WISH = [
   {id:'sugarbasic', k:'과자', c:'shop', n:'슈가버터샌드 기본맛', d:'편의점에도 있다고 함', q:'コンビニ', ql:'가까운 편의점', s:'シュガーバターサンドの木'},
   {id:'brulee', k:'아이스크림', c:'cafe', must:1, n:'브륄레 아이스크림', d:'편의점에서 꼭 먹기 · ブリュレ', q:'コンビニ', ql:'가까운 편의점', nq:'일본 편의점 브륄레 아이스크림', s:'ブリュレ アイス コンビニ'},
   {id:'stdprod', k:'생활잡화', c:'shop', n:'스탠다드 프로덕트', d:'식기·머그·주방용품 · 난바 파크스 1층 · 11시 오픈', when:'D3 우메다 (에스트 2층)', q:'https://www.google.com/maps/search/?api=1&query=Standard%20Products%20%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%BA%97&query_place_id=ChIJd0-8LQDnAGARIJzjNmw74hI', link:['우메다점 (에스트 2층)','https://www.google.com/maps/search/?api=1&query=Standard%20Products%20%E3%82%A8%E3%82%B9%E3%83%88%E6%A2%85%E7%94%B0%E5%BA%97&query_place_id=ChIJeXzRaWTnAGARru0RAvKTaBM']},
-  {id:'imokenpi', k:'과자', c:'shop', must:1, n:'이모야 킨지로 이모켄피', d:'그랜드 프런트 오사카 B1 · 10~21시', when:'D3 15:30', q:'https://www.google.com/maps/search/?api=1&query=Imoya%20Kinjiro%20Grand%20Front%20Osaka&query_place_id=ChIJy49PFUDnAGARdy5CdM-54SI', ns:'이모야 킨지로 이모켄피'},
+  {id:'imokenpi', k:'과자', c:'shop', must:1, n:'이모야 킨지로 이모켄피', d:'그랜드 프런트 오사카 B1 · 10~21시', when:'D3 18:10', q:'https://www.google.com/maps/search/?api=1&query=Imoya%20Kinjiro%20Grand%20Front%20Osaka&query_place_id=ChIJy49PFUDnAGARdy5CdM-54SI', ns:'이모야 킨지로 이모켄피'},
   {id:'iphone7', k:'중고폰', c:'shop', star:1, n:'아이폰7 (중고)', d:'이오시스 난바 · 11~19:30', q:'https://www.google.com/maps/search/?api=1&query=Iosys%20Namba&query_place_id=ChIJRcIoTGjnAGARUiFY1HLuHvI', ns:'일본 중고 아이폰 이오시스'},
   {id:'lens', k:'렌즈', c:'shop', star:1, n:'렌즈', d:'돈키호테 도톤보리점', q:PLACES.donki[1]},
   {id:'ululis', k:'헤어케어', c:'shop', star:1, n:'우루리스 블랙', d:'돈키호테', q:PLACES.donki[1], ns:'우루리스 블랙'},
@@ -685,7 +693,7 @@ const C = {
   naver: w => `<a class="link" href="${esc(naverUrl(w))}" target="_blank" rel="noopener"><b class="nlogo">N</b>2026 최신 후기</a>`,
   search: q => `<a class="link" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}" target="_blank" rel="noopener">🔍 사진 검색</a>`,
   ext: ([label, url]) => `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">${ICON.link}${esc(label)}</a>`,
-  warn: f => f === 'fixed' ? '<span class="warn">시간 엄수</span>' : f === 'alt' ? '<span class="warn">다른 곳 고민 중</span>' : '',
+  warn: f => f === 'fixed' ? '<span class="warn">시간 엄수</span>' : f === 'alt' ? '<span class="warn">다른 곳 고민 중</span>' : f === 'flex' ? '<span class="warn flex">변동 가능</span>' : '',
   /* 일정 한 줄: 장소가 있으면 카드 전체가 길찾기 */
   /* 일정 한 줄: 누르면 메모·근처 맛집·길찾기가 펼쳐짐 */
   row(it){
@@ -709,7 +717,7 @@ const C = {
     return `<li class="${it.state} ${it.key ? 'key' : ''} ${open ? 'open' : ''}">
       <div class="rwrap"><button class="rw" ${more ? `data-act="open" data-k="${key}" aria-expanded="${open}"` : 'disabled'}>
         <span class="t">${it.s}</span>
-        <span class="n">${it.state === 'now' ? '<span class="nowtag">지금</span>' : ''}${esc(it.t)}${it.f === 'fixed' ? '<span class="warn">시간 엄수</span>' : ''}</span>
+        <span class="n">${it.state === 'now' ? '<span class="nowtag">지금</span>' : ''}${esc(it.t)}${C.warn(it.f)}</span>
         ${fw ? '' : pl ? `<span class="pin-i" aria-label="길찾기 가능">${ICON.pin}</span>` : more ? '<span class="chev" aria-hidden="true">›</span>' : ''}
       </button>${quick}</div>${detail}</li>`;
   },

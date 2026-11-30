@@ -680,7 +680,7 @@ const ICON = {
   pin:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
   link:'<svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
 };
-const TABS = [['plan','일정'],['map','지도'],['food','맛집'],['reco','추천'],['tools','일본어'],['info','정보']];
+const TABS = [['plan','일정'],['map','지도'],['food','맛집'],['tools','일본어'],['info','정보']];
 const isMove = it => (it.i === '🚶' || it.i === '🚇') && !it.p && !it.f && !it.n;
 const isUrl = q => /^https?:/.test(q);
 /* 현재 위치 → 목적지, 대중교통 기준 */
@@ -861,7 +861,8 @@ function locate(){
 }
 
 function viewFood(){
-  const F = [['all','전체'],['must','🔥 꼭'],['star','⭐ 동선 맞으면'],['meal','식사'],['cafe','카페·간식'],['shop','살 것 ＋'],['todo','남은 것']];
+  if (state.food === 'reco') return foodHeader() + recoList();
+  const F = [['all','전체'],['must','🔥 꼭'],['star','⭐ 동선 맞으면'],['meal','식사'],['cafe','카페·간식'],['shop','살 것 ＋'],['reco','돈키 추천'],['todo','남은 것']];
   const all = [...WISH, ...(state.sharedItems || []), ...(state.custom || []), ...(state.reqs || [])];
   const list = all.filter(w =>
     state.food === 'all' ? true : state.food === 'must' ? w.must : state.food === 'star' ? w.star : state.food === 'todo' ? !(state.done.has(w.id) || w.done) : w.c === state.food)
@@ -977,18 +978,21 @@ const DONKI = [
   ['킷캣 말차','キットカット 抹茶','일본 한정 킷캣'],
   ['자가리코','じゃがりこ','감자 과자'],
 ];
-function viewReco(){
+function recoList(){
   const T = 'target="_blank" rel="noopener"';
-  return `
-    <h2 class="sec first">돈키호테 인기 쇼핑</h2>
-    <p class="small muted" style="margin:0 0 .4rem">한국인 쇼핑 리스트에 자주 오르는 대표 상품이에요. N을 누르면 2026년 최신 후기가 나와요. 직원에게는 일본어 이름을 보여주세요.</p>
+  return `<p class="small muted" style="margin:.2rem 0 .4rem">한국인 쇼핑 리스트에 자주 오르는 대표 상품 · N은 2026년 최신 후기 검색</p>
     <ul class="fl">${DONKI.map(([ko, ja, d]) => `<li><div class="frow">
       <div class="fx" style="cursor:default"><span class="fn">${esc(ko)} <span class="kd">${esc(ja)}</span></span><span class="fd">${esc(d)}</span></div>
       <a class="ib nv" href="${esc(naverUrl({ nq:'돈키호테 ' + ko }))}" ${T} aria-label="네이버 후기">N</a>
     </div></li>`).join('')}</ul>`;
 }
+function foodHeader(){
+  const F = [['all','전체'],['must','🔥 꼭'],['star','⭐ 동선 맞으면'],['meal','식사'],['cafe','카페·간식'],['shop','살 것 ＋'],['reco','돈키 추천'],['todo','남은 것']];
+  return `<div class="tline"><h2 class="sec first">맛집 · 살 것</h2><button class="reqbtn" data-act="req">＋ 추가 요청</button></div>
+    <div class="filters" role="group" aria-label="필터">${F.map(([k, l]) => `<button class="fchip" data-act="food" data-f="${k}" aria-pressed="${state.food === k}">${l}</button>`).join('')}</div>`;
+}
 
-const VIEWS = { plan:viewPlan, map:viewMap, food:viewFood, reco:viewReco, tools:viewTools, info:viewInfo };
+const VIEWS = { plan:viewPlan, map:viewMap, food:viewFood, tools:viewTools, info:viewInfo };
 
 /* ============================================================
    6. RENDER · ROUTER · EVENTS

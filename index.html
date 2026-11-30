@@ -337,7 +337,7 @@ const MAP = {
   points:[
     {id:'sky', n:'우메다 스카이빌딩', lat:34.7053, lon:135.4896, side:'r', day:'D3'},
     {id:'umeda', n:'우메다역', st:1, lat:34.7025, lon:135.4975, side:'l', q:'梅田駅 大阪メトロ'},
-    {id:'hanadako', n:'하나다코 (타코야키)', lat:34.70316, lon:135.49798, side:'r', day:'D3'},
+    {id:'hanadako', done:1, n:'하나다코 (타코야키)', lat:34.70316, lon:135.49798, side:'r', day:'D3'},
     {id:'yodoyabashi', n:'요도야바시역', st:1, lat:34.6925, lon:135.5013, side:'r', q:'淀屋橋駅'},
     {id:'osakajo', n:'오사카성', lat:34.6873, lon:135.5262, side:'l', day:'D3'},
     {id:'honmachi', n:'혼마치역', st:1, lat:34.6823, lon:135.5013, side:'r', q:'本町駅 大阪メトロ'},
@@ -346,7 +346,7 @@ const MAP = {
     {id:'shinsaibashi', n:'신사이바시역', st:1, lat:34.6750, lon:135.5009, side:'r', q:'心斎橋駅'},
     {id:'hotel', n:'숙소', lat:34.6700, lon:135.5068, side:'r', zside:'r', home:true, zone:1},
     {id:'dotonbori', n:'도톤보리', lat:34.6687, lon:135.5013, zside:'r', day:'D1·D2', zone:1},
-    {id:'sasis', n:'스시 사카바 사시스 (스시)', lat:34.66696, lon:135.50514, zside:'l', day:'D2', zone:1},
+    {id:'sasis', done:1, n:'스시 사카바 사시스 (스시)', lat:34.66696, lon:135.50514, zside:'l', day:'D2', zone:1},
     {id:'nippombashi', n:'닛폰바시역', st:1, lat:34.6664, lon:135.5066, zside:'r', q:'日本橋駅 大阪', zone:1},
     {id:'kuromon', n:'구로몬시장', lat:34.66535, lon:135.50624, zside:'l', day:'D3', zone:1},
     {id:'namba', n:'난바역', st:1, lat:34.6655, lon:135.5008, zside:'r', q:'なんば駅 大阪メトロ', zone:1},
@@ -475,13 +475,13 @@ const DAYS = [
       {s:'09:40',e:'10:10',i:'🚇',t:'오사카성 이동'},
       {s:'10:10',e:'15:15',i:'🍁',t:'오사카성 공원 · 단풍',key:1,p:'osakajo',n:'천수각 입장 1,200엔 (선택)'},
       {s:'15:15',e:'15:30',i:'🚃',t:'JR 오사카조코엔역 → 오사카역 (순환선 약 10분)'},
-      {s:'15:30',e:'15:45',i:'🐙',t:'하나다코 포장',key:1,f:'flex',p:'hanadako',w:'hanadako',n:'줄 길면 551호라이 부타만 포장'},
-      {s:'15:45',e:'16:00',i:'🚶',t:'스카이빌딩까지 걷기 (10~15분)'},
+      {s:'15:30',e:'16:00',i:'🚶',t:'스카이빌딩까지 걷기 (10~15분)'},
       {s:'16:00',e:'17:30',i:'🌇',t:'우메다 스카이빌딩 · 공중정원 전망대',key:1,f:'fixed',p:'sky',n:'16시까지 도착 · 일몰 16:50쯤'},
+      {s:'17:30',e:'17:45',i:'🐙',t:'하나다코 포장',key:1,p:'hanadako',w:'hanadako',n:'전망대 다음에 포장함'},
       {s:'17:30',e:'18:10',i:'🎄',t:'크리스마스 마켓',key:1,near:['xmasdrink'],p:'xmas',n:'🎅 미션: 산타 올라간 음료 마시기!',
         l:[['산타 음료 사진','https://x.com/loveallmin7/status/2122991373653889392/photo/2']]},
-      {s:'18:10',e:'18:40',i:'🍠',t:'이모켄피 (그랜드 프런트 B1 이모야 킨지로)',key:1,p:'kinjiro',n:'21시까지'},
-      {s:'18:40',e:'19:00',i:'🍓',t:'잇신도 과일모찌 (한큐 B1)',key:1,p:'isshin',w:'isshindo',n:'20시까지 · 에스트 2층 스탠다드 프로덕트(보냉백)도 근처'},
+      {s:'18:10',e:'18:40',i:'🍠',t:'이모켄피 (그랜드 프런트 B1 이모야 킨지로)',p:'kinjiro',n:'이번엔 못 삼 → D4 저녁 대안'},
+      {s:'18:40',e:'19:00',i:'🍓',t:'잇신도 과일모찌 (한큐 B1)',key:1,p:'isshin',w:'isshindo',n:'지수가 사 옴'},
       {s:'19:00',e:'19:30',i:'🚇',t:'우메다 → 난바 (미도스지선)'},
       {s:'19:30',e:'20:30',i:'🥩',t:'규카츠 토미타 저녁',key:1,p:'tomita',w:'tomita',n:'21시까지 · 현금만 · 줄 있음'},
       {s:'21:00',i:'🛌',t:'숙소 복귀',p:'hotel'},
@@ -494,12 +494,13 @@ const DAYS = [
       {s:'08:25',e:'08:40',i:'📍',t:'닛폰바시역 2번 출구 집결',key:1,p:'bus',f:'fixed'},
       {s:'08:40',e:'10:00',i:'🚌',t:'관광버스 출발',l:[['와그 투어 정보','https://www.waug.com/ko/activities/151322']]},
       {s:'10:00',e:'13:00',i:'⛩️',t:'청수사 · 니넨자카 · 산넨자카 · 기온',key:1,p:'kiyomizu',n:'말차 아이스크림·전통과자. 시간은 가이드 안내 기준'},
-      {s:'12:00',e:'13:00',i:'🍜',t:'점심 (교토 · 메뉴 미정)',menus:[['소바·우동','교토 기요미즈 소바'],['유도후 (두부요리)','교토 유도후'],['말차 디저트','산넨자카 말차']]},
+      {s:'12:00',e:'13:00',i:'🍜',t:'점심: 투어 단체 식당',n:'장어덮밥 · 야채나베 · 규동'},
       {s:'13:00',e:'14:30',i:'⛩️',t:'후시미이나리 신사',key:1,p:'fushimi',n:'붉은 도리이 터널에서 가족사진'},
       {s:'15:30',e:'17:00',i:'🦌',t:'나라 사슴공원',key:1,p:'nara',n:'사슴 먹이 주기. 시간 남으면 도다이지'},
-      {s:'18:40',e:'19:30',i:'🚌',t:'오사카 복귀'},
-      {s:'19:30',e:'20:30',i:'🍢',t:'쿠시카츠 다루마 저녁 (엄마 픽)',key:1,p:'daruma_d',w:'daruma',n:'도톤보리점 · 22:30까지'},
-      {s:'20:30',e:'21:30',i:'🎁',t:'마지막 쇼핑 · 기념품'},
+      {s:'18:30',e:'18:45',i:'🚌',t:'닛폰바시 도착'},
+      {s:'18:45',e:'19:45',i:'🍢',t:'저녁: 쿠시카츠 다루마 (엄마 픽)',key:1,f:'alt',p:'daruma_d',w:'daruma',n:'도톤보리점 · 22:30까지'},
+      {s:'19:45',e:'20:30',i:'🍡',t:'간식·디저트 (골라서)',n:'이모켄피: 다이마루 B1 미츠코야 TISOU(20시까지) 또는 돈키호테',near:['isshin_tk','kakuozan','kajitsu','wanaka','macchahouse','moritaen','tisou']},
+      {s:'20:30',e:'21:30',i:'🎁',t:'마지막 쇼핑 · 기념품 (돈키호테)',p:'donki',n:'추천 탭 돈키호테 리스트 참고'},
       {s:'22:00',i:'🧳',t:'숙소 복귀 · 짐 정리',p:'hotel'},
     ]},
   { date:'12/1', dow:'화', color:'#4E5D78', emoji:'🧳', art:'plane', title:'공항 이동 · 귀국',
@@ -532,7 +533,7 @@ const IMG = {
 
 /* 맛집·쇼핑 위시리스트: c = meal/cafe/shop, star = 지수 필수, when = 일정 연결 */
 const WISH = [
-  {id:'ponpoko', c:'meal', n:'퐁포코테이', d:'첫날 저녁 먹은 곳', when:'D1 저녁', q:'https://maps.app.goo.gl/3rGVuiBedmUaCXQJ7', nq:'퐁포코테이 오사카'},
+  {id:'ponpoko', done:1, c:'meal', n:'퐁포코테이', d:'첫날 저녁 먹은 곳', when:'D1 저녁', q:'https://maps.app.goo.gl/3rGVuiBedmUaCXQJ7', nq:'퐁포코테이 오사카'},
   {id:'sasis', k:'스시', nq:'스시사카바 사시스 난바', c:'meal', n:'스시 사카바 사시스', d:'참치. 난바워크 지하상가 B1', when:'D2 점심', q:PLACES.sasis[1]},
   {id:'tomita', k:'규카츠', c:'meal', must:1, n:'규카츠 토미타', d:'난바 · 11~21시 · 현금만 · 줄 있음', when:'D3 저녁', q:'https://www.google.com/maps/search/?api=1&query=Gyukatsu%20Tomita&query_place_id=ChIJxwgCUhPnAGARoz8_83liVEk', nq:'규카츠 토미타 난바'},
   {id:'hanadako', k:'타코야키', nq:'하나다코 우메다', c:'meal', must:1, n:'하나다코 (우메다역)', d:'네기마요 타코야키', when:'D3 15:30', q:PLACES.hanadako[1]},
@@ -549,9 +550,16 @@ const WISH = [
   {id:'harukoma', k:'초밥', c:'meal', star:1, n:'하루코마 본점 (텐마)', d:'줄 길기로 유명 · 화 휴무', q:'https://www.google.com/maps/search/?api=1&query=Harukoma%20Main%20Store&query_place_id=ChIJW7SUt7jmAGARQ_B9JgrRYVw', nq:'하루코마 본점 텐마'},
   {id:'hama', k:'회전초밥', c:'meal', star:1, n:'하마스시', d:'스시로보다 맛있다는 회전초밥', q:'はま寿司 大阪 なんば'},
   {id:'matsumoto', k:'야키니쿠', c:'meal', n:'야키니쿠 마츠모토', d:'와규 노포 (이번엔 히후미로)', q:PLACES.matsumoto[1]},
-  {id:'isshindo', k:'과일모찌', c:'cafe', must:1, n:'잇신도 과일모찌', d:'한큐 우메다 B1 · 10~20시', when:'D3 18:40', q:'https://www.google.com/maps/search/?api=1&query=Isshindo%20Hankyu%20Umeda&query_place_id=ChIJb1on8ZLmAGARjfrrHZK5tyo', nq:'잇신도 과일모찌'},
+  {id:'isshindo', done:1, k:'과일모찌', c:'cafe', must:1, n:'잇신도 과일모찌', d:'한큐 우메다 B1 · 10~20시', when:'D3 18:40', q:'https://www.google.com/maps/search/?api=1&query=Isshindo%20Hankyu%20Umeda&query_place_id=ChIJb1on8ZLmAGARjfrrHZK5tyo', nq:'잇신도 과일모찌'},
   {id:'komeda', k:'카페', c:'cafe', n:'코메다커피 신사이바시점', d:'모닝 서비스 · 7시 오픈', when:'D2 아침', q:PLACES.komeda_ss[1], nq:'코메다 커피 오사카 모닝'},
-  {id:'embankment', k:'카페', c:'cafe', n:'엠뱅크먼트 커피', d:'1912년 목조 건물 · 강 뷰 · 9~18시', when:'D2 다녀옴', q:'https://www.google.com/maps/search/?api=1&query=Embankment%20Coffee%20Kitahama&query_place_id=ChIJbwTvdd7mAGAR04Hp5yxfLAQ', nq:'엠뱅크먼트 커피 기타하마'},
+  {id:'isshin_tk', k:'과일모찌', c:'cafe', n:'잇신도 다카시마야 난바 B1', d:'10~20시 · 한국어 메뉴', when:'D4 저녁 후보', q:'https://www.google.com/maps/search/?api=1&query=Isshindo%20Takashimaya%20Osaka&query_place_id=ChIJQ9gynaPnAGARGFjJSdnw2uU', nq:'잇신도 다카시마야 난바'},
+  {id:'kakuozan', k:'과일모찌', c:'cafe', n:'카쿠오잔 과일다이후쿠 (센니치마에)', d:'22:30까지 · 늦게까지 열어서 저녁 후 OK', when:'D4 저녁 후보', q:'https://www.google.com/maps/search/?api=1&query=Kakuozan%20Fruit%20Daifuku%20Benzaiten&query_place_id=ChIJZ1YuyQ3nAGARsvPASxAc950', nq:'카쿠오잔 과일다이후쿠 오사카'},
+  {id:'kajitsu', k:'과일모찌', c:'cafe', n:'카지츠노하나 신사이바시', d:'23시까지 · 과일모찌·말차·아이스크림', when:'D4 저녁 후보', q:'https://www.google.com/maps/search/?api=1&query=Kajitsu%20no%20hana%20Shinsaibashi&query_place_id=ChIJ7e3ybqnnAGARKwzJKXT5rwk', nq:'카지츠노하나 신사이바시'},
+  {id:'wanaka', k:'타코야키', c:'cafe', n:'타코야키 와나카 센니치마에 본점', d:'21시까지 · 뒤쪽에 앉는 자리', when:'D4 저녁 후보', q:'https://www.google.com/maps/search/?api=1&query=Takoyaki%20Wanaka%20Sennichimae&query_place_id=ChIJY971B2vnAGAR9orLBLBsj8Y', nq:'와나카 타코야키 센니치마에'},
+  {id:'macchahouse', k:'말차 디저트', c:'cafe', n:'맛차 하우스 (난바워크)', d:'22시까지 · 말차 티라미수', when:'D4 저녁 후보', q:'https://www.google.com/maps/search/?api=1&query=Maccha%20House%20Namba&query_place_id=ChIJWVbPNGvnAGAR-4GNceJItyQ', nq:'맛차하우스 난바'},
+  {id:'moritaen', k:'말차 디저트', c:'cafe', n:'차소 모리타엔 (난바시티)', d:'21시까지 · 말차 파르페·빙수', when:'D4 저녁 후보', q:'https://www.google.com/maps/search/?api=1&query=Cha-sou%20Moritaen%20Namba&query_place_id=ChIJt-bnYgznAGAR00exvI6w7cw', nq:'모리타엔 난바 말차'},
+  {id:'tisou', k:'이모켄피', c:'cafe', n:'미츠코야 TISOU (다이마루 신사이바시 B1)', d:'20시까지 · 뉴켄피', when:'D4 저녁 후보', q:'https://www.google.com/maps/search/?api=1&query=MIKKOUYA%20TISOU%20Daimaru%20Shinsaibashi&query_place_id=ChIJTbdz1xDnAGARPVwplU-Fo1w', nq:'미츠코야 다이마루 이모켄피'},
+  {id:'embankment', done:1, k:'카페', c:'cafe', n:'엠뱅크먼트 커피', d:'1912년 목조 건물 · 강 뷰 · 9~18시', when:'D2 다녀옴', q:'https://www.google.com/maps/search/?api=1&query=Embankment%20Coffee%20Kitahama&query_place_id=ChIJbwTvdd7mAGAR04Hp5yxfLAQ', nq:'엠뱅크먼트 커피 기타하마'},
   {id:'hifumi', k:'야키니쿠', c:'meal', n:'야키니쿠 히후미 닛폰바시 1호점', d:'7석 · 18시 오픈 · 평점 4.8', when:'D2 저녁', q:'https://www.google.com/maps/search/?api=1&query=Yakiniku%20Hifumi%20Nipponbashi&query_place_id=ChIJKXENpEHnAGARUwZkQ2yn6uM', nq:'야키니쿠 히후미 닛폰바시'},
   {id:'shinpachi', k:'일본식 아침', c:'meal', n:'신파치 식당 닛폰바시', d:'생선구이 정식 · 7시 오픈', when:'D3 아침', q:'https://www.google.com/maps/search/?api=1&query=Shinpachi%20Shokudo%20Nipponbashi&query_place_id=ChIJ3elKRcnnAGARHeolPxz56zY', nq:'신파치 식당 닛폰바시'},
   {id:'panepane', k:'빵집', c:'cafe', n:'pane pane', d:'숙소 근처 · 바삭 멜론빵 · 현금만 · 수 휴무', q:'https://www.google.com/maps/search/?api=1&query=pane%20pane%20Nipponbashi&query_place_id=ChIJG2jncmrnAGARdz0gnCR1wG4', nq:'pane pane 닛폰바시 빵'},
@@ -668,10 +676,11 @@ const ICON = {
   food:'<svg class="i" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"/></svg>',
   tools:'<svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 10h8"/></svg>',
   info:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  reco:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
   pin:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
   link:'<svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
 };
-const TABS = [['plan','일정'],['map','지도'],['food','맛집'],['tools','일본어'],['info','정보']];
+const TABS = [['plan','일정'],['map','지도'],['food','맛집'],['reco','추천'],['tools','일본어'],['info','정보']];
 const isMove = it => (it.i === '🚶' || it.i === '🚇') && !it.p && !it.f && !it.n;
 const isUrl = q => /^https?:/.test(q);
 /* 현재 위치 → 목적지, 대중교통 기준 */
@@ -855,9 +864,9 @@ function viewFood(){
   const F = [['all','전체'],['must','🔥 꼭'],['star','⭐ 동선 맞으면'],['meal','식사'],['cafe','카페·간식'],['shop','살 것 ＋'],['todo','남은 것']];
   const all = [...WISH, ...(state.sharedItems || []), ...(state.custom || []), ...(state.reqs || [])];
   const list = all.filter(w =>
-    state.food === 'all' ? true : state.food === 'must' ? w.must : state.food === 'star' ? w.star : state.food === 'todo' ? !state.done.has(w.id) : w.c === state.food)
+    state.food === 'all' ? true : state.food === 'must' ? w.must : state.food === 'star' ? w.star : state.food === 'todo' ? !(state.done.has(w.id) || w.done) : w.c === state.food)
     .filter(w => state.food !== 'shop' || state.who === 'all' || whoOf(w) === state.who)
-    .sort((a, b) => (state.done.has(a.id) - state.done.has(b.id)) || ((b.must || 0) - (a.must || 0)) || ((b.star || 0) - (a.star || 0)));
+    .sort((a, b) => ((state.done.has(a.id) || !!a.done) - (state.done.has(b.id) || !!b.done)) || ((b.must || 0) - (a.must || 0)) || ((b.star || 0) - (a.star || 0)));
   const showYaki = false;
   const yaki = `<details class="decide" id="yaki"${state.yakiOpen ? ' open' : ''}>
       <summary><span><b>${esc(YAKI.q)}</b><small>마츠모토 포함 ${YAKI.opts.length}곳 비교</small></span><span class="chev" aria-hidden="true">▾</span></summary>
@@ -868,7 +877,7 @@ function viewFood(){
         <div class="ac">${C.map(o.q, '사진·리뷰 보기')}</div></div>`).join('')}
       <p class="small muted" style="margin:.4rem 0 0">${esc(YAKI.foot)}</p></details>`;
   const rows = list.map(w => {
-    const done = state.done.has(w.id), open = state.fopen === w.id;
+    const done = state.done.has(w.id) || !!w.done, open = state.fopen === w.id;
     const T = 'target="_blank" rel="noopener"';
     const pills = [w.q ? `<a class="pill" href="${esc(mapUrl(w.q))}" ${T}>📍 ${esc(w.ql || '구글맵')}</a>` : '',
       w.c !== 'shop' && !w.custom ? `<a class="pill" href="${esc(naverUrl(w))}" ${T}><b class="nlogo">N</b> 2026 최신 후기</a>` : '',
@@ -895,7 +904,8 @@ function viewFood(){
     <div class="filters" role="group" aria-label="필터">${F.map(([k, l]) => `<button class="fchip" data-act="food" data-f="${k}" aria-pressed="${state.food === k}">${l}</button>`).join('')}</div>
     ${state.food === 'shop' ? `<div class="whoseg" role="group" aria-label="누구 거">${[['all','전체'],['mom','엄마'],['dad','아빠'],['me','지수']].map(([k, l]) => `<button data-act="who" data-w="${k}" aria-pressed="${state.who === k}">${l}</button>`).join('')}</div>
       ${state.who === 'all' ? ''
-      : `<div class="addrow"><input id="newitem" placeholder="${WHO[state.who]}가 살 것 추가" maxlength="60" enterkeyhint="done"><button data-act="add">추가</button></div>
+      : `<div class="addrow"><input id="newitem" placeholder="${WHO[state.who]}가 살 것 추가" maxlength="60"><button data-act="add">추가</button></div>
+      <div class="addrow" style="margin-top:-.3rem"><input id="newlink" placeholder="이미지·블로그 링크 (선택)" inputmode="url" enterkeyhint="done"></div>
       `}` : ''}
     ${showYaki ? yaki : ''}
     ${rows ? `<ul class="fl">${rows}</ul>` : '<p class="empty">전부 체크했어요!</p>'}`;
@@ -950,7 +960,35 @@ function viewInfo(){
     ${INFO.tel.map(([k, v]) => `<a class="tel" href="tel:${v.replace(/[^+\d]/g, '')}">${esc(k)}<span>${esc(v)}</span></a>`).join('')}`;
 }
 
-const VIEWS = { plan:viewPlan, map:viewMap, food:viewFood, tools:viewTools, info:viewInfo };
+/* 추천 탭: 돈키호테 인기 쇼핑 (한국인 쇼핑 리스트에 자주 오르는 대표 상품) */
+const DONKI = [
+  ['동전파스','ロイヒつぼ膏','어깨·허리 붙이는 파스'],
+  ['휴족시간','休足時間','다리 피로 시트'],
+  ['샤론파스','サロンパス','파스'],
+  ['아이봉','アイボン','눈 세정액'],
+  ['로토 안약','ロート目薬','안약 (로토 V·리세 등)'],
+  ['카베진','キャベジンコーワα','위장약'],
+  ['이브 퀵','イブクイック','두통약'],
+  ['퍼펙트휩','パーフェクトホイップ','클렌징폼'],
+  ['비오레 UV 아쿠아리치','ビオレUV アクアリッチ','선크림'],
+  ['멜라노CC','メラノCC','비타민C 세럼'],
+  ['키스미 마스카라','ヒロインメイク','마스카라'],
+  ['곤약젤리','蒟蒻畑','곤약 젤리'],
+  ['킷캣 말차','キットカット 抹茶','일본 한정 킷캣'],
+  ['자가리코','じゃがりこ','감자 과자'],
+];
+function viewReco(){
+  const T = 'target="_blank" rel="noopener"';
+  return `
+    <h2 class="sec first">돈키호테 인기 쇼핑</h2>
+    <p class="small muted" style="margin:0 0 .4rem">한국인 쇼핑 리스트에 자주 오르는 대표 상품이에요. N을 누르면 2026년 최신 후기가 나와요. 직원에게는 일본어 이름을 보여주세요.</p>
+    <ul class="fl">${DONKI.map(([ko, ja, d]) => `<li><div class="frow">
+      <div class="fx" style="cursor:default"><span class="fn">${esc(ko)} <span class="kd">${esc(ja)}</span></span><span class="fd">${esc(d)}</span></div>
+      <a class="ib nv" href="${esc(naverUrl({ nq:'돈키호테 ' + ko }))}" ${T} aria-label="네이버 후기">N</a>
+    </div></li>`).join('')}</ul>`;
+}
+
+const VIEWS = { plan:viewPlan, map:viewMap, food:viewFood, reco:viewReco, tools:viewTools, info:viewInfo };
 
 /* ============================================================
    6. RENDER · ROUTER · EVENTS
@@ -998,7 +1036,7 @@ document.addEventListener('click', e => {
   else if (a === 'mapday'){ state.mapDay = state.day; location.hash = 'map'; }
   else if (a === 'mapset'){ state.mapDay = el.dataset.i === '' ? null : +el.dataset.i; render(); }
   else if (a === 'who'){ state.who = el.dataset.w; store.set('who', state.who); render(); }
-  else if (a === 'add'){ const inp = $('#newitem'); if (inp){ addItem(inp.value); inp.value = ''; } }
+  else if (a === 'add'){ const inp = $('#newitem'), lk = $('#newlink'); if (inp){ addItem(inp.value, lk ? lk.value : ''); inp.value = ''; if (lk) lk.value = ''; } }
   else if (a === 'del') removeItem(el.dataset.id);
   else if (a === 'open'){ state.open = state.open === el.dataset.k ? '' : el.dataset.k; render(); }
   else if (a === 'day'){ state.day = +el.dataset.i; render(); window.scrollTo(0, 0); }
@@ -1047,7 +1085,8 @@ async function initSync(){
   let w = null; try { w = u ? await u.can('data.write') : null; } catch(e){}
   sync.db = db; sync.write = w !== false;
   db.collection('shop').orderBy('t').onSnapshot(snap => {
-    state.sharedItems = snap.docs.map(d => { const x = d.data() || {}; return { id:'s_' + d.id, dbid:d.id, n:String(x.n || ''), who:String(x.who || 'me'), d:'추가한 것', c:'shop', custom:'db' }; }).filter(x => x.n);
+    state.sharedItems = snap.docs.map(d => { const x = d.data() || {}; const lk = /^https?:\/\//.test(String(x.link || '')) ? ['링크', String(x.link)] : null;
+      return { id:'s_' + d.id, dbid:d.id, link:lk, n:String(x.n || ''), who:String(x.who || 'me'), d:'추가한 것', c:'shop', custom:'db' }; }).filter(x => x.n);
     if (state.view === 'food') render();
   }, () => {});
   db.doc('lists/checks').onSnapshot(snap => {
@@ -1065,13 +1104,14 @@ async function saveCheck(id, val){
   try { await ref.update({ done:{ [id]:val } }); }
   catch(e){ try { await ref.set({ done:Object.fromEntries([...state.done].map(k => [k, true])) }); } catch(_){ sync.write = false; } }
 }
-async function addItem(name){
+async function addItem(name, link){
   name = name.trim().slice(0, 60); if (!name) return;
+  link = (link || '').trim(); if (!/^https?:\/\//.test(link)) link = '';
   if (sync.db && sync.write) {
-    try { await sync.db.collection('shop').add({ n:name, who:state.who, t:Date.now() }); toast('함께 보는 목록에 추가했어요'); return; }
+    try { await sync.db.collection('shop').add({ n:name, who:state.who, t:Date.now(), link }); toast('함께 보는 목록에 추가했어요'); return; }
     catch(e){ sync.write = false; }
   }
-  state.custom.push({ id:'l_' + Date.now(), n:name, who:state.who, d:'이 폰에 추가한 것', c:'shop', custom:'local' });
+  state.custom.push({ id:'l_' + Date.now(), n:name, who:state.who, d:'이 폰에 추가한 것', c:'shop', custom:'local', link: link ? ['링크', link] : null });
   store.set('custom', state.custom); render(); toast('이 폰에 추가했어요');
 }
 async function removeItem(id){
@@ -1080,7 +1120,7 @@ async function removeItem(id){
     try { await sync.db.collection('shop').doc(id.slice(2)).delete(); } catch(e){ toast('지울 수 없어요'); }
   } else { state.custom = state.custom.filter(x => x.id !== id); store.set('custom', state.custom); render(); }
 }
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'newitem'){ addItem(e.target.value); e.target.value = ''; } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'newitem' || e.target.id === 'newlink')){ const inp = $('#newitem'), lk = $('#newlink'); addItem(inp.value, lk ? lk.value : ''); inp.value = ''; if (lk) lk.value = ''; } });
 /* ============================================================
    8. 추가 요청: 링크·이름을 지수에게 보내면 Claude가 템플릿대로 채워 앱에 넣음
    ============================================================ */

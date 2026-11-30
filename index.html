@@ -275,6 +275,7 @@ const PLACES = {
   clinic:['AND미용외과 신사이바시점','大阪市中央区南船場3-6-18 ケーズビル'],
   shinsaibashi:['신사이바시 상점가','心斎橋筋商店街'],
   sasis:['스시 사카바 사시스','https://maps.app.goo.gl/jjbVkzw2cEAWxwGr5'],
+  tsuruya:['니혼바시 츠루야','https://www.google.com/maps/search/?api=1&query=Sukiyaki%20Shabu-Shabu%20Nihonbashi%20Tsuruya&query_place_id=ChIJOyWRIQDnAGAR0cfkYuLIhpg'],
   embankment:['엠뱅크먼트 커피','https://www.google.com/maps/search/?api=1&query=Embankment%20Coffee%20Kitahama&query_place_id=ChIJbwTvdd7mAGAR04Hp5yxfLAQ'],
   harukoma:['하루코마 본점','https://www.google.com/maps/search/?api=1&query=Harukoma%20Main%20Store&query_place_id=ChIJW7SUt7jmAGARQ_B9JgrRYVw'],
   daruma_d:['쿠시카츠 다루마 도톤보리점','https://www.google.com/maps/search/?api=1&query=Kushikatsu%20Daruma%20Dotonbori&query_place_id=ChIJ2YfF7RTnAGARvwILJIgrP7c'],
@@ -498,7 +499,7 @@ const DAYS = [
       {s:'13:00',e:'14:30',i:'⛩️',t:'후시미이나리 신사',key:1,p:'fushimi',n:'붉은 도리이 터널에서 가족사진'},
       {s:'15:30',e:'17:00',i:'🦌',t:'나라 사슴공원',key:1,p:'nara',n:'사슴 먹이 주기. 시간 남으면 도다이지'},
       {s:'18:30',e:'18:45',i:'🚌',t:'닛폰바시 도착'},
-      {s:'18:45',e:'19:45',i:'🍢',t:'저녁: 쿠시카츠 다루마 (엄마 픽)',key:1,f:'alt',p:'daruma_d',w:'daruma',n:'도톤보리점 · 22:30까지'},
+      {s:'18:45',e:'19:45',i:'🥩',t:'저녁: 스키야키·샤브샤브 츠루야',key:1,p:'tsuruya',w:'tsuruya',n:'아빠가 쿠시카츠는 느끼하다고 해서 변경'},
       {s:'19:45',e:'20:30',i:'🍡',t:'간식·디저트 (골라서)',n:'이모켄피: 다이마루 B1 미츠코야 TISOU(20시까지) 또는 돈키호테',near:['isshin_tk','kakuozan','kajitsu','wanaka','macchahouse','moritaen','tisou']},
       {s:'20:30',e:'21:30',i:'🎁',t:'마지막 쇼핑 · 기념품 (돈키호테)',p:'donki',n:'추천 탭 돈키호테 리스트 참고'},
       {s:'22:00',i:'🧳',t:'숙소 복귀 · 짐 정리',p:'hotel'},
@@ -544,7 +545,7 @@ const WISH = [
   {id:'fugetsu', k:'오코노미야키', c:'meal', n:'츠루하시 후게츠 신사이바시점', d:'오코노미야키', q:'鶴橋風月 心斎橋'},
   {id:'yakizen', k:'오코노미야키', c:'meal', n:'야키젠', d:'오코노미야키', q:'야키젠 오코노미야키 오사카'},
   {id:'mohe', k:'몬자야키', c:'meal', n:'모헤지', d:'명란 몬자야키', q:'もへじ 大阪'},
-  {id:'daruma', k:'쿠시카츠', c:'meal', star:1, n:'쿠시카츠 다루마', d:'꼬치튀김 · 엄마 픽 · 도톤보리점', when:'D4 저녁', q:'https://www.google.com/maps/search/?api=1&query=Kushikatsu%20Daruma%20Dotonbori&query_place_id=ChIJ2YfF7RTnAGARvwILJIgrP7c'},
+  {id:'daruma', k:'쿠시카츠', c:'meal', star:1, n:'쿠시카츠 다루마', d:'꼬치튀김 · 아빠가 느끼해서 이번엔 패스', q:'https://www.google.com/maps/search/?api=1&query=Kushikatsu%20Daruma%20Dotonbori&query_place_id=ChIJ2YfF7RTnAGARvwILJIgrP7c'},
   {id:'unagi', k:'장어덮밥', c:'meal', n:'우나기노나카쇼 난바', d:'장어덮밥', when:'D3 저녁 후보', q:PLACES.unagi[1]},
   {id:'jinta', k:'장어', c:'meal', n:'우나기 진타 (텐마)', d:'장어', q:'Unagi Jinta 天満'},
   {id:'harukoma', k:'초밥', c:'meal', star:1, n:'하루코마 본점 (텐마)', d:'줄 길기로 유명 · 화 휴무', q:'https://www.google.com/maps/search/?api=1&query=Harukoma%20Main%20Store&query_place_id=ChIJW7SUt7jmAGARQ_B9JgrRYVw', nq:'하루코마 본점 텐마'},
@@ -559,6 +560,7 @@ const WISH = [
   {id:'macchahouse', k:'말차 디저트', c:'cafe', n:'맛차 하우스 (난바워크)', d:'22시까지 · 말차 티라미수', when:'D4 저녁 후보', q:'https://www.google.com/maps/search/?api=1&query=Maccha%20House%20Namba&query_place_id=ChIJWVbPNGvnAGAR-4GNceJItyQ', nq:'맛차하우스 난바'},
   {id:'moritaen', k:'말차 디저트', c:'cafe', n:'차소 모리타엔 (난바시티)', d:'21시까지 · 말차 파르페·빙수', when:'D4 저녁 후보', q:'https://www.google.com/maps/search/?api=1&query=Cha-sou%20Moritaen%20Namba&query_place_id=ChIJt-bnYgznAGAR00exvI6w7cw', nq:'모리타엔 난바 말차'},
   {id:'tisou', k:'이모켄피', c:'cafe', n:'미츠코야 TISOU (다이마루 신사이바시 B1)', d:'20시까지 · 뉴켄피', when:'D4 저녁 후보', q:'https://www.google.com/maps/search/?api=1&query=MIKKOUYA%20TISOU%20Daimaru%20Shinsaibashi&query_place_id=ChIJTbdz1xDnAGARPVwplU-Fo1w', nq:'미츠코야 다이마루 이모켄피'},
+  {id:'tsuruya', done:1, k:'스키야키·샤브샤브', c:'meal', n:'니혼바시 츠루야', d:'1인 냄비 · 고베규 · 인당 4~5만 원대', when:'D4 저녁', q:'https://www.google.com/maps/search/?api=1&query=Sukiyaki%20Shabu-Shabu%20Nihonbashi%20Tsuruya&query_place_id=ChIJOyWRIQDnAGAR0cfkYuLIhpg', nq:'니혼바시 츠루야 스키야키'},
   {id:'embankment', done:1, k:'카페', c:'cafe', n:'엠뱅크먼트 커피', d:'1912년 목조 건물 · 강 뷰 · 9~18시', when:'D2 다녀옴', q:'https://www.google.com/maps/search/?api=1&query=Embankment%20Coffee%20Kitahama&query_place_id=ChIJbwTvdd7mAGAR04Hp5yxfLAQ', nq:'엠뱅크먼트 커피 기타하마'},
   {id:'hifumi', k:'야키니쿠', c:'meal', n:'야키니쿠 히후미 닛폰바시 1호점', d:'7석 · 18시 오픈 · 평점 4.8', when:'D2 저녁', q:'https://www.google.com/maps/search/?api=1&query=Yakiniku%20Hifumi%20Nipponbashi&query_place_id=ChIJKXENpEHnAGARUwZkQ2yn6uM', nq:'야키니쿠 히후미 닛폰바시'},
   {id:'shinpachi', k:'일본식 아침', c:'meal', n:'신파치 식당 닛폰바시', d:'생선구이 정식 · 7시 오픈', when:'D3 아침', q:'https://www.google.com/maps/search/?api=1&query=Shinpachi%20Shokudo%20Nipponbashi&query_place_id=ChIJ3elKRcnnAGARHeolPxz56zY', nq:'신파치 식당 닛폰바시'},
@@ -961,8 +963,41 @@ function viewInfo(){
     ${INFO.tel.map(([k, v]) => `<a class="tel" href="tel:${v.replace(/[^+\d]/g, '')}">${esc(k)}<span>${esc(v)}</span></a>`).join('')}`;
 }
 
-/* 추천 탭: 돈키호테 인기 쇼핑 (한국인 쇼핑 리스트에 자주 오르는 대표 상품) */
+/* 돈키호테 추천 (GPT 조사 결과, 2026 · 링크 미검증) — [한국어, 일본어, 설명, 후기URL, 참고URL, 네이버 검색어, X 검색어] */
 const DONKI = [
+  ['칼라미 메이크 킵 스퀘어 팩','Calamee メイクキープスクエアパック','화장품 | 메이크업 전 부분 패드','https://diary27383.tistory.com/entry/오사카-돈키호테-우메다-본점-방문',null,'칼라미 메이크킵 내돈내산','칼라미 since:2026-01-01'],
+  ['츠루리 블랙 젤','ツルリ ブラックジェル','화장품 | 숯 성분 모공 관리 젤',null,'https://travelhacker.tistory.com/93','츠루리 블랙젤 내돈내산','츠루리 since:2026-01-01'],
+  ['피멜 마스카라','ピメル マスカラ','화장품 | 자연스럽고 섬세한 속눈썹','https://www.youtube.com/watch?v=Ht9k7NO67pc',null,'피멜 마스카라 내돈내산','피멜 마스카라 since:2026-01-01'],
+  ['멘소래담 립퐁듀','メンソレータム リップフォンデュ','화장품 | 도톰한 광택 립밤','https://archive.ph/EzCwf',null,'일본 립퐁듀 내돈내산','립퐁듀 since:2026-01-01'],
+  ['더마레이저 슈퍼 VC100 마스크팩','ダーマレーザー スーパーVC100 マスク','화장품 | 비타민C 마스크팩','https://diary27383.tistory.com/entry/오사카-돈키호테-우메다-본점-방문',null,'더마레이저 마스크팩 내돈내산','더마레이저 since:2026-01-01'],
+  ['도브 크리미 바디 스크럽','ダヴ クリーミースクラブ','바디케어 | 크림 타입 각질 제거','https://diary27383.tistory.com/entry/오사카-돈키호테-우메다-본점-방문',null,'일본 도브 스크럽 내돈내산','일본 도브 스크럽 since:2026-01-01'],
+  ['오페라 립틴트','オペラ リップティント','화장품 | 맑은 발색 립틴트','https://www.youtube.com/watch?v=Ht9k7NO67pc',null,'오페라 립틴트 내돈내산','오페라 립틴트 since:2026-01-01'],
+  ['아누아 아젤라익산 15 세럼 일본판','アヌア アゼライン酸15 セラム','화장품 | 스킨케어 세럼',null,'https://travelhacker.tistory.com/93','아누아 아젤라익산 일본 내돈내산','아누아 아젤라익산 일본 since:2026-01-01'],
+  ['멘베이','めんべい','과자 | 명란 풍미 센베이','https://www.youtube.com/watch?v=Ht9k7NO67pc',null,'멘베이 내돈내산','멘베이 since:2026-01-01'],
+  ['프레스 버터 샌드','PRESS BUTTER SAND','과자 | 버터크림·캐러멜 샌드','https://www.youtube.com/watch?v=Ht9k7NO67pc',null,'프레스버터샌드 내돈내산','프레스 버터 샌드 since:2026-01-01'],
+  ['하이츄 프리미엄','ハイチュウプレミアム','과자 | 쫀득한 프리미엄 하이츄',null,'https://www.trvlogue.com/ko/japan-don-quijote-shopping-list','하이츄 프리미엄 내돈내산','하이츄 프리미엄 since:2026-01-01'],
+  ['알포트 초콜릿','アルフォート','과자 | 초콜릿+비스킷','https://www.youtube.com/watch?v=Ht9k7NO67pc','https://news.dellows.jp/666761/','일본 알포트 초콜릿 내돈내산','알포트 since:2026-01-01'],
+  ['하카타 토리몬','博多通りもん','과자 | 우유·버터 만주','https://www.youtube.com/watch?v=Ht9k7NO67pc',null,'하카타 토리몬 내돈내산','하카타 토리몬 since:2026-01-01'],
+  ['고바야시 쇼슈겐 방향제','小林製薬 トイレの消臭元','생활용품 | 화장실 방향제','https://www.youtube.com/watch?v=PhHbVtkKmLU',null,'일본 쇼슈겐 방향제 내돈내산','일본 방향제 消臭元 since:2026-01-01'],
+  ['몬치치 키링','モンチッチ キーチェーン','캐릭터 잡화 | 인형 키링','https://diary27383.tistory.com/entry/오사카-돈키호테-우메다-본점-방문',null,'오사카 몬치치 키링 내돈내산','일본 몬치치 키링 since:2026-01-01'],
+  ['돈키 참깨 마늘 후리카케','ごまにんにく','식품 | 돈키 PB 조미료',null,'https://prtimes.jp/main/html/rd/p/000000118.000022289.html','돈키호테 참깨 마늘 후리카케 내돈내산','돈키호테 후리카케 since:2026-01-01'],
+  ['비오레 딥 클레이 세안제','ビオレ おうちdeエステ ディープクレイ洗顔','화장품 | 클레이 세안제',null,'https://prtimes.jp/main/html/rd/p/000000123.000022289.html','비오레 딥클레이 내돈내산','비오레 클레이 since:2026-01-01'],
+  ['울리스 비타시 헤어오일','ウルリス ビタシー ウォーターコンク EXリペア ヘアオイル','헤어케어 | 손상모 헤어오일',null,'https://prtimes.jp/main/html/rd/p/000000074.000022289.html','울리스 비타시 헤어오일 내돈내산','울리스 헤어오일 since:2026-01-01'],
+  ['비오레 블랙 마사지 젤','ビオレ おうちdeエステ マッサージ ブラックジェル','화장품 | 모공 마사지 젤',null,'https://payke.co.jp/news/JFIatpCE','비오레 블랙젤 내돈내산','비오레 블랙젤 since:2026-01-01'],
+  ['나토리 치타라 대용량','なとり チータラ お徳用','식품 | 치즈+생선살 간식',null,'https://prtimes.jp/main/html/rd/p/000000123.000022289.html','일본 치타라 치즈 내돈내산','치타라 since:2026-01-01'],
+  ['돈키 2색 고구마칩','情熱価格 2色のさつまいもチップス','과자 | 돈키 PB 고구마칩',null,'https://zayeon2.com/don-quijote-japan-shopping-must-buys/','돈키호테 고구마칩 내돈내산','돈키호테 고구마칩 since:2026-01-01'],
+  ['와사비 김튀김','わさび味 のり天','과자 | 와사비 김튀김',null,'https://zayeon2.com/don-quijote-japan-shopping-must-buys/','돈키호테 와사비 김튀김 내돈내산','와사비 김튀김 since:2026-01-01'],
+  ['오카모토 코타츠 양말','まるでこたつソックス','생활용품 | 겨울 보온 양말','https://www.youtube.com/watch?v=PhHbVtkKmLU&t=841s',null,'일본 코타츠 양말 내돈내산','코타츠 양말 since:2026-01-01'],
+  ['선스타 VO5 헤어스프레이','サンスター VO5 スーパーキープヘアスプレイ','헤어케어 | 앞머리 고정','https://www.youtube.com/watch?v=PhHbVtkKmLU&t=410s',null,'일본 VO5 헤어스프레이 내돈내산','VO5 헤어스프레이 since:2026-01-01'],
+  ['피앙세 퓨어 샴푸 바디미스트','フィアンセ ボディミスト ピュアシャンプーの香り','향수 | 깨끗한 샴푸 향',null,null,'피앙세 샴푸향 내돈내산','フィアンセ ピュアシャンプー since:2026-01-01'],
+  ['페르난다 모모 향수','フェルナンダ オードパルファム モモ','향수 | 복숭아 향',null,null,'페르난다 복숭아 향수 내돈내산','フェルナンダ モモ since:2026-01-01'],
+  ['캔메이크 무치푸루 틴트','キャンメイク むちぷるティント','화장품 | 촉촉한 광택 립틴트',null,null,'캔메이크 무치푸루 틴트 내돈내산','むちぷるティント since:2026-01-01'],
+  ['우테나 마토메쥬 헤어스틱','マトメージュ まとめ髪スティック','헤어케어 | 잔머리 고정 스틱',null,null,'마토메쥬 헤어스틱 내돈내산','マトメージュ since:2026-01-01'],
+  ['유즈스코','YUZUSCO ゆずすこ','식품 | 유자 고추 매운 소스',null,null,'유즈스코 내돈내산','ゆずすこ since:2026-01-01'],
+  ['사샤 초콜릿','ロッテ 紗々','과자 | 얇은 초콜릿 겹겹이',null,'https://prtimes.jp/main/html/rd/p/000000133.000022289.html','일본 사샤 초콜릿 내돈내산','ロッテ 紗々 since:2026-01-01'],
+];
+/* 추천 탭: 돈키호테 인기 쇼핑 (한국인 쇼핑 리스트에 자주 오르는 대표 상품) */
+const DONKI_STEADY = [
   ['동전파스','ロイヒつぼ膏','어깨·허리 붙이는 파스'],
   ['휴족시간','休足時間','다리 피로 시트'],
   ['샤론파스','サロンパス','파스'],
@@ -978,13 +1013,21 @@ const DONKI = [
   ['킷캣 말차','キットカット 抹茶','일본 한정 킷캣'],
   ['자가리코','じゃがりこ','감자 과자'],
 ];
+/* 상품 링크 버튼 (후기·네이버·X·참고) — null이면 표시 안 함, 한글 URL은 인코딩 */
+function donkiLinks(r){
+  const T = 'target="_blank" rel="noopener"', u = x => esc(encodeURI(x));
+  const [, , , review, ref, nq, xq] = r;
+  return [review ? `<a class="pill" href="${u(review)}" ${T}>▶ 구매 후기</a>` : '',
+    `<a class="pill" href="https://search.naver.com/search.naver?where=blog&query=${encodeURIComponent(nq || '돈키호테 ' + r[0])}" ${T}><b class="nlogo">N</b> 블로그</a>`,
+    xq ? `<a class="pill" href="https://x.com/search?q=${encodeURIComponent(xq)}&f=live" ${T}>𝕏 트위터</a>` : '',
+    ref ? `<a class="pill" href="${u(ref)}" ${T}>📄 참고</a>` : ''].join('');
+}
 function recoList(){
-  const T = 'target="_blank" rel="noopener"';
-  return `<p class="small muted" style="margin:.2rem 0 .4rem">한국인 쇼핑 리스트에 자주 오르는 대표 상품 · N은 2026년 최신 후기 검색</p>
-    <ul class="fl">${DONKI.map(([ko, ja, d]) => `<li><div class="frow">
-      <div class="fx" style="cursor:default"><span class="fn">${esc(ko)} <span class="kd">${esc(ja)}</span></span><span class="fd">${esc(d)}</span></div>
-      <a class="ib nv" href="${esc(naverUrl({ nq:'돈키호테 ' + ko }))}" ${T} aria-label="네이버 후기">N</a>
-    </div></li>`).join('')}</ul>`;
+  const row = r => `<li><div class="frow" style="padding-bottom:.2rem"><div class="fx" style="cursor:default"><span class="fn">${esc(r[0])} <span class="kd">${esc(r[1])}</span></span><span class="fd">${esc(r[2])}</span></div></div><div class="fdt">${donkiLinks(r)}</div></li>`;
+  return `<p class="small muted" style="margin:.2rem 0 .4rem">GPT 조사 결과 30개 · 링크는 아직 검증 전이에요. 직원에게는 일본어 이름을 보여주세요.</p>
+    <ul class="fl">${DONKI.map(row).join('')}</ul>
+    <h2 class="sec">스테디셀러 (참고)</h2>
+    <ul class="fl">${DONKI_STEADY.map(row).join('')}</ul>`;
 }
 function foodHeader(){
   const F = [['all','전체'],['must','🔥 꼭'],['star','⭐ 동선 맞으면'],['meal','식사'],['cafe','카페·간식'],['shop','살 것 ＋'],['reco','돈키 추천'],['todo','남은 것']];
